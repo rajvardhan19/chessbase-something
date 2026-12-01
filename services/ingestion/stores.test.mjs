@@ -1,5 +1,5 @@
-// Storage correctness against live local databases (M0 spike). Opt-in because it WIPES
-// the local Neo4j and PostgreSQL data: STORE_TESTS=1 npm run test:stores
+// Storage correctness against live local databases. Opt-in: it WIPES the PostgreSQL
+// `chess_test` database and all local Neo4j data. STORE_TESTS=1 npm run test:stores
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -33,9 +33,9 @@ function reference(all, key, cutoff, perspective) {
   return [...totals.values()].sort((a, b) => b.n - a.n || a.uci.localeCompare(b.uci));
 }
 
-test('storage spike against live databases', { skip: !enabled && 'set STORE_TESTS=1 to run (wipes local Neo4j and PostgreSQL data)' }, async t => {
+test('storage spike against live databases', { skip: !enabled && 'set STORE_TESTS=1 to run (wipes chess_test and local Neo4j data)' }, async t => {
   const config = storeConfig();
-  const pg = await PostgresStore.connect(config.postgres);
+  const pg = await PostgresStore.connect({ ...config.postgres, database: 'chess_test' });
   const graph = await Neo4jStore.connect(config.neo4j);
   const stores = [pg, graph];
   const load = list => importGames(pg, [graph], list);

@@ -67,3 +67,15 @@ Accepted by the integrator for development and M2, 2026-11-30. Revisit with the 
 ## D012 Local database environment
 
 Development databases run from `infra/compose.yaml`. On this machine the runtime is Colima (Docker context `colima`) with the standalone `docker-compose` binary, both from Homebrew; no global Docker configuration was changed. Passwords live in the gitignored `.env`. Memory settings fit a 4 GiB VM. Store tests (`npm run test:stores`) wipe local data and are opt-in.
+
+## D013 Pluggable history source; pg8000 for the Python API
+
+Accepted by the integrator, 2026-12-01 (P15). The context engine keeps all card rules and reads history through a `HistorySource` with two implementations. `FixtureHistory` (in memory) is the default, so the demo needs no database. `PostgresHistory` is selected with `HISTORY_BACKEND=postgres`. Both must return identical responses (parity test). The replayed game comes from the replay bundle, not from history.
+
+Python connects with pg8000 1.31.7 (BSD-3-Clause; dependencies scramp MIT-0, asn1crypto MIT, python-dateutil BSD-3-Clause, tzdata Apache-2.0). It is synchronous, so the engine and its tests stay synchronous; Psycopg's LGPL question stays deferred. asyncpg (Apache-2.0) is the alternative if the API moves to async I/O.
+
+Rules that keep PostgreSQL answers equal to the in-memory ones:
+- Eligibility is one window: played before the cutoff, first known before it (as known then), evidence-linked, and not the replayed game.
+- Aggregates include every stored game, so the replayed game's own contribution is subtracted when it falls inside the window.
+- The served database holds evidence-linked games only; the backend refuses to start otherwise.
+- Tests and benchmarks use their own databases (`chess_test`, `chess_api_test`, `chess_spike`).

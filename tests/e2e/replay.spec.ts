@@ -161,3 +161,8 @@ test("selecting a card in one perspective does not publish its copy in the other
   await expect(page.locator(".editor-card .neutral-tag")).toHaveText("Draft");
   await expect(page.locator(".overlay-empty")).toBeVisible();
 });
+
+test("the suite runs against the requested history backend", async ({ request }) => {
+  const health = await (await request.get("/api/health")).json();
+  expect(health.historyBackend).toBe(process.env.HISTORY_BACKEND || "fixture");
+});

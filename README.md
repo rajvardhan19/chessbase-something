@@ -36,8 +36,16 @@ The demo does not need databases. To run Neo4j and PostgreSQL locally (Docker or
 ```sh
 cp .env.example .env   # then set your own local passwords
 docker compose --env-file .env -f infra/compose.yaml up -d --wait   # or: docker-compose ...
-npm run test:stores    # correctness against both databases — WIPES their local data
+npm run test:stores    # correctness against both databases (wipes chess_test and local Neo4j data)
 node services/ingestion/spike.mjs --games 20000 --reset   # synthetic import + latency benchmark
+```
+
+To serve history from PostgreSQL instead of the in-memory fixture:
+
+```sh
+npm run db:load                          # loads the fixture into the app database
+HISTORY_BACKEND=postgres npm run dev
+npm run test:e2e:postgres                # same browser journeys against the database
 ```
 
 With Colima, use its context: `DOCKER_CONTEXT=colima`. Results are in [docs/milestones/storage-spike.md](docs/milestones/storage-spike.md).

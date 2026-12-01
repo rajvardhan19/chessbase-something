@@ -18,6 +18,7 @@ const { values: args } = parseArgs({ options: {
   reset: { type: 'boolean', default: false }, 'skip-import': { type: 'boolean', default: false },
   cutoff: { type: 'string', default: '2024-07-01' }, rounds: { type: 'string', default: '5' },
   stores: { type: 'string', default: 'postgres,neo4j' },
+  database: { type: 'string', default: 'chess_spike' },
 } });
 const total = Number(args.games), seed = Number(args.seed), batch = Number(args.batch), rounds = Number(args.rounds);
 const useNeo4j = args.stores.split(',').includes('neo4j');
@@ -26,6 +27,7 @@ const docker = (...command) => execFileSync('docker', command, { encoding: 'utf8
 const log = (...message) => console.error(new Date().toISOString().slice(11, 19), ...message);
 
 const config = storeConfig();
+config.postgres = { ...config.postgres, database: args.database };
 let pg = await PostgresStore.connect(config.postgres);
 let graph = useNeo4j ? await Neo4jStore.connect(config.neo4j) : null;
 const result = {

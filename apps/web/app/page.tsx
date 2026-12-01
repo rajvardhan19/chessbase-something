@@ -7,6 +7,7 @@ import { divergence, moveLabel } from "./lib/compare";
 import { eligibleCard, emptyCreator, publishedCard, readCreator, savedKey, STORAGE_KEY, TIMELINE_KEY, type CreatorState, type SavedCard } from "./lib/creator";
 
 type Tab = "context" | "history" | "creator";
+const DEFAULT_PLY_MS = 5000; // replay pacing when a game has no timing data
 const eyebrows: Record<ContextCard["category"], string> = { connection: "A connection worth exploring", player_history: "A player's own history", novelty: "A new chapter", history: "This position has a past" };
 
 function EvidenceDetails({ ids, evidence }: { ids: string[]; evidence: Evidence[] }) {
@@ -43,6 +44,8 @@ export default function Home() {
   const [creator, setCreator] = useState<CreatorState>(emptyCreator);
   const [storageReady, setStorageReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  const [pastGames, setPastGames] = useState<Record<string, Game>>({});
+  const requested = useRef(new Set<string>());
   const moveListRef = useRef<HTMLDivElement>(null);
 
   const game = fixture?.games.find(g => g.id === fixture.currentGameId);
@@ -51,7 +54,7 @@ export default function Home() {
   const asOf = fixture?.event.startDate || "";
   const timeline = { gameId: game?.id || "", ply, perspective, asOf };
   const visibleContext = context?.visiblePly === ply && context.gameId === game?.id && context.perspective === perspective && context.asOf === asOf ? context : null;
-  const historicalGame = selection && ply >= selection.triggerPly && selection.perspective === perspective ? fixture?.games.find(g => g.id === selection.match.gameId) : undefined;
+  const historicalGame = selection && ply >= selection.triggerPly && selection.perspective === perspective ? pastGames[selection.match.gameId] : undefined;
   const visibleSaved = creator.saved.filter(item => eligibleCard(item, timeline));
   const published = publishedCard(creator, timeline);
   const split = historicalGame && selection && game ? divergence(game, ply, selection.match, historicalGame) : null;
@@ -92,10 +95,23 @@ export default function Home() {
   useEffect(() => {
     if (!playing || !game) return;
     if (ply >= maximum) { setPlaying(false); return; }
-    const delay = Math.max(150, (game.positions[ply + 1].elapsedMs - game.positions[ply].elapsedMs) / speed);
+    const elapsed = (p: Game["positions"][number]) => p.elapsedMs ?? p.ply * DEFAULT_PLY_MS;
+    const delay = Math.max(150, (elapsed(game.positions[ply + 1]) - elapsed(game.positions[ply])) / speed);
     const timer = setTimeout(() => setPly(p => Math.min(p + 1, maximum)), delay);
     return () => clearTimeout(timer);
   }, [playing, ply, speed, game, maximum]);
+  // Historical games come from the history service on demand (fixture or database backend),
+  // never from the replay bundle, so the bundle can shrink to the replayed game.
+  useEffect(() => {
+    const wanted = [...(visibleContext?.matches.map(match => match.gameId) ?? []), ...(selection ? [selection.match.gameId] : [])];
+    for (const id of new Set(wanted)) {
+      if (requested.current.has(id)) continue;
+      requested.current.add(id);
+      fetch(`/api/games/${encodeURIComponent(id)}`).then(r => r.ok ? r.json() as Promise<Game> : Promise.reject(new Error(`Game ${id} returned ${r.status}`)))
+        .then(past => setPastGames(games => ({ ...games, [past.id]: past })))
+        .catch(() => requested.current.delete(id));
+    }
+  }, [visibleContext, selection]);
   useEffect(() => { moveListRef.current?.scrollTo({ left: moveListRef.current.scrollWidth, behavior: "smooth" }); }, [ply]);
 
   function seek(next: number) { setPly(Math.max(0, Math.min(maximum, next))); setPlaying(false); }
@@ -144,7 +160,7 @@ export default function Home() {
                 {!visibleContext.cards.length && <div className="empty-state"><span className="empty-symbol">♘</span><h3>The story is still unfolding.</h3><p>Continue the replay to discover historical positions and connections. We’ll only surface what the evidence supports.</p></div>}
                 {level !== "simple" && <div className="signal-box"><span className="signal-icon">◈</span><div><strong>Unexpected for this player?</strong><p>{visibleContext.playerSurprise.label}</p></div><span className="neutral-tag">Limited data</span></div>}
               </>}
-              {tab === "history" && visibleContext && <><div className="section-caption"><span>Previously in this position</span><span>{visibleContext.sampleSize} games</span></div>{visibleContext.matches.length ? visibleContext.matches.map(match => { const past = fixture.games.find(g => g.id === match.gameId); return past && <button className="history-game" key={`${match.gameId}-${match.matchedPly}`} onClick={() => explore(match, ply)}><span className="match-type">{match.type === "transposition" ? "Different move order" : "Exact position"}</span><strong>{past.white.name} <span>vs</span> {past.black.name}</strong><span>{past.date} · {past.result} · Explore game</span></button>; }) : <div className="empty-state"><h3>No matching games.</h3><p>No eligible games in this small fixture corpus reached the current position.</p></div>}<MoveDistribution context={visibleContext} /></>}
+              {tab === "history" && visibleContext && <><div className="section-caption"><span>Previously in this position</span><span>{visibleContext.sampleSize} games</span></div>{visibleContext.matches.length ? visibleContext.matches.map(match => { const past = pastGames[match.gameId]; if (!past) return <div className="history-game loading-game" key={`${match.gameId}-${match.matchedPly}`} role="status">Loading game…</div>; return <button className="history-game" key={`${match.gameId}-${match.matchedPly}`} onClick={() => explore(match, ply)}><span className="match-type">{match.type === "transposition" ? "Different move order" : "Exact position"}</span><strong>{past.white.name} <span>vs</span> {past.black.name}</strong><span>{past.date} · {past.result} · Explore game</span></button>; }) : <div className="empty-state"><h3>No matching games.</h3><p>No eligible games in this small fixture corpus reached the current position.</p></div>}<MoveDistribution context={visibleContext} /></>}
               {tab === "creator" && <div className="creator-desk"><div className="section-caption"><span>Your editorial queue</span><span>Saved on this device</span></div><p className="creator-intro">Save a story, make it yours, then select it for your overlay. Evidence stays attached.</p>{storageError && <p className="error-note">Browser storage is unavailable. Changes last only for this session.</p>}{!visibleSaved.length && <div className="empty-state"><span className="empty-symbol">✎</span><h3>Start with a story worth telling.</h3><p>Save a card from The story tab to prepare your commentary. Cards ahead of this replay position stay hidden.</p><button className="text-button" onClick={() => setTab("context")}>Explore the story</button></div>}{visibleSaved.map(item => { const key = savedKey(item), selected = creator.publishedKey === key; return <div className="editor-card" key={key}><div className="card-top"><span className="eyebrow">Creator wording</span><span className="neutral-tag">{selected ? "Selected" : "Draft"}</span></div><label>Headline<input value={item.title} maxLength={160} onChange={e => edit(key, "title", e.target.value)} /></label><label>Commentary<textarea rows={3} maxLength={800} value={item.body} onChange={e => edit(key, "body", e.target.value)} /></label><div className="card-actions"><button className="primary-button" disabled={!item.title.trim() || !item.body.trim()} onClick={() => setCreator(s => ({ ...s, publishedKey: s.publishedKey === key ? null : key }))}>{selected ? "Withdraw from overlay" : "Select for overlay"}</button><button className="text-button muted" onClick={() => setCreator(s => ({ publishedKey: s.publishedKey === key ? null : s.publishedKey, saved: s.saved.filter(c => savedKey(c) !== key) }))}>Remove</button></div><EvidenceDetails ids={item.card.evidenceIds} evidence={fixture.evidence} /></div>; })}<div className="overlay-preview"><div className="section-caption"><span>Overlay preview</span><a href="/overlay" target="_blank" rel="noreferrer">Open preview</a></div>{published ? <OverlayCard item={published} /> : <div className="overlay-empty">Nothing selected. Your audience sees no card.</div>}<p className="footnote">Local browser preview only. Production OBS publishing arrives in a later milestone.</p></div></div>}
             </div>
             {historicalGame && selection && <section className="comparison" aria-label="Historical game comparison"><div className="comparison-top"><span className="eyebrow">THEN AND NOW</span><button className="text-button" onClick={() => setSelection(null)}>Return to replay</button></div><h3>{historicalGame.white.name} <span>vs</span> {historicalGame.black.name}</h3><p className="comparison-meta">{historicalGame.date} · {selection.match.type === "transposition" ? "Same position, different move order" : "Exact position match"}</p><Board fen={historicalGame.positions[historyPly].fen} lastMove={historicalGame.positions[historyPly].uci} small /><div className="comparison-controls"><button className="subtle-button" onClick={() => setHistoryPly(p => Math.max(0, p - 1))} disabled={historyPly === 0} aria-label="Previous historical move">‹ Previous</button><strong>{moveLabel(historyPly)} {historicalGame.positions[historyPly].san}</strong><button className="subtle-button" onClick={() => setHistoryPly(p => Math.min(historicalGame.positions.length - 1, p + 1))} disabled={historyPly === historicalGame.positions.length - 1} aria-label="Next historical move">Next ›</button></div><div className="comparison-note" role="status">{split?.kind === "diverged" ? <p>The lines split at <strong>{moveLabel(split.currentPly)} {split.currentSan}</strong> in this game; the earlier game played <strong>{moveLabel(split.historicalPly)} {split.historicalSan}</strong>. <button className="text-button" onClick={() => setHistoryPly(split.historicalPly)}>Show on mini-board</button></p> : split?.kind === "following" ? <p>This game has repeated the earlier game&apos;s next {split.moves === 1 ? "move" : `${split.moves} moves`} so far.</p> : split?.kind === "historical_ended" ? <p>The earlier game&apos;s record ends at {moveLabel(split.historicalPly)}; there is nothing further to compare.</p> : <p>This game has not moved past the shared position yet.</p>}<p>The main replay stays independent.</p></div>{level === "deep" && <div className="line-comparison"><p><strong>Current game</strong> {game.positions.slice(1, ply + 1).map(p => p.san).join(" ")}</p><p><strong>Historical game</strong> {historicalGame.positions.slice(1, historyPly + 1).map(p => p.san).join(" ")}</p></div>}<EvidenceDetails ids={selection.match.evidenceIds} evidence={fixture.evidence} /></section>}

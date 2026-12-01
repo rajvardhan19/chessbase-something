@@ -8,11 +8,13 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "fixtures": "node services/ingestion/build-fixtures.mjs",
+    "db:load": "node services/ingestion/load-fixture.mjs",
     "test:data": "node --test services/ingestion/*.test.mjs",
     "test:stores": "STORE_TESTS=1 node --test services/ingestion/stores.test.mjs",
     "test:api": ".venv/bin/python -m unittest discover -s services/api/tests -v",
     "test:web": "node --test apps/web/tests/*.test.ts",
     "test:e2e": "playwright test",
+    "test:e2e:postgres": "HISTORY_BACKEND=postgres playwright test",
     "test": "npm run test:data && npm run test:api && npm run test:web && npm run typecheck",
     "typecheck": "npm run typecheck --workspace apps/web",
     "build": "npm run build --workspace apps/web",

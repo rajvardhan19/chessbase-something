@@ -2,8 +2,9 @@
 export type Perspective = "as_known_then" | "retrospective";
 export type ViewLevel = "simple" | "standard" | "deep";
 export interface Player { id: string; name: string; fideId: string | null }
-export interface Position { ply: number; san: string | null; uci: string | null; fen: string; key: string; elapsedMs: number }
-export interface Game { id: string; eventId: string; title: string; date: string; white: Player; black: Player; result: string; positions: Position[]; timing: "synthetic"; synthetic: true; evidenceId: string }
+/** `elapsedMs` is null when timing is unknown (historical games served from the database). `fen` may omit move counters. */
+export interface Position { ply: number; san: string | null; uci: string | null; fen: string; key: string; elapsedMs: number | null }
+export interface Game { id: string; eventId: string | null; title: string | null; date: string; white: Player; black: Player; result: string; positions: Position[]; timing: "synthetic" | "unknown"; synthetic: boolean; evidenceId: string }
 export interface Evidence { id: string; title: string; kind: "authored_fixture"; source: string; publishedAt: string; description: string; synthetic: true }
 export interface Relationship { id: string; playerIds: [string,string]; kind: string; validFrom: string; validTo: string | null; knownFrom: string; confidence: "confirmed" | "reported" | "inferred"; evidenceId: string; synthetic: true }
 export interface Fixture { version: 1; event: {id: string; name: string; startDate: string; site: string; synthetic: true}; currentGameId: string; games: Game[]; evidence: Evidence[]; relationships: Relationship[]; coverage: string }

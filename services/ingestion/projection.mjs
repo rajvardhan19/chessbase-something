@@ -10,8 +10,9 @@ const RESULT_FIELD = { '1-0': 'w', '1/2-1/2': 'd', '0-1': 'b' };
 /** Canonical record: what makes two imports of one game "the same". */
 export function canonicalGame(game) {
   const moves = game.positions.slice(1).map(p => p.uci).join(' ');
-  const content = [game.date, game.known, game.result, game.whiteId, game.blackId, game.source, moves].join('|');
-  return { id: game.id, date: game.date, known: game.known, result: game.result, whiteId: game.whiteId, blackId: game.blackId, source: game.source, synthetic: !!game.synthetic, moves, hash: createHash('sha256').update(content).digest('hex') };
+  const meta = { evidenceId: game.evidenceId ?? null, eventId: game.eventId ?? null, title: game.title ?? null };
+  const content = [game.date, game.known, game.result, game.whiteId, game.blackId, game.source, meta.evidenceId, meta.eventId, meta.title, moves].join('|');
+  return { id: game.id, date: game.date, known: game.known, result: game.result, whiteId: game.whiteId, blackId: game.blackId, source: game.source, synthetic: !!game.synthetic, ...meta, moves, hash: createHash('sha256').update(content).digest('hex') };
 }
 
 /** Rebuild positions from a stored record (used for corrections; slower than generation). */
@@ -37,7 +38,7 @@ export function contribution(game) {
   game.positions.forEach((position, index) => {
     const fen = identityFields(position.fen);
     if (positionKey(fen) !== position.key) throw new Error(`Position key does not match FEN at ${game.id}:${position.ply}`);
-    occurrences.push([position.ply, position.key]);
+    occurrences.push([position.ply, position.key, position.uci, position.san]);
     positions.set(position.key, fen);
     if (!index) return;
     const from = game.positions[index - 1].key, id = `${from}|${position.uci}`;
@@ -82,6 +83,7 @@ export function fromFixture(fixture) {
   return fixture.games.map(game => ({
     id: game.id, date: game.date, known: published.get(game.evidenceId) ?? game.date, result: game.result,
     whiteId: game.white.id, blackId: game.black.id, source: 'authored-fixture', synthetic: true,
+    evidenceId: game.evidenceId, eventId: game.eventId, title: game.title,
     positions: game.positions.map(p => ({ ply: p.ply, uci: p.uci, san: p.san, fen: identityFields(p.fen), key: p.key })),
   }));
 }
