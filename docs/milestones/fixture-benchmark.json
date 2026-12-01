@@ -1,0 +1,17 @@
+{
+  "scope": "Synthetic in-process JavaScript fixture spike. NOT a Neo4j, API, cache, or production-scale benchmark.",
+  "measuredAt": "2026-12-01T02:02:09.733Z",
+  "platform": "darwin arm64",
+  "cpu": "Apple M4",
+  "node": "v25.2.1",
+  "games": 5,
+  "positions": 58,
+  "moveEdges": 95,
+  "occurrences": 100,
+  "projectionJsonBytes": 39855,
+  "importMs": 13.030833999999999,
+  "querySamples": 100,
+  "queryP50Ms": 0.9336669999999856,
+  "queryP95Ms": 1.1257500000000036,
+  "limitation": "Query rebuilds a tiny projection. No warm/cold Neo4j measurement possible without a running database. M0 scale/performance gate remains open."
+}

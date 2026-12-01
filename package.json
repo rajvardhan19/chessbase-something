@@ -1,0 +1,27 @@
+{
+  "name": "chess-event-intelligence",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "fixtures": "node services/ingestion/build-fixtures.mjs",
+    "test:data": "node --test services/ingestion/*.test.mjs",
+    "test:api": ".venv/bin/python -m unittest discover -s services/api/tests -v",
+    "test:web": "node --test apps/web/tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "test": "npm run test:data && npm run test:api && npm run test:web && npm run typecheck",
+    "typecheck": "npm run typecheck --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "benchmark": "node services/ingestion/benchmark.mjs",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

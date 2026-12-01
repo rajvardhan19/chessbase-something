@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "event": {
+    "id": "demo-invitational",
+    "name": "The Meridian Invitational",
+    "startDate": "2026-01-15",
+    "site": "Fictional studio event",
+    "synthetic": true
+  },
+  "currentGameId": "demo-current",
+  "games": [
+    {
+      "id": "demo-current",
+      "eventId": "demo-invitational",
+      "title": "Meridian Invitational · Round 1",
+      "date": "2026-01-15",
+      "result": "*",
+      "evidenceId": "fixture-current",
+      "white": {
+        "id": "alex",
+        "name": "Alex Rowan",
+        "fideId": null
+      },
+      "black": {
+        "id": "mira",
+        "name": "Mira Vale",
+        "fideId": null
+      },
+      "positions": [
+        {
+          "ply": 0,
+          "san": null,
+          "uci": null,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "key": "05bd4852088c5cfdb74e9b435432b63d6699f8e7502ddb7f44235aa0b1953c6c",
+          "elapsedMs": 0
+        },
+        {
+          "ply": 1,
+          "san": "d4",
+          "uci": "d2d4",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "key": "0781db79a8a749a20af8a1cc71a79dfc84c15a71c3ca07204c022e55a369f793",
+          "elapsedMs": 5000
+        },
+        {
+          "ply": 2,
+          "san": "Nf6",
+          "uci": "g8f6",
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "key": "d0ae5ea8806af3969abcdb811480d0d96fe7623b007037b9c39c2804bf4f62c7",
+          "elapsedMs": 10000
+        },
+        {
+          "ply": 3,
+          "san": "c4",
+          "uci": "c2c4",
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "key": "e50fe10532cab2b5246c7eafb8d841e9e6d873bf2e172eff78c792164cfb043c",
+          "elapsedMs": 15000
+        },
+        {
+          "ply": 4,
+          "san": "e6",
+          "uci": "e7e6",
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "key": "d23691b4dcfa3ab605f2d4a10be0576531621b93e1af5f6f82b537119c4e3915",
+          "elapsedMs": 20000
+        },
+        {
+          "ply": 5,
+          "san": "Nc3",
+          "uci": "b1c3",
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "key": "7b5cd18d5721763788d7b61b7260c9da6cbf298c78d677bd38d5b67c905bf3d6",
+          "elapsedMs": 25000
+        },
+        {
+          "ply": 6,
+          "san": "d5",
+          "uci": "d7d5",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+          "key": "73ac263c378419733d34bace0fac964a675f91a3efa1fd4cb51e1af8db2887db",
+          "elapsedMs": 30000
+        },
+        {
+          "ply": 7,
+          "san": "Nf3",
+          "uci": "g1f3",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 4",
+          "key": "307bb2be0166010fb04410761c62d928b49d58e12108b479a6fc57ed7840b617",
+          "elapsedMs": 35000
+        },
+        {
+          "ply": 8,
+          "san": "Be7",
+          "uci": "f8e7",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5",
+          "key": "36ede9aee39d3015f99cf082b388032f7e40ca4f3362ece4179730288d1e7099",
+          "elapsedMs": 40000
+        },
+        {
+          "ply": 9,
+          "san": "Bg5",
+          "uci": "c1g5",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 5",
+          "key": "cf1cd7017fb1f427946315438a1a623927ce780e5bb1896acc613fdd9c64ddae",
+          "elapsedMs": 45000
+        },
+        {
+          "ply": 10,
+          "san": "h6",
+          "uci": "h7h6",
+          "fen": "rnbqk2r/ppp1bpp1/4pn1p/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 6",
+          "key": "e6cad99fcd2f22ec66547616d10f0f117f64467d021333f6a2902eb05b061158",
+          "elapsedMs": 50000
+        },
+        {
+          "ply": 11,
+          "san": "Bh4",
+          "uci": "g5h4",
+          "fen": "rnbqk2r/ppp1bpp1/4pn1p/3p4/2PP3B/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 6",
+          "key": "aecebe95405485cff38f415d81af044f47fb2bfc2975bc60e53cefcc46ec4260",
+          "elapsedMs": 55000
+        },
+        {
+          "ply": 12,
+          "san": "O-O",
+          "uci": "e8g8",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N2N2/PP2PPPP/R2QKB1R w KQ - 2 7",
+          "key": "d63d390d172734b07b3748d3b0a34882e5260a5d5881186c695d744ba2ceba06",
+          "elapsedMs": 60000
+        },
+        {
+          "ply": 13,
+          "san": "e3",
+          "uci": "e2e3",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 7",
+          "key": "63298c0958a88d4b100603ffa7ec05833a6dcc412de3bd38b874f856d26f6f9e",
+          "elapsedMs": 65000
+        },
+        {
+          "ply": 14,
+          "san": "c5",
+          "uci": "c7c5",
+          "fen": "rnbq1rk1/pp2bpp1/4pn1p/2pp4/2PP3B/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+          "key": "b51c639812222234aba7596e350ac4b83ad392f8f9540b8fca17d4cec3da49b1",
+          "elapsedMs": 70000
+        },
+        {
+          "ply": 15,
+          "san": "dxc5",
+          "uci": "d4c5",
+          "fen": "rnbq1rk1/pp2bpp1/4pn1p/2Pp4/2P4B/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 8",
+          "key": "26a6ab3c4002914a884b65214598f411d01e369c9570c13bbd050538e89bdb29",
+          "elapsedMs": 75000
+        },
+        {
+          "ply": 16,
+          "san": "Bxc5",
+          "uci": "e7c5",
+          "fen": "rnbq1rk1/pp3pp1/4pn1p/2bp4/2P4B/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 9",
+          "key": "adf72fd8104727954fc0d212ea8ca5721b49e4a0ea9604bf84dbf1b1ceb348c1",
+          "elapsedMs": 80000
+        },
+        {
+          "ply": 17,
+          "san": "cxd5",
+          "uci": "c4d5",
+          "fen": "rnbq1rk1/pp3pp1/4pn1p/2bP4/7B/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 9",
+          "key": "54f014970dbdfddc04d6e06ff62566eebeeeaabac7f3ea74a352a5b0ead23855",
+          "elapsedMs": 85000
+        },
+        {
+          "ply": 18,
+          "san": "exd5",
+          "uci": "e6d5",
+          "fen": "rnbq1rk1/pp3pp1/5n1p/2bp4/7B/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 10",
+          "key": "19484eb586ceef13e91a58fde33bdd75d4841a9c1ab723c9ba83ed270beae57a",
+          "elapsedMs": 90000
+        },
+        {
+          "ply": 19,
+          "san": "Be2",
+          "uci": "f1e2",
+          "fen": "rnbq1rk1/pp3pp1/5n1p/2bp4/7B/2N1PN2/PP2BPPP/R2QK2R b KQ - 1 10",
+          "key": "6d5013df8e070d88c30027f58259c097dc18af65027508c706321ba941c9b8ef",
+          "elapsedMs": 95000
+        },
+        {
+          "ply": 20,
+          "san": "Nc6",
+          "uci": "b8c6",
+          "fen": "r1bq1rk1/pp3pp1/2n2n1p/2bp4/7B/2N1PN2/PP2BPPP/R2QK2R w KQ - 2 11",
+          "key": "a91ebfeebae3d2b68521d946178d374f384ad0929347ffd635306dfe0fcf2012",
+          "elapsedMs": 100000
+        },
+        {
+          "ply": 21,
+          "san": "O-O",
+          "uci": "e1g1",
+          "fen": "r1bq1rk1/pp3pp1/2n2n1p/2bp4/7B/2N1PN2/PP2BPPP/R2Q1RK1 b - - 3 11",
+          "key": "7bd74adf72f18bbcf91cf740dac65a537b3ec80fa5d52f29e41cbc0f66fcf6c0",
+          "elapsedMs": 105000
+        },
+        {
+          "ply": 22,
+          "san": "Be6",
+          "uci": "c8e6",
+          "fen": "r2q1rk1/pp3pp1/2n1bn1p/2bp4/7B/2N1PN2/PP2BPPP/R2Q1RK1 w - - 4 12",
+          "key": "164b601efcf95a643ef8fa019a7e8de443d73ee4e3df33246983794c94958635",
+          "elapsedMs": 110000
+        },
+        {
+          "ply": 23,
+          "san": "Rc1",
+          "uci": "a1c1",
+          "fen": "r2q1rk1/pp3pp1/2n1bn1p/2bp4/7B/2N1PN2/PP2BPPP/2RQ1RK1 b - - 5 12",
+          "key": "847a4a39de7dbf02086a816e0fb357d0880898b3ea19252faae4206205330500",
+          "elapsedMs": 115000
+        },
+        {
+          "ply": 24,
+          "san": "Be7",
+          "uci": "c5e7",
+          "fen": "r2q1rk1/pp2bpp1/2n1bn1p/3p4/7B/2N1PN2/PP2BPPP/2RQ1RK1 w - - 6 13",
+          "key": "ceb3cf5493e35dbe3f4ee44f2e7d044e5a8a3ffe56ab0f6954ec2e8911b16612",
+          "elapsedMs": 120000
+        }
+      ],
+      "timing": "synthetic",
+      "synthetic": true
+    },
+    {
+      "id": "demo-mercer",
+      "eventId": "demo-autumn",
+      "title": "Autumn Open · Round 4",
+      "date": "2025-11-10",
+      "result": "1/2-1/2",
+      "evidenceId": "fixture-mercer",
+      "white": {
+        "id": "eli",
+        "name": "Eli Mercer",
+        "fideId": null
+      },
+      "black": {
+        "id": "noor",
+        "name": "Noor Bell",
+        "fideId": null
+      },
+      "positions": [
+        {
+          "ply": 0,
+          "san": null,
+          "uci": null,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "key": "05bd4852088c5cfdb74e9b435432b63d6699f8e7502ddb7f44235aa0b1953c6c",
+          "elapsedMs": 0
+        },
+        {
+          "ply": 1,
+          "san": "d4",
+          "uci": "d2d4",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "key": "0781db79a8a749a20af8a1cc71a79dfc84c15a71c3ca07204c022e55a369f793",
+          "elapsedMs": 5000
+        },
+        {
+          "ply": 2,
+          "san": "Nf6",
+          "uci": "g8f6",
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "key": "d0ae5ea8806af3969abcdb811480d0d96fe7623b007037b9c39c2804bf4f62c7",
+          "elapsedMs": 10000
+        },
+        {
+          "ply": 3,
+          "san": "c4",
+          "uci": "c2c4",
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "key": "e50fe10532cab2b5246c7eafb8d841e9e6d873bf2e172eff78c792164cfb043c",
+          "elapsedMs": 15000
+        },
+        {
+          "ply": 4,
+          "san": "e6",
+          "uci": "e7e6",
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "key": "d23691b4dcfa3ab605f2d4a10be0576531621b93e1af5f6f82b537119c4e3915",
+          "elapsedMs": 20000
+        },
+        {
+          "ply": 5,
+          "san": "Nf3",
+          "uci": "g1f3",
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+          "key": "c100baee504aff05671ff9a50f30dfe2757933fd4b761b0c83ca10c1bbbc4542",
+          "elapsedMs": 25000
+        },
+        {
+          "ply": 6,
+          "san": "d5",
+          "uci": "d7d5",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
+          "key": "3c6f429bd2f61f96ed0b44362ef1ce336a86a15095936e1c6c7b57cdd1879221",
+          "elapsedMs": 30000
+        },
+        {
+          "ply": 7,
+          "san": "Nc3",
+          "uci": "b1c3",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 4",
+          "key": "307bb2be0166010fb04410761c62d928b49d58e12108b479a6fc57ed7840b617",
+          "elapsedMs": 35000
+        },
+        {
+          "ply": 8,
+          "san": "Be7",
+          "uci": "f8e7",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5",
+          "key": "36ede9aee39d3015f99cf082b388032f7e40ca4f3362ece4179730288d1e7099",
+          "elapsedMs": 40000
+        },
+        {
+          "ply": 9,
+          "san": "Bg5",
+          "uci": "c1g5",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 5",
+          "key": "cf1cd7017fb1f427946315438a1a623927ce780e5bb1896acc613fdd9c64ddae",
+          "elapsedMs": 45000
+        },
+        {
+          "ply": 10,
+          "san": "O-O",
+          "uci": "e8g8",
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQ - 4 6",
+          "key": "377e42e037c1e667b910ec0de10ea26536aca8c533414b5df6f0a29666b5588e",
+          "elapsedMs": 50000
+        },
+        {
+          "ply": 11,
+          "san": "e3",
+          "uci": "e2e3",
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+          "key": "a8e8d047802ddebdaa8ee963d4188f363b613ba4dd74d092ba40d6dd9513daf7",
+          "elapsedMs": 55000
+        },
+        {
+          "ply": 12,
+          "san": "h6",
+          "uci": "h7h6",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 7",
+          "key": "cd6d435145632e57a0239779be03167e5d95b0931bcc0cc5afd63923d1685670",
+          "elapsedMs": 60000
+        },
+        {
+          "ply": 13,
+          "san": "Bh4",
+          "uci": "g5h4",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7",
+          "key": "63298c0958a88d4b100603ffa7ec05833a6dcc412de3bd38b874f856d26f6f9e",
+          "elapsedMs": 65000
+        },
+        {
+          "ply": 14,
+          "san": "b6",
+          "uci": "b7b6",
+          "fen": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+          "key": "ec6365058d2324e5232a9701f5f8fe915b1beafbdb376983e1346c1e53bc1371",
+          "elapsedMs": 70000
+        },
+        {
+          "ply": 15,
+          "san": "Bd3",
+          "uci": "f1d3",
+          "fen": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/2PP3B/2NBPN2/PP3PPP/R2QK2R b KQ - 1 8",
+          "key": "9cc0badad1af8252b64283909ca92e2fc928c098b5462ceb76a5636a30ef805e",
+          "elapsedMs": 75000
+        },
+        {
+          "ply": 16,
+          "san": "Bb7",
+          "uci": "c8b7",
+          "fen": "rn1q1rk1/pbp1bpp1/1p2pn1p/3p4/2PP3B/2NBPN2/PP3PPP/R2QK2R w KQ - 2 9",
+          "key": "3e359c5501c7581f5780acf6c977a79f86feb8a6e6754924486525d865507c2c",
+          "elapsedMs": 80000
+        },
+        {
+          "ply": 17,
+          "san": "O-O",
+          "uci": "e1g1",
+          "fen": "rn1q1rk1/pbp1bpp1/1p2pn1p/3p4/2PP3B/2NBPN2/PP3PPP/R2Q1RK1 b - - 3 9",
+          "key": "d5c92e15e1a295539cc82a0a2de733b99233d45fd2fb3703c6da053e5631e4e5",
+          "elapsedMs": 85000
+        },
+        {
+          "ply": 18,
+          "san": "Nbd7",
+          "uci": "b8d7",
+          "fen": "r2q1rk1/pbpnbpp1/1p2pn1p/3p4/2PP3B/2NBPN2/PP3PPP/R2Q1RK1 w - - 4 10",
+          "key": "e0425e8d7472d618e23feee97ab482105079e8c891556c3490caedcb937c7078",
+          "elapsedMs": 90000
+        },
+        {
+          "ply": 19,
+          "san": "Rc1",
+          "uci": "a1c1",
+          "fen": "r2q1rk1/pbpnbpp1/1p2pn1p/3p4/2PP3B/2NBPN2/PP3PPP/2RQ1RK1 b - - 5 10",
+          "key": "d5e7810364895a414a2997060243c1438034db77383e0e805985679e564cca60",
+          "elapsedMs": 95000
+        },
+        {
+          "ply": 20,
+          "san": "c5",
+          "uci": "c7c5",
+          "fen": "r2q1rk1/pb1nbpp1/1p2pn1p/2pp4/2PP3B/2NBPN2/PP3PPP/2RQ1RK1 w - - 0 11",
+          "key": "1052e7cf9787a38b82f3a95bb8404c61cc821d2ecc1f9fd76d87bca72daf91f7",
+          "elapsedMs": 100000
+        },
+        {
+          "ply": 21,
+          "san": "cxd5",
+          "uci": "c4d5",
+          "fen": "r2q1rk1/pb1nbpp1/1p2pn1p/2pP4/3P3B/2NBPN2/PP3PPP/2RQ1RK1 b - - 0 11",
+          "key": "56d0863b13a8236ed2189c46f804e679db1ab5e1d06312a181efb67d20a7df47",
+          "elapsedMs": 105000
+        },
+        {
+          "ply": 22,
+          "san": "exd5",
+          "uci": "e6d5",
+          "fen": "r2q1rk1/pb1nbpp1/1p3n1p/2pp4/3P3B/2NBPN2/PP3PPP/2RQ1RK1 w - - 0 12",
+          "key": "0089e7a90dc8927dd7d5e990eb7574254a2916146a47633e42f929cd45305169",
+          "elapsedMs": 110000
+        }
+      ],
+      "timing": "synthetic",
+      "synthetic": true
+    },
+    {
+      "id": "demo-rowan",
+      "eventId": "demo-summer",
+      "title": "Summer Masters · Round 2",
+      "date": "2025-08-21",
+      "result": "1-0",
+      "evidenceId": "fixture-rowan",
+      "white": {
+        "id": "alex",
+        "name": "Alex Rowan",
+        "fideId": null
+      },
+      "black": {
+        "id": "noor",
+        "name": "Noor Bell",
+        "fideId": null
+      },
+      "positions": [
+        {
+          "ply": 0,
+          "san": null,
+          "uci": null,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "key": "05bd4852088c5cfdb74e9b435432b63d6699f8e7502ddb7f44235aa0b1953c6c",
+          "elapsedMs": 0
+        },
+        {
+          "ply": 1,
+          "san": "d4",
+          "uci": "d2d4",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "key": "0781db79a8a749a20af8a1cc71a79dfc84c15a71c3ca07204c022e55a369f793",
+          "elapsedMs": 5000
+        },
+        {
+          "ply": 2,
+          "san": "Nf6",
+          "uci": "g8f6",
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "key": "d0ae5ea8806af3969abcdb811480d0d96fe7623b007037b9c39c2804bf4f62c7",
+          "elapsedMs": 10000
+        },
+        {
+          "ply": 3,
+          "san": "c4",
+          "uci": "c2c4",
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "key": "e50fe10532cab2b5246c7eafb8d841e9e6d873bf2e172eff78c792164cfb043c",
+          "elapsedMs": 15000
+        },
+        {
+          "ply": 4,
+          "san": "e6",
+          "uci": "e7e6",
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "key": "d23691b4dcfa3ab605f2d4a10be0576531621b93e1af5f6f82b537119c4e3915",
+          "elapsedMs": 20000
+        },
+        {
+          "ply": 5,
+          "san": "Nc3",
+          "uci": "b1c3",
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "key": "7b5cd18d5721763788d7b61b7260c9da6cbf298c78d677bd38d5b67c905bf3d6",
+          "elapsedMs": 25000
+        },
+        {
+          "ply": 6,
+          "san": "d5",
+          "uci": "d7d5",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+          "key": "73ac263c378419733d34bace0fac964a675f91a3efa1fd4cb51e1af8db2887db",
+          "elapsedMs": 30000
+        },
+        {
+          "ply": 7,
+          "san": "Nf3",
+          "uci": "g1f3",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 4",
+          "key": "307bb2be0166010fb04410761c62d928b49d58e12108b479a6fc57ed7840b617",
+          "elapsedMs": 35000
+        },
+        {
+          "ply": 8,
+          "san": "Be7",
+          "uci": "f8e7",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5",
+          "key": "36ede9aee39d3015f99cf082b388032f7e40ca4f3362ece4179730288d1e7099",
+          "elapsedMs": 40000
+        },
+        {
+          "ply": 9,
+          "san": "Bf4",
+          "uci": "c1f4",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP1B2/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 5",
+          "key": "a7b41cb973a108f51cd362159a98de69a9ff2e94f5ff98282b5d1178a9db9bd5",
+          "elapsedMs": 45000
+        },
+        {
+          "ply": 10,
+          "san": "O-O",
+          "uci": "e8g8",
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP1B2/2N2N2/PP2PPPP/R2QKB1R w KQ - 4 6",
+          "key": "965bca060129cdfa13f1964782e84290302a46fc929b7ef793c8f4c82b63a2b3",
+          "elapsedMs": 50000
+        },
+        {
+          "ply": 11,
+          "san": "e3",
+          "uci": "e2e3",
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 6",
+          "key": "e0ec455fef71ef585460b848a3dbde5b4191dd9a8a981acf81716ac0bbd4963e",
+          "elapsedMs": 55000
+        },
+        {
+          "ply": 12,
+          "san": "c5",
+          "uci": "c7c5",
+          "fen": "rnbq1rk1/pp2bppp/4pn2/2pp4/2PP1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 7",
+          "key": "3f23ac6fe046df91b6dc1ccf27f7814c6aef1137a80a1522e6e006ea15b424a3",
+          "elapsedMs": 60000
+        },
+        {
+          "ply": 13,
+          "san": "dxc5",
+          "uci": "d4c5",
+          "fen": "rnbq1rk1/pp2bppp/4pn2/2Pp4/2P2B2/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 7",
+          "key": "48342e5a91f707af91773d38ae6c4611227b3bb13e74bc48bfa97e65aef70f68",
+          "elapsedMs": 65000
+        },
+        {
+          "ply": 14,
+          "san": "Bxc5",
+          "uci": "e7c5",
+          "fen": "rnbq1rk1/pp3ppp/4pn2/2bp4/2P2B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+          "key": "2f339ed9f76acd8ee087f9ef9e4a9bc37547719ba665ad5ceb1ea22e78acb523",
+          "elapsedMs": 70000
+        },
+        {
+          "ply": 15,
+          "san": "Qc2",
+          "uci": "d1c2",
+          "fen": "rnbq1rk1/pp3ppp/4pn2/2bp4/2P2B2/2N1PN2/PPQ2PPP/R3KB1R b KQ - 1 8",
+          "key": "2f8f8008da895a763a7ab8331a908a9a089299c58bfc1cd228ba986f84d7ca89",
+          "elapsedMs": 75000
+        },
+        {
+          "ply": 16,
+          "san": "Nc6",
+          "uci": "b8c6",
+          "fen": "r1bq1rk1/pp3ppp/2n1pn2/2bp4/2P2B2/2N1PN2/PPQ2PPP/R3KB1R w KQ - 2 9",
+          "key": "eefaf38c27c0f3945ad908da2f1b0862d7255b6e6842901c10dead9625a6bbfb",
+          "elapsedMs": 80000
+        },
+        {
+          "ply": 17,
+          "san": "Rd1",
+          "uci": "a1d1",
+          "fen": "r1bq1rk1/pp3ppp/2n1pn2/2bp4/2P2B2/2N1PN2/PPQ2PPP/3RKB1R b K - 3 9",
+          "key": "3b80f319fb71da440e1ef1fd17f18ac9cbaa5dd53513ae61d950ee215ef9f381",
+          "elapsedMs": 85000
+        }
+      ],
+      "timing": "synthetic",
+      "synthetic": true
+    },
+    {
+      "id": "demo-vale",
+      "eventId": "demo-winter",
+      "title": "Winter Open · Round 3",
+      "date": "2025-12-03",
+      "result": "0-1",
+      "evidenceId": "fixture-vale",
+      "white": {
+        "id": "noor",
+        "name": "Noor Bell",
+        "fideId": null
+      },
+      "black": {
+        "id": "mira",
+        "name": "Mira Vale",
+        "fideId": null
+      },
+      "positions": [
+        {
+          "ply": 0,
+          "san": null,
+          "uci": null,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "key": "05bd4852088c5cfdb74e9b435432b63d6699f8e7502ddb7f44235aa0b1953c6c",
+          "elapsedMs": 0
+        },
+        {
+          "ply": 1,
+          "san": "d4",
+          "uci": "d2d4",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "key": "0781db79a8a749a20af8a1cc71a79dfc84c15a71c3ca07204c022e55a369f793",
+          "elapsedMs": 5000
+        },
+        {
+          "ply": 2,
+          "san": "d5",
+          "uci": "d7d5",
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+          "key": "56ba6a6f7efc28da06f2a53d7c815d69ed09d490aea9ca5e842cb674cf266599",
+          "elapsedMs": 10000
+        },
+        {
+          "ply": 3,
+          "san": "c4",
+          "uci": "c2c4",
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "key": "b929327763ea5c92fd2456e0f83ba234bf3533bd819a10a6600b6c4fe819bc43",
+          "elapsedMs": 15000
+        },
+        {
+          "ply": 4,
+          "san": "e6",
+          "uci": "e7e6",
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "key": "93e73acc9a7fd2784c720424f70f7f4de8fccabb70b783df230bac98d3704332",
+          "elapsedMs": 20000
+        },
+        {
+          "ply": 5,
+          "san": "Nc3",
+          "uci": "b1c3",
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "key": "3eab956961e3b424bfe989255e3838de68275eb5977c325ce149653611fce77e",
+          "elapsedMs": 25000
+        },
+        {
+          "ply": 6,
+          "san": "Nf6",
+          "uci": "g8f6",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "key": "73ac263c378419733d34bace0fac964a675f91a3efa1fd4cb51e1af8db2887db",
+          "elapsedMs": 30000
+        },
+        {
+          "ply": 7,
+          "san": "Nf3",
+          "uci": "g1f3",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+          "key": "307bb2be0166010fb04410761c62d928b49d58e12108b479a6fc57ed7840b617",
+          "elapsedMs": 35000
+        },
+        {
+          "ply": 8,
+          "san": "Be7",
+          "uci": "f8e7",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 4 5",
+          "key": "36ede9aee39d3015f99cf082b388032f7e40ca4f3362ece4179730288d1e7099",
+          "elapsedMs": 40000
+        },
+        {
+          "ply": 9,
+          "san": "Bg5",
+          "uci": "c1g5",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 5 5",
+          "key": "cf1cd7017fb1f427946315438a1a623927ce780e5bb1896acc613fdd9c64ddae",
+          "elapsedMs": 45000
+        },
+        {
+          "ply": 10,
+          "san": "h6",
+          "uci": "h7h6",
+          "fen": "rnbqk2r/ppp1bpp1/4pn1p/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 6",
+          "key": "e6cad99fcd2f22ec66547616d10f0f117f64467d021333f6a2902eb05b061158",
+          "elapsedMs": 50000
+        },
+        {
+          "ply": 11,
+          "san": "Bxf6",
+          "uci": "g5f6",
+          "fen": "rnbqk2r/ppp1bpp1/4pB1p/3p4/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 0 6",
+          "key": "47eaaaa9c669be8045fe31497866a208e9717abc5261d98dc28456a4076c5e6c",
+          "elapsedMs": 55000
+        },
+        {
+          "ply": 12,
+          "san": "Bxf6",
+          "uci": "e7f6",
+          "fen": "rnbqk2r/ppp2pp1/4pb1p/3p4/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 7",
+          "key": "8ee5eeb0cf2019cfd14d79c154a6b38b44b17363fe829fbd2a904255dbd0aa3c",
+          "elapsedMs": 60000
+        },
+        {
+          "ply": 13,
+          "san": "e3",
+          "uci": "e2e3",
+          "fen": "rnbqk2r/ppp2pp1/4pb1p/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 7",
+          "key": "b405c46266f172250036c73a526fa24f60455a384dfe8e08db6f92116cda6aa8",
+          "elapsedMs": 65000
+        },
+        {
+          "ply": 14,
+          "san": "O-O",
+          "uci": "e8g8",
+          "fen": "rnbq1rk1/ppp2pp1/4pb1p/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 8",
+          "key": "fbf4c42f48d148a330e6be27707920b18f6940f9678c5cfe642c9f5d3aec45ed",
+          "elapsedMs": 70000
+        },
+        {
+          "ply": 15,
+          "san": "Rc1",
+          "uci": "a1c1",
+          "fen": "rnbq1rk1/ppp2pp1/4pb1p/3p4/2PP4/2N1PN2/PP3PPP/2RQKB1R b K - 2 8",
+          "key": "4a92ca2f28069f6cb93039f5f3915f0334be45d8a7a4092fcecb29a7aa1bb9b2",
+          "elapsedMs": 75000
+        },
+        {
+          "ply": 16,
+          "san": "c5",
+          "uci": "c7c5",
+          "fen": "rnbq1rk1/pp3pp1/4pb1p/2pp4/2PP4/2N1PN2/PP3PPP/2RQKB1R w K - 0 9",
+          "key": "bdd40d61737139eb0293158c8bb61653d3549742914a3b37fa8b400cb2f1224f",
+          "elapsedMs": 80000
+        }
+      ],
+      "timing": "synthetic",
+      "synthetic": true
+    },
+    {
+      "id": "demo-future",
+      "eventId": "demo-future-event",
+      "title": "Later fixture · excluded from historical mode",
+      "date": "2026-02-01",
+      "result": "0-1",
+      "evidenceId": "fixture-future",
+      "white": {
+        "id": "eli",
+        "name": "Eli Mercer",
+        "fideId": null
+      },
+      "black": {
+        "id": "mira",
+        "name": "Mira Vale",
+        "fideId": null
+      },
+      "positions": [
+        {
+          "ply": 0,
+          "san": null,
+          "uci": null,
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "key": "05bd4852088c5cfdb74e9b435432b63d6699f8e7502ddb7f44235aa0b1953c6c",
+          "elapsedMs": 0
+        },
+        {
+          "ply": 1,
+          "san": "d4",
+          "uci": "d2d4",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "key": "0781db79a8a749a20af8a1cc71a79dfc84c15a71c3ca07204c022e55a369f793",
+          "elapsedMs": 5000
+        },
+        {
+          "ply": 2,
+          "san": "Nf6",
+          "uci": "g8f6",
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "key": "d0ae5ea8806af3969abcdb811480d0d96fe7623b007037b9c39c2804bf4f62c7",
+          "elapsedMs": 10000
+        },
+        {
+          "ply": 3,
+          "san": "c4",
+          "uci": "c2c4",
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "key": "e50fe10532cab2b5246c7eafb8d841e9e6d873bf2e172eff78c792164cfb043c",
+          "elapsedMs": 15000
+        },
+        {
+          "ply": 4,
+          "san": "e6",
+          "uci": "e7e6",
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "key": "d23691b4dcfa3ab605f2d4a10be0576531621b93e1af5f6f82b537119c4e3915",
+          "elapsedMs": 20000
+        },
+        {
+          "ply": 5,
+          "san": "Nc3",
+          "uci": "b1c3",
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "key": "7b5cd18d5721763788d7b61b7260c9da6cbf298c78d677bd38d5b67c905bf3d6",
+          "elapsedMs": 25000
+        },
+        {
+          "ply": 6,
+          "san": "d5",
+          "uci": "d7d5",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+          "key": "73ac263c378419733d34bace0fac964a675f91a3efa1fd4cb51e1af8db2887db",
+          "elapsedMs": 30000
+        },
+        {
+          "ply": 7,
+          "san": "Nf3",
+          "uci": "g1f3",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 4",
+          "key": "307bb2be0166010fb04410761c62d928b49d58e12108b479a6fc57ed7840b617",
+          "elapsedMs": 35000
+        },
+        {
+          "ply": 8,
+          "san": "Be7",
+          "uci": "f8e7",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5",
+          "key": "36ede9aee39d3015f99cf082b388032f7e40ca4f3362ece4179730288d1e7099",
+          "elapsedMs": 40000
+        },
+        {
+          "ply": 9,
+          "san": "Bg5",
+          "uci": "c1g5",
+          "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 3 5",
+          "key": "cf1cd7017fb1f427946315438a1a623927ce780e5bb1896acc613fdd9c64ddae",
+          "elapsedMs": 45000
+        },
+        {
+          "ply": 10,
+          "san": "h6",
+          "uci": "h7h6",
+          "fen": "rnbqk2r/ppp1bpp1/4pn1p/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R w KQkq - 0 6",
+          "key": "e6cad99fcd2f22ec66547616d10f0f117f64467d021333f6a2902eb05b061158",
+          "elapsedMs": 50000
+        },
+        {
+          "ply": 11,
+          "san": "Bh4",
+          "uci": "g5h4",
+          "fen": "rnbqk2r/ppp1bpp1/4pn1p/3p4/2PP3B/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 6",
+          "key": "aecebe95405485cff38f415d81af044f47fb2bfc2975bc60e53cefcc46ec4260",
+          "elapsedMs": 55000
+        },
+        {
+          "ply": 12,
+          "san": "O-O",
+          "uci": "e8g8",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N2N2/PP2PPPP/R2QKB1R w KQ - 2 7",
+          "key": "d63d390d172734b07b3748d3b0a34882e5260a5d5881186c695d744ba2ceba06",
+          "elapsedMs": 60000
+        },
+        {
+          "ply": 13,
+          "san": "e3",
+          "uci": "e2e3",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 7",
+          "key": "63298c0958a88d4b100603ffa7ec05833a6dcc412de3bd38b874f856d26f6f9e",
+          "elapsedMs": 65000
+        },
+        {
+          "ply": 14,
+          "san": "c5",
+          "uci": "c7c5",
+          "fen": "rnbq1rk1/pp2bpp1/4pn1p/2pp4/2PP3B/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8",
+          "key": "b51c639812222234aba7596e350ac4b83ad392f8f9540b8fca17d4cec3da49b1",
+          "elapsedMs": 70000
+        },
+        {
+          "ply": 15,
+          "san": "dxc5",
+          "uci": "d4c5",
+          "fen": "rnbq1rk1/pp2bpp1/4pn1p/2Pp4/2P4B/2N1PN2/PP3PPP/R2QKB1R b KQ - 0 8",
+          "key": "26a6ab3c4002914a884b65214598f411d01e369c9570c13bbd050538e89bdb29",
+          "elapsedMs": 75000
+        },
+        {
+          "ply": 16,
+          "san": "Bxc5",
+          "uci": "e7c5",
+          "fen": "rnbq1rk1/pp3pp1/4pn1p/2bp4/2P4B/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 9",
+          "key": "adf72fd8104727954fc0d212ea8ca5721b49e4a0ea9604bf84dbf1b1ceb348c1",
+          "elapsedMs": 80000
+        }
+      ],
+      "timing": "synthetic",
+      "synthetic": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "fixture-current",
+      "title": "Authored current-game fixture",
+      "kind": "authored_fixture",
+      "source": "data/fixtures/source.json#demo-current",
+      "publishedAt": "2026-01-15",
+      "description": "Fictional legal chess line created for this project. The date and players are invented. Not a record of a real event.",
+      "synthetic": true
+    },
+    {
+      "id": "fixture-mercer",
+      "title": "Authored Mercer–Bell fixture",
+      "kind": "authored_fixture",
+      "source": "data/fixtures/source.json#demo-mercer",
+      "publishedAt": "2025-11-11",
+      "description": "Fictional historical example with a different move order reaching the same position. The short line is assigned a synthetic draw result for testing aggregates; it is not a complete historical game.",
+      "synthetic": true
+    },
+    {
+      "id": "fixture-rowan",
+      "title": "Authored Rowan–Bell fixture",
+      "kind": "authored_fixture",
+      "source": "data/fixtures/source.json#demo-rowan",
+      "publishedAt": "2025-08-22",
+      "description": "Fictional earlier repertoire example. Synthetic result is test metadata, not an engine or rules assessment of the final position.",
+      "synthetic": true
+    },
+    {
+      "id": "fixture-vale",
+      "title": "Authored Bell–Vale fixture",
+      "kind": "authored_fixture",
+      "source": "data/fixtures/source.json#demo-vale",
+      "publishedAt": "2025-12-04",
+      "description": "Fictional opponent-history example. Synthetic result is test metadata, not an engine or rules assessment of the final position.",
+      "synthetic": true
+    },
+    {
+      "id": "fixture-future",
+      "title": "Authored future-game exclusion fixture",
+      "kind": "authored_fixture",
+      "source": "data/fixtures/source.json#demo-future",
+      "publishedAt": "2026-02-02",
+      "description": "Intentionally dated after the replay event to test that historical queries exclude future games.",
+      "synthetic": true
+    },
+    {
+      "id": "fixture-relationship",
+      "title": "Authored relationship scenario",
+      "kind": "authored_fixture",
+      "source": "data/fixtures/source.json#relationship-rowan-mercer",
+      "publishedAt": "2025-10-01",
+      "description": "In this fictional scenario Eli Mercer is Alex Rowan's reported training partner. This demonstrates sourced relationship behavior and makes no claim about real people or who prepared a move.",
+      "synthetic": true
+    },
+    {
+      "id": "fixture-late-relationship",
+      "title": "Authored later reporting scenario",
+      "kind": "authored_fixture",
+      "source": "data/fixtures/source.json#relationship-vale-mercer",
+      "publishedAt": "2026-02-10",
+      "description": "Fictional training link reported after the replay date. Eligible only in retrospective mode; never evidence available on the day.",
+      "synthetic": true
+    }
+  ],
+  "relationships": [
+    {
+      "id": "relationship-rowan-mercer",
+      "playerIds": [
+        "alex",
+        "eli"
+      ],
+      "kind": "training partner",
+      "validFrom": "2025-10-01",
+      "validTo": null,
+      "knownFrom": "2025-10-01",
+      "confidence": "reported",
+      "evidenceId": "fixture-relationship",
+      "synthetic": true
+    },
+    {
+      "id": "relationship-vale-mercer",
+      "playerIds": [
+        "mira",
+        "eli"
+      ],
+      "kind": "training partner",
+      "validFrom": "2025-12-01",
+      "validTo": null,
+      "knownFrom": "2026-02-10",
+      "confidence": "reported",
+      "evidenceId": "fixture-late-relationship",
+      "synthetic": true
+    }
+  ],
+  "coverage": "Authored demonstration corpus: fictional players and games, not professional chess statistics. All timings are synthetic."
+}

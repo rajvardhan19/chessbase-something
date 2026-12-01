@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "event": {"id": "demo-invitational", "name": "The Meridian Invitational", "startDate": "2026-01-15", "site": "Fictional studio event", "synthetic": true},
+  "currentGameId": "demo-current",
+  "coverage": "Authored demonstration corpus: fictional players and games, not professional chess statistics. All timings are synthetic.",
+  "players": [
+    {"id": "alex", "name": "Alex Rowan", "fideId": null},
+    {"id": "mira", "name": "Mira Vale", "fideId": null},
+    {"id": "eli", "name": "Eli Mercer", "fideId": null},
+    {"id": "noor", "name": "Noor Bell", "fideId": null}
+  ],
+  "games": [
+    {"id": "demo-current", "eventId": "demo-invitational", "title": "Meridian Invitational · Round 1", "date": "2026-01-15", "whiteId": "alex", "blackId": "mira", "result": "*", "evidenceId": "fixture-current", "moves": "d4 Nf6 c4 e6 Nc3 d5 Nf3 Be7 Bg5 h6 Bh4 O-O e3 c5 dxc5 Bxc5 cxd5 exd5 Be2 Nc6 O-O Be6 Rc1 Be7"},
+    {"id": "demo-mercer", "eventId": "demo-autumn", "title": "Autumn Open · Round 4", "date": "2025-11-10", "whiteId": "eli", "blackId": "noor", "result": "1/2-1/2", "evidenceId": "fixture-mercer", "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6 Bd3 Bb7 O-O Nbd7 Rc1 c5 cxd5 exd5"},
+    {"id": "demo-rowan", "eventId": "demo-summer", "title": "Summer Masters · Round 2", "date": "2025-08-21", "whiteId": "alex", "blackId": "noor", "result": "1-0", "evidenceId": "fixture-rowan", "moves": "d4 Nf6 c4 e6 Nc3 d5 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2 Nc6 Rd1"},
+    {"id": "demo-vale", "eventId": "demo-winter", "title": "Winter Open · Round 3", "date": "2025-12-03", "whiteId": "noor", "blackId": "mira", "result": "0-1", "evidenceId": "fixture-vale", "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bg5 h6 Bxf6 Bxf6 e3 O-O Rc1 c5"},
+    {"id": "demo-future", "eventId": "demo-future-event", "title": "Later fixture · excluded from historical mode", "date": "2026-02-01", "whiteId": "eli", "blackId": "mira", "result": "0-1", "evidenceId": "fixture-future", "moves": "d4 Nf6 c4 e6 Nc3 d5 Nf3 Be7 Bg5 h6 Bh4 O-O e3 c5 dxc5 Bxc5"}
+  ],
+  "evidence": [
+    {"id": "fixture-current", "title": "Authored current-game fixture", "kind": "authored_fixture", "source": "data/fixtures/source.json#demo-current", "publishedAt": "2026-01-15", "description": "Fictional legal chess line created for this project. The date and players are invented. Not a record of a real event.", "synthetic": true},
+    {"id": "fixture-mercer", "title": "Authored Mercer–Bell fixture", "kind": "authored_fixture", "source": "data/fixtures/source.json#demo-mercer", "publishedAt": "2025-11-11", "description": "Fictional historical example with a different move order reaching the same position. The short line is assigned a synthetic draw result for testing aggregates; it is not a complete historical game.", "synthetic": true},
+    {"id": "fixture-rowan", "title": "Authored Rowan–Bell fixture", "kind": "authored_fixture", "source": "data/fixtures/source.json#demo-rowan", "publishedAt": "2025-08-22", "description": "Fictional earlier repertoire example. Synthetic result is test metadata, not an engine or rules assessment of the final position.", "synthetic": true},
+    {"id": "fixture-vale", "title": "Authored Bell–Vale fixture", "kind": "authored_fixture", "source": "data/fixtures/source.json#demo-vale", "publishedAt": "2025-12-04", "description": "Fictional opponent-history example. Synthetic result is test metadata, not an engine or rules assessment of the final position.", "synthetic": true},
+    {"id": "fixture-future", "title": "Authored future-game exclusion fixture", "kind": "authored_fixture", "source": "data/fixtures/source.json#demo-future", "publishedAt": "2026-02-02", "description": "Intentionally dated after the replay event to test that historical queries exclude future games.", "synthetic": true},
+    {"id": "fixture-relationship", "title": "Authored relationship scenario", "kind": "authored_fixture", "source": "data/fixtures/source.json#relationship-rowan-mercer", "publishedAt": "2025-10-01", "description": "In this fictional scenario Eli Mercer is Alex Rowan's reported training partner. This demonstrates sourced relationship behavior and makes no claim about real people or who prepared a move.", "synthetic": true},
+    {"id": "fixture-late-relationship", "title": "Authored later reporting scenario", "kind": "authored_fixture", "source": "data/fixtures/source.json#relationship-vale-mercer", "publishedAt": "2026-02-10", "description": "Fictional training link reported after the replay date. Eligible only in retrospective mode; never evidence available on the day.", "synthetic": true}
+  ],
+  "relationships": [
+    {"id": "relationship-rowan-mercer", "playerIds": ["alex", "eli"], "kind": "training partner", "validFrom": "2025-10-01", "validTo": null, "knownFrom": "2025-10-01", "confidence": "reported", "evidenceId": "fixture-relationship", "synthetic": true},
+    {"id": "relationship-vale-mercer", "playerIds": ["mira", "eli"], "kind": "training partner", "validFrom": "2025-12-01", "validTo": null, "knownFrom": "2026-02-10", "confidence": "reported", "evidenceId": "fixture-late-relationship", "synthetic": true}
+  ]
+}
