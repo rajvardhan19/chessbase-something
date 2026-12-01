@@ -58,7 +58,7 @@ The story-triggering change touches temporal behavior. The plan asks for an inde
 
 | ID | Limitation | Owner | Blocks |
 | --- | --- | --- | --- |
-| F1 | M0 gate open: Docker daemon unavailable, so no Neo4j/PostgreSQL schema or warm/cold benchmark. The in-process spike is not a database measurement | Data / integrator | M0, M1 sign-off |
+| F1 | ~~No database benchmark~~ Resolved by P11 ([storage-spike.md](storage-spike.md), D009–D011). M0 still needs the production contract freeze and source decisions | Integrator / owner | M0, M1 sign-off |
 | F2 | Source decisions pending: Lichess broadcast exports (CC BY-SA 4.0), TWIC permission, FIDE terms | Product owner | Real corpus, real sourced example |
 | F3 | `/fixture` and `/games/{id}` send the full prerecorded game. Spoiler protection is presentation-only (D004). A server-side visible-time boundary is needed before live events | Backend | M5 |
 | F4 | Story thresholds (`MIN_STORY_PLY = 4`, budget 3) are reasoned defaults, not evaluated | Data/backend | M3 |

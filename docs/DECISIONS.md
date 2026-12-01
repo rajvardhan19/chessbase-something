@@ -47,3 +47,23 @@ Each historical game contributes only its latest moment. Cards are ordered newes
 ## D008 Test tooling
 
 Playwright 1.65.1 (Apache-2.0) is a root dev dependency for end-to-end journeys in `tests/e2e/`. It starts the API and web servers itself, or reuses running ones. Web unit tests run with Node's built-in test runner and native type stripping; no extra test framework. Next.js 16 writes an `AGENTS.md` during `next dev` by default. That conflicts with the build plan's rule against unsolicited agent policy files, so `agentRules: false` is set in `apps/web/next.config.ts`.
+
+## D009 Move statistics and position history in PostgreSQL
+
+Accepted by the product owner, 2026-11-30, on the M0 storage spike evidence ([storage-spike.md](milestones/storage-spike.md)). PostgreSQL is the canonical store for game records and also serves positions, ordered occurrences, and next-move aggregates. That covers next-move statistics before a cutoff and the games that reached a position. Neo4j remains the graph store for players, documented relationships, evidence, and events (the M7 relationship explorer). Position transitions are not projected into Neo4j unless a later evaluated feature needs graph traversal over them.
+
+At 20,000 synthetic games, PostgreSQL imported 9× faster, used less disk, and answered every lookup class faster, warm and cold. Neo4j's write cost grew with corpus size: each popular move becomes thousands of parallel per-day relationships between the same two positions, and `MERGE` scans them; a relationship-property index did not change the plan. `services/ingestion/stores/neo4j.mjs` stays as the reproducible spike measurement, not a production path. This revises the architecture table in BUILD_PLAN.md ("Graph: position transitions, game occurrences").
+
+## D010 Next-move aggregates: daily played/known rows, monthly rollups for popular moves
+
+Accepted by the integrator, 2026-11-30 (routine, reversible). Aggregate rows are keyed by `(from position, move, played day, first-known day)`. Retrospective queries filter on the played day; "as known then" filters on the first-known day. Because a game cannot be known before it is played, that single filter also excludes later games. Both perspectives keep exact exclusive-day cutoffs, matching D003. Without the known day, aggregates could not honor publication dates.
+
+A monthly rollup (by first-known month) plus the cutoff month's daily rows returns identical results. It cut warm p95 for the most popular positions from 10 ms to 1.5 ms and the cold worst case from 188 ms to 5 ms at 100k games. Rolling up *every* move costs +1.95 GB (+40%) because almost all moves are unique. Maintain rollups only for moves above a daily-row threshold, incrementally in `apply()` (P16). Daily-only is adequate until then: all classes stay under 100 ms at the measured size.
+
+## D011 Keep every occurrence at every ply
+
+Accepted by the integrator for development and M2, 2026-11-30. Revisit with the hosting budget, which is the owner's decision. Half of all occurrences, and 56% of positions, lie beyond ply 40. A ply cap would roughly halve storage, but it would make exact-position lookup and "first seen in our database" claims wrong for deeper positions. The plan forbids doing that silently. If a cap is ever adopted, responses must state the covered depth and fall back explicitly. Measured cost is about 48 KB per game in PostgreSQL without rollups; extrapolations are in the storage spike report.
+
+## D012 Local database environment
+
+Development databases run from `infra/compose.yaml`. On this machine the runtime is Colima (Docker context `colima`) with the standalone `docker-compose` binary, both from Homebrew; no global Docker configuration was changed. Passwords live in the gitignored `.env`. Memory settings fit a 4 GiB VM. Store tests (`npm run test:stores`) wipe local data and are opt-in.

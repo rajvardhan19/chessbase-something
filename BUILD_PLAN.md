@@ -57,8 +57,8 @@ These are defaults for the initial technical spike. Validate maintenance status,
 | Web app | Board, video, context feed, comparison, creator desk, overlay | Next.js and TypeScript; permissively licensed board component |
 | API | Validated queries, timeline sessions, evidence, creator actions | Python and FastAPI |
 | Ingestion worker | Parse, validate, deduplicate, resolve identities, aggregate | Python chess library and background jobs |
-| Graph | Position transitions, game occurrences, players, relationships | Neo4j; benchmark before freezing the physical schema |
-| Durable operational store | Event records, source metadata, creator work, optional accounts and votes | PostgreSQL |
+| Graph | Players, relationships, evidence, events (position transitions moved to PostgreSQL by D009) | Neo4j |
+| Durable operational store | Canonical games, positions, occurrences, move statistics (D009); event records, source metadata, creator work, optional accounts and votes | PostgreSQL |
 | Cache | Hot historical aggregates and analysis | Add Redis only if measurement justifies it |
 | Analysis worker | Cached engine analysis and later model jobs | Stockfish behind a worker interface |
 | Local environment | Repeatable startup and fixtures | Docker Compose plus documented commands |

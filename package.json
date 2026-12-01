@@ -9,6 +9,7 @@
     "dev": "node scripts/dev.mjs",
     "fixtures": "node services/ingestion/build-fixtures.mjs",
     "test:data": "node --test services/ingestion/*.test.mjs",
+    "test:stores": "STORE_TESTS=1 node --test services/ingestion/stores.test.mjs",
     "test:api": ".venv/bin/python -m unittest discover -s services/api/tests -v",
     "test:web": "node --test apps/web/tests/*.test.ts",
     "test:e2e": "playwright test",
@@ -19,7 +20,9 @@
     "setup": "node scripts/setup.mjs"
   },
   "dependencies": {
-    "chess.js": "1.4.0"
+    "chess.js": "1.4.0",
+    "neo4j-driver": "6.3.2",
+    "pg": "8.23.1"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1"

@@ -1,0 +1,245 @@
+{
+  "scope": "M0 storage spike on a SYNTHETIC corpus (deterministic generator, services/ingestion/corpus.mjs). Move popularity is a hash ranking, not chess statistics; real-corpus branching will differ.",
+  "measuredAt": "2026-12-01T04:17:38.854Z",
+  "hardware": {
+    "host": "darwin arm64 Apple M4, 16 GiB",
+    "dockerVm": "2 CPUs, 4095115264 bytes, Ubuntu 24.04.4 LTS"
+  },
+  "software": {
+    "node": "v25.2.1",
+    "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "neo4j": "not measured"
+  },
+  "memory": {
+    "neo4j": "heap 1G, page cache 1G",
+    "postgres": "shared_buffers 512MB, work_mem 32MB"
+  },
+  "boundary": "Latency measured in the Node client (driver + Colima port forward + query). Excludes the FastAPI layer and HTTP.",
+  "corpus": {
+    "games": 100000,
+    "seed": 1,
+    "batch": 500
+  },
+  "stores": "postgres",
+  "import": {
+    "waitForGeneratorMs": 8673,
+    "postgresMs": 1462001,
+    "neo4jMs": 0,
+    "wallMs": 1489335,
+    "generatorThreads": 6
+  },
+  "counts": {
+    "postgres": {
+      "games": 100000,
+      "positions": 7053733,
+      "occurrences": 7995189,
+      "moveRows": 7739406,
+      "moveCount": 7894880
+    },
+    "neo4j": null
+  },
+  "rollup": {
+    "ms": 32056,
+    "rollup": 1227587584,
+    "correctionIndex": 722763776,
+    "rollupRows": 7344872,
+    "matchesDailyOnSamples": true
+  },
+  "retention": {
+    "occurrences": "7995189",
+    "beyondPly40": "3956610",
+    "beyondPly80": "974980",
+    "positionsOnlyBeyondPly40": "3954635"
+  },
+  "aggregates": {
+    "dailyRows": "7739406",
+    "distinctMoves": "7058194",
+    "monthlyRows": "7372240",
+    "maxRowsForOneMove": "17621"
+  },
+  "sampleSizes": {
+    "early": 20,
+    "middle": 20,
+    "rare": 20,
+    "absent": 20
+  },
+  "cutoff": {
+    "date": "2024-07-01",
+    "perspective": "as_known_then"
+  },
+  "diskBytes": {
+    "postgres": {
+      "move_daily": 2446114816,
+      "positions": 1418625024,
+      "occurrences": 1582858240,
+      "games": 62177280,
+      "database": 6745986739
+    },
+    "neo4j": null
+  },
+  "coldMs": {
+    "postgres": {
+      "nextMoves": {
+        "early": {
+          "n": 20,
+          "p50": 11.99,
+          "p95": 187.99,
+          "max": 187.99
+        },
+        "middle": {
+          "n": 20,
+          "p50": 0.88,
+          "p95": 1.28,
+          "max": 1.28
+        },
+        "rare": {
+          "n": 20,
+          "p50": 0.85,
+          "p95": 3.1,
+          "max": 3.1
+        },
+        "absent": {
+          "n": 20,
+          "p50": 0.84,
+          "p95": 1.07,
+          "max": 1.07
+        }
+      },
+      "nextMovesRollup": {
+        "early": {
+          "n": 20,
+          "p50": 2.41,
+          "p95": 5.22,
+          "max": 5.22
+        },
+        "middle": {
+          "n": 20,
+          "p50": 1.16,
+          "p95": 2.85,
+          "max": 2.85
+        },
+        "rare": {
+          "n": 20,
+          "p50": 1.09,
+          "p95": 1.42,
+          "max": 1.42
+        },
+        "absent": {
+          "n": 20,
+          "p50": 0.92,
+          "p95": 1.53,
+          "max": 1.53
+        }
+      },
+      "recentGames": {
+        "early": {
+          "n": 20,
+          "p50": 2.02,
+          "p95": 14.94,
+          "max": 14.94
+        },
+        "middle": {
+          "n": 20,
+          "p50": 0.93,
+          "p95": 1.56,
+          "max": 1.56
+        },
+        "rare": {
+          "n": 20,
+          "p50": 0.87,
+          "p95": 3.06,
+          "max": 3.06
+        },
+        "absent": {
+          "n": 20,
+          "p50": 0.81,
+          "p95": 0.9,
+          "max": 0.9
+        }
+      }
+    }
+  },
+  "coldNote": "One pass per key right after restart and VM page-cache drop; caches and Neo4j query plans start empty. Later keys in a class benefit from pages loaded by earlier ones. Postgres classes run before Neo4j.",
+  "warmMs": {
+    "postgres": {
+      "nextMoves": {
+        "early": {
+          "n": 100,
+          "p50": 2.81,
+          "p95": 10.01,
+          "max": 19.98
+        },
+        "middle": {
+          "n": 100,
+          "p50": 0.49,
+          "p95": 0.62,
+          "max": 2.02
+        },
+        "rare": {
+          "n": 100,
+          "p50": 0.49,
+          "p95": 0.73,
+          "max": 2.58
+        },
+        "absent": {
+          "n": 100,
+          "p50": 0.47,
+          "p95": 0.54,
+          "max": 1.93
+        }
+      },
+      "nextMovesRollup": {
+        "early": {
+          "n": 100,
+          "p50": 0.95,
+          "p95": 1.49,
+          "max": 2.74
+        },
+        "middle": {
+          "n": 100,
+          "p50": 0.59,
+          "p95": 0.64,
+          "max": 1.82
+        },
+        "rare": {
+          "n": 100,
+          "p50": 0.57,
+          "p95": 0.94,
+          "max": 1.82
+        },
+        "absent": {
+          "n": 100,
+          "p50": 0.57,
+          "p95": 0.61,
+          "max": 2.42
+        }
+      },
+      "recentGames": {
+        "early": {
+          "n": 100,
+          "p50": 0.5,
+          "p95": 0.6,
+          "max": 1.54
+        },
+        "middle": {
+          "n": 100,
+          "p50": 0.46,
+          "p95": 0.5,
+          "max": 2.19
+        },
+        "rare": {
+          "n": 100,
+          "p50": 0.45,
+          "p95": 0.49,
+          "max": 0.96
+        },
+        "absent": {
+          "n": 100,
+          "p50": 0.45,
+          "p95": 0.5,
+          "max": 2.31
+        }
+      }
+    }
+  }
+}

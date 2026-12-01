@@ -1,11 +1,16 @@
 # Optional infrastructure, not required for the synthetic viewer.
 # Start only with a running Docker engine and local .env passwords:
 # docker compose --env-file .env -f infra/compose.yaml up -d
+# Memory is sized for a 4 GiB Docker VM (the M0 spike machine); raise it for larger corpora.
+name: chess-intelligence
 services:
   neo4j:
     image: neo4j:5.26-community
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD in .env}
+      NEO4J_server_memory_heap_initial__size: 1G
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 1G
     ports:
       - "127.0.0.1:7474:7474"
       - "127.0.0.1:7687:7687"
@@ -18,6 +23,7 @@ services:
       retries: 12
   postgres:
     image: postgres:17
+    command: ["postgres", "-c", "shared_buffers=512MB", "-c", "work_mem=32MB"]
     environment:
       POSTGRES_DB: chess_intelligence
       POSTGRES_USER: chess

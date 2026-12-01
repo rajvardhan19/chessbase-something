@@ -29,6 +29,19 @@ For e2e, run `npx playwright install chromium` once, or use an installed Chrome 
 
 After editing `data/fixtures/source.json`, run `npm run fixtures` and restart the API.
 
+## Storage spike (optional, M0)
+
+The demo does not need databases. To run Neo4j and PostgreSQL locally (Docker or Colima, plus Compose):
+
+```sh
+cp .env.example .env   # then set your own local passwords
+docker compose --env-file .env -f infra/compose.yaml up -d --wait   # or: docker-compose ...
+npm run test:stores    # correctness against both databases — WIPES their local data
+node services/ingestion/spike.mjs --games 20000 --reset   # synthetic import + latency benchmark
+```
+
+With Colima, use its context: `DOCKER_CONTEXT=colima`. Results are in [docs/milestones/storage-spike.md](docs/milestones/storage-spike.md).
+
 ## Layout
 
 | Path | What it is |
