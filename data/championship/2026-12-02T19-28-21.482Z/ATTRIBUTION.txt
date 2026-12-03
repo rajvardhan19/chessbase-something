@@ -1,0 +1,3 @@
+Game records: Lichess broadcasts, https://database.lichess.org/#broadcasts
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Raw PGN retained; normalized display data documents changes per game. Photos not imported.
