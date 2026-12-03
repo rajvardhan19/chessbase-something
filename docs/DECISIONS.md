@@ -79,3 +79,73 @@ Rules that keep PostgreSQL answers equal to the in-memory ones:
 - Aggregates include every stored game, so the replayed game's own contribution is subtracted when it falls inside the window.
 - The served database holds evidence-linked games only; the backend refuses to start otherwise.
 - Tests and benchmarks use their own databases (`chess_test`, `chess_api_test`, `chess_spike`).
+
+## D014 Repeated positions do not create false story moments
+
+Accepted 2026-12-01 after independent P10 review. Evaluate continuity across all occurrences of a position within each historical game. Suppress a transposition moment if any matching occurrence has the current predecessor; suppress a departure if any occurrence of the shared predecessor has the current continuation. A later or earlier visit with a different continuation is not sufficient to say that this game left the historical line.
+
+This conservative game-level rule applies identically in FixtureHistory and PostgresHistory. Genuine transpositions and departures still produce cards. Historical comparison continues to identify the selected occurrence explicitly. Regression tests include identical legal knight repetitions and a real departure after those repetitions; PostgreSQL regressions use the separate `chess_repetition_test` database.
+
+## D015 Continuous integration and backend identity
+
+Accepted 2026-12-01. GitHub Actions checks locked installation, regenerated fixture drift, unit/type checks, a production build, PostgreSQL parity, and browser journeys for both history sources. CI uses fresh local servers and disposable PostgreSQL service data. It has read-only repository permissions and no deployment step.
+
+The browser suite checks backend identity and a working context query before journeys. An already-running fixture API must not make a requested PostgreSQL run appear to pass. Workflow syntax and underlying commands are validated locally; hosted execution is pending because no Git remote is configured. See `docs/CI.md`.
+
+## D016 Persisted provenance and saved source snapshots
+
+Accepted for the fixture implementation, 2026-12-01 (P18). PostgreSQL owns source registry records and evidence metadata alongside game records. Source records include their origin and license-status text; authored fixture data is labeled project-authored without assigning a new public license. No external source is adopted by this change.
+
+Additive schema creation and `db:provenance` backfill leave game projections intact. Metadata updates and evidence-linked game imports share a transaction lock; publication dates must equal the game's stored known date. A change that would move existing counts across a temporal cutoff is refused until an atomic correction path exists. The synthetic unsourced benchmark remains possible, but such a corpus cannot be served as evidence-backed history.
+
+Context responses resolve referenced evidence from the active backend. Relationship topology remains fixture-owned until M7; its supporting metadata and publication checks are database-owned in PostgreSQL mode. The API rejects missing evidence or inconsistent dates rather than falling back to fixture metadata. Large-corpus cost of the conservative request-time validation and cross-query snapshot consistency remain production hardening work.
+
+Creator storage v3 preserves the factual card and evidence as they appeared when saved. Existing v2 wording/selection migrates with explicit missing-source status rather than fabricated snapshots. Saved snapshots are historical editorial artifacts, not a promise that the source remains current. Source corrections/removals affecting already-saved material need a later review workflow.
+
+## D017 Public replay prefixes and server-owned release ceilings
+
+Accepted for the fixture implementation, 2026-12-01 (P13). Replace the public full-fixture download with a version 2 metadata manifest and scoped replay frames. Keep internal fixtures and context responses at version 1. Current-game retrieval through either route serializes only the requested prefix and masks the result until the last recorded ply.
+
+All context and game requests must name the registered replay and a released ply. Both perspectives restrict the exclusive game cutoff to the earlier of game date and event start; retrospective relaxes publication knowledge, not game chronology. Prior games retain full continuations for comparison. Responses use no-store caching.
+
+Default archived replay permits intentional seeking ahead. A server-owned callable can restrict released plies, including direct endpoint access; no client input changes this ceiling. A live feed adapter, authentication, release scheduling, and production anti-cheating boundary are still M5 work. The client aborts superseded requests, checks frame/context scope, hides stale boards during seeks, and suspends overlay eligibility while the matching frame is unavailable. Historical cache keys include replay, cutoff, and perspective.
+
+## D018 Atomic initial imports and sparse rollup maintenance
+
+Accepted for local ingestion, 2026-12-02 (P16). Initial imports target an explicitly named empty game corpus. Stream bounded batches through the existing UNNEST writer inside one transaction, retain primary keys, and build secondary query indexes after loading. Refuse populated corpora rather than replacing them. Metadata preparation remains a separate committed step; game-load failure restores game data and indexes.
+
+Implement D010's popular-move rollups using a persisted minimum daily-row threshold, initially 32. Recompute affected move pairs in the same transaction as daily updates, including promotion into and removal from the sparse rollup. Queries fall back to daily rows for unrolled moves. The threshold is provisional, and production-scale performance awaits P17. The Python API remains on its validated daily query path.
+
+Serialize import writes using the existing provenance lock and verify expected canonical hashes after acquiring it. Reject stale deltas with a retry requirement rather than silently adding duplicate counts. Initial loads are offline and atomic, not resumable; memory is batch-bounded but transaction/WAL size is not. See the ingestion runbook for the NDJSON contract and isolated test databases.
+
+## D019 Consistent response snapshots
+
+Accepted 2026-12-02 (P19a). Each synchronous PostgreSQL data response uses one read-only repeatable-read transaction. Route and context-engine scopes nest on the same thread-local connection; successful provenance validation is reused only within that snapshot. Direct context-engine calls receive the same protection. Roll back and clear session state on errors.
+
+This removes the possibility of combining earlier game/aggregate reads with later source metadata within one response. Subsequent requests see committed changes normally. Eligible count and limited evidence references use one query. Full-corpus validation and story scan bounds remain open; separate HTTP responses do not share a database snapshot. No production-scale latency claim is made by this change.
+
+## D020 Exact story selection before game materialization
+
+Accepted 2026-12-02 (P19b). PostgreSQL computes one latest story moment per game, then applies the same feed ranking as the context engine before fetching historical game records. Restrict output to the existing three-card budget; novelty can displace one of these candidates later. Preserve repeated-position suppression, departure precedence, earliest occurrence selection, connection/player/history category priority, and lexical card-ID ties.
+
+This bounds API candidate transfer and full-game materialization without approximating counts or changing selected cards. It does not bound internal SQL scan/sort cost. Keep the in-memory engine unbounded as the test reference. Changes to feed ranking must update both paths and retain cross-backend parity tests. Scalability of provenance validation and internal story scans remains open.
+
+## D021 Bounded history statements and pool waits
+
+Accepted 2026-12-02 (P19c). PostgreSQL read transactions set a local statement timeout, default five seconds, configurable from 1 to 60,000 milliseconds. The shared pool waits at most two seconds for capacity. Cancellation and saturation return retryable 503 responses without partial data; rollback and discard failed connections. Do not disable provenance checks to make timed-out requests succeed.
+
+These bounds protect individual database statements and connection capacity waits. They are not a response-wide deadline or a replacement for efficient query plans and scalable provenance validation. The existing fixture mode is unaffected.
+
+## D022 Championship broadcast preview
+
+Accepted under the user's championship request, 2026-12-02. Use the Lichess official championship broadcast as the first real-game integration. Anonymous metadata and round-PGN requests succeeded during verification; support an optional server-side `study:read` token because official endpoint specs declare that scope. Never require account-write permissions for this read-only use.
+
+Keep the initial capture separate from the synthetic database and context claims. Preserve raw source records, checksums, attribution, license links, and normalization notes. Broadcast games are declared CC BY-SA 4.0 by the official database source. Photos and article text are excluded.
+
+The first seven-game capture contained inconsistent PGN and scheduled dates. Display both with a warning and admit none of these records to historical statistics until reviewed. First-observed time is not original publication time. Expose recorded snapshots with explicit freshness/status labels; do not call them a live feed. Streaming, corrections, historical-source integration, and public deployment remain next steps.
+
+## D023 Real broadcast revisions and narrow retrospective history
+
+Accepted for the local championship pilot, 2026-12-02. Consume full-game PGN revisions through the Lichess streaming endpoint. Persist each validated changed revision before updating the atomic visible snapshot. Treat takebacks as corrections, preserve source dates, reject incomplete frames, and retain the last valid state during reconnects. One writer owns capture/history/stream publication. Consumer heartbeat and last game observation are distinct; neither promises real-time source latency.
+
+Adopt the official 2024 Gukesh–Ding match as a small attributed comparison corpus after automatic legality, player-ID, completed-result, and date/schedule checks. Original publication timestamps are unknown; serve retrospective exact-position cards only. Fourteen games do not justify broad novelty/rarity claims or preparation-team inference. The file-backed pilot is separate from the synthetic fixture database and does not yet replace the production PostgreSQL ingestion design.

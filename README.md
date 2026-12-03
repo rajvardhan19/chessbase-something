@@ -1,10 +1,14 @@
-# Chess Event Intelligence Platform
+# Continuum · Opening Universe
 
-A chess viewing and research platform that connects live or replayed games to historical positions, player tendencies, and sourced professional relationships.
+An interactive 3D opening map with exact-position transpositions, searchable openings, gold historic landmarks, and local bot practice. Open `/` or `/explore`. The map fills the viewport; selecting a node opens a compact preview, and **Play from here** launches a dedicated `/play` tab while preserving the original map. Use White openings / Black defenses to filter repertoire families; choosing Black also orients practice for Black. Scroll to zoom, drag to orbit, Shift-drag to pan, or select a position and choose Move closer. The standalone opening collection needs no API key or championship feed.
 
-**Status:** the first demonstration runs locally on a synthetic fixture corpus. It covers replay with evidence-backed context cards, a historical comparison mini-board with first divergence, and a creator card queue with a local overlay preview. The M0 gate (database benchmark, production contract freeze, data-source decisions) is still open. See the [task ledger](docs/TASKS.md) and the [P09 review](docs/milestones/M1-first-demo-review.md).
+The starter collection contains 19 named Lichess CC0 opening lines, six illustrative transposition routes, and two sourced historic landmarks (Opera Game and Evergreen Game). The graph contains 103 positions and five convergences; it is intentionally not exhaustive. Historic continuations are revealed only on request. The practice opponent is a bounded local search bot, not Stockfish or an Elo-rated engine.
 
-All players, games, relationships, and timings in the demo are fictional and labeled as such in the UI.
+Earlier event-viewing work remains available at `/championship`, with the synthetic replay desk at `/demo` and creator overlay at `/overlay`.
+
+**Legacy event-platform status:** the first demonstration runs locally on a synthetic fixture corpus, with in-memory or PostgreSQL history. Replay, evidence-backed context cards, historical comparison, and a local creator overlay have passed browser checks. The database spike and independent temporal review are complete; M0 still needs the production contract freeze and data-source decisions. See the [task ledger](docs/TASKS.md), [P09 review](docs/milestones/M1-first-demo-review.md), and [P10 review](docs/milestones/P10-temporal-review.md).
+
+All players, games, relationships, and timings in the `/demo` replay fixture are fictional and labeled as such in the UI.
 
 ## Run it
 
@@ -27,6 +31,10 @@ npm run build         # production build of the web app
 
 For e2e, run `npx playwright install chromium` once, or use an installed Chrome with `E2E_BROWSER_CHANNEL=chrome npm run test:e2e`.
 
+[GitHub Actions](.github/workflows/ci.yml) runs unit/type checks, a production build, PostgreSQL parity tests, and browser journeys for both backends. See the [CI runbook](docs/CI.md) for local equivalents and hosted-run status. Browser tests reject a reused API with the wrong backend; use `CI=1` to require fresh servers when ports 3000 and 8000 are free.
+
+Replay bootstrap now returns metadata only; moves are fetched through the selected position, and historical-game requests share its cutoff. Recorded replays remain freely seekable. See the [API contract](packages/contracts/README.md).
+
 After editing `data/fixtures/source.json`, run `npm run fixtures` and restart the API.
 
 ## Storage spike (optional, M0)
@@ -48,6 +56,8 @@ HISTORY_BACKEND=postgres npm run dev
 npm run test:e2e:postgres                # same browser journeys against the database
 ```
 
+If the fixture database was loaded before P18, run `npm run db:provenance` once to add source/evidence metadata without resetting game data. Context cards now use this persisted evidence, and saved creator cards retain the original source snapshot. See the [P18 handoff](docs/milestones/P18-durable-evidence.md).
+
 With Colima, use its context: `DOCKER_CONTEXT=colima`. Results are in [docs/milestones/storage-spike.md](docs/milestones/storage-spike.md).
 
 ## Layout
@@ -60,7 +70,7 @@ With Colima, use its context: `DOCKER_CONTEXT=colima`. Results are in [docs/mile
 | `packages/contracts/` | Shared TypeScript contract for API payloads ([README](packages/contracts/README.md)) |
 | `data/fixtures/` | Authored synthetic corpus and generated outputs ([README](data/fixtures/README.md)) |
 | `tests/e2e/` | Playwright journeys for the first demonstration |
-| `infra/` | Optional Neo4j/PostgreSQL Compose config (not used by the demo yet) |
+| `infra/` | Neo4j/PostgreSQL Compose config; PostgreSQL powers the optional database-backed demo |
 | `docs/` | Decisions, licenses, source review, task ledger, milestone reports |
 
 ## Planning documents
@@ -68,3 +78,15 @@ With Colima, use its context: `DOCKER_CONTEXT=colima`. Results are in [docs/mile
 - [Build plan](BUILD_PLAN.md): product scope, architecture, contracts, milestones, acceptance gates.
 - [Decisions](docs/DECISIONS.md) and [license register](docs/LICENSES.md).
 - [Agent task template](docs/AGENT_TASK_TEMPLATE.md) for bounded multi-agent assignments.
+
+For an initial historical import into an empty staging database, use `npm run db:bulk -- --database NAME --input records.ndjson --metadata metadata.json`. The [ingestion runbook](services/ingestion/README.md) explains the format, atomic rollback, and incremental rollups.
+
+## Real championship preview
+
+Run `npm run championship:capture` and start the app with `npm run dev`, then open `/championship`. This separate page replays captured Gukesh–Sindarov broadcast games with attribution and date-verification notices. It is not an automatically updating live feed; historical intelligence is not connected yet. See [capture details](data/championship/README.md).
+
+For the real-event pilot, `npm run championship:history` loads the reviewed 2024 match, and `npm run championship:watch` consumes live PGN revisions. Run these serially. The championship page shows feed status and retrospective exact-position cards; see the capture runbook for limits and source attribution.
+
+### Chess connection atlas
+
+Open `http://127.0.0.1:3000/explore` with the local dev server running. The atlas shows position transpositions from the reviewed historical corpus and a sourced player-opponent network. Drag to orbit, use +/− to zoom, and select a purple junction to compare actual move orders. Coverage is limited to imported records and the first ten moves, not all possible openings. See `docs/tasks/P21-connection-atlas.md`.

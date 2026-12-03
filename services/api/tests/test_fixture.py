@@ -31,7 +31,7 @@ class GeneratedFixtureTests(unittest.TestCase):
         self.assertEqual(match["type"], "transposition")
         self.assertEqual(match["matchedPly"], 8)
         self.assertIsNone(match["firstDivergencePly"])
-        historical = self.client.get("/games/demo-mercer").json()
+        historical = self.client.get("/games/demo-mercer?gameId=demo-current&ply=8&asOf=2026-01-15").json()
         self.assertEqual(result["position"]["key"], historical["positions"][8]["key"])
         self.assertNotEqual(self.fixture["games"][0]["positions"][5]["uci"], historical["positions"][5]["uci"])
 
@@ -74,11 +74,8 @@ class GeneratedFixtureTests(unittest.TestCase):
     def test_retrospective_still_applies_game_date_cutoff(self):
         original = self.context(8, perspective="retrospective")
         self.assertNotIn("demo-future", [item["gameId"] for item in original["matches"]])
-        exclusive = self.context(8, cutoff="2026-02-01", perspective="retrospective")
-        self.assertNotIn("demo-future", [item["gameId"] for item in exclusive["matches"]])
-        later = self.context(8, cutoff="2026-02-03", perspective="retrospective")
-        self.assertIn("demo-future", [item["gameId"] for item in later["matches"]])
-        self.assertEqual(later["sampleSize"], 4)
+        for cutoff in ("2026-02-01", "2026-02-03"):
+            self.assertEqual(self.client.get("/context", params={"gameId": "demo-current", "ply": 8, "asOf": cutoff, "perspective": "retrospective"}).status_code, 422)
 
     def test_publication_day_is_excluded_in_historical_mode(self):
         before_publication = self.context(8, cutoff="2025-11-11")
@@ -131,10 +128,15 @@ class GeneratedFixtureTests(unittest.TestCase):
                     self.assertEqual(seen.setdefault(card["id"], card), card, "a card must not change after it triggers")
 
     def test_later_reported_relationship_only_in_retrospective(self):
-        historical = self.context(8, game_id="demo-vale", cutoff="2025-12-03")
+        from copy import deepcopy
+        data = deepcopy(self.fixture)
+        data["currentGameId"] = "demo-vale"
+        client = TestClient(create_app(data))
+        params = {"gameId": "demo-vale", "ply": 8, "asOf": "2025-12-03"}
+        historical = client.get("/context", params=params).json()
         known_match = next(item for item in historical["matches"] if item["gameId"] == "demo-mercer")
         self.assertIsNone(known_match["relationshipId"])
-        retrospective = self.context(8, game_id="demo-vale", cutoff="2025-12-03", perspective="retrospective")
+        retrospective = client.get("/context", params={**params, "perspective": "retrospective"}).json()
         later_match = next(item for item in retrospective["matches"] if item["gameId"] == "demo-mercer")
         self.assertEqual(later_match["relationshipId"], "relationship-vale-mercer")
         self.assertIn("fixture-late-relationship", later_match["evidenceIds"])

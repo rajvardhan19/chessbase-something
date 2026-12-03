@@ -1,5 +1,7 @@
 # P09 — First demonstration: integration review
 
+Follow-up on 2026-12-01: P11 completed the storage spike, P15 added PostgreSQL history, [P10](P10-temporal-review.md) completed the independent temporal review and fixed repetition-related false stories, and P14 added [CI](../CI.md). The sections below preserve the original P09 findings; F1, F7's local workflow work, and F10 are now resolved. Hosted CI execution, source decisions, and the production contract freeze remain open.
+
 Reviewed 2026-11-30 by Claude Code (integrator role), continuing from the Codex build of P00–P08. Codex's work ended right before its planned browser verification; this review ran that verification, fixed the gaps it found, and recorded results below.
 
 **Outcome:** the first demonstration works end to end on the synthetic fixture corpus, and every check below passes. M1 is **not** marked complete. Per D001 the M0 gate (database benchmark, production contract freeze, source decisions) is still open, and the "real sourced example" requirement is blocked on source decisions.

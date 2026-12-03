@@ -1,0 +1,116 @@
+name: Project checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Unit tests and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies and regenerate fixtures
+        run: npm run setup
+      - name: Check generated fixture drift
+        run: git diff --exit-code -- data/fixtures/demo.json data/fixtures/graph.json
+      - name: Unit tests and type checks
+        run: npm test
+        env:
+          HISTORY_BACKEND: fixture
+      - name: Production build
+        run: npm run build
+
+  browser:
+    name: Browser journeys (${{ matrix.backend }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [fixture, postgres]
+    # Each job gets a disposable database. Never target a developer or production store.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: chess
+          POSTGRES_PASSWORD: ci-only-disposable
+          POSTGRES_DB: chess_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U chess -d chess_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: chess
+      POSTGRES_PASSWORD: ci-only-disposable
+      POSTGRES_DB: chess_ci
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+      - run: npm run setup
+      - name: PostgreSQL parity checks
+        if: matrix.backend == 'postgres'
+        run: .venv/bin/python -m unittest services.api.tests.test_postgres_parity services.api.tests.test_evidence services.api.tests.test_story_budget -vf
+        env:
+          STORE_TESTS: "1"
+          HISTORY_BACKEND: fixture
+      - name: Provenance import checks
+        if: matrix.backend == 'postgres'
+        run: npm run test:provenance
+      - name: Atomic bulk import and incremental rollup checks
+        if: matrix.backend == 'postgres'
+        run: npm run test:bulk
+      - name: Load disposable browser fixture database
+        if: matrix.backend == 'postgres'
+        run: npm run db:load
+      - name: Install Chromium and Linux browser dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Browser journeys
+        run: npm run test:e2e
+        env:
+          HISTORY_BACKEND: ${{ matrix.backend }}
+      - name: Preserve failure traces and browser report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-failure-${{ matrix.backend }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

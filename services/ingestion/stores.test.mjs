@@ -10,6 +10,7 @@ import { delta, fromFixture } from './projection.mjs';
 import { storeConfig } from './stores/config.mjs';
 import { Neo4jStore } from './stores/neo4j.mjs';
 import { PostgresStore } from './stores/postgres.mjs';
+import { fixtureProvenance } from './provenance.mjs';
 
 const enabled = process.env.STORE_TESTS === '1';
 const source = JSON.parse(readFileSync(new URL('../../data/fixtures/source.json', import.meta.url), 'utf8'));
@@ -41,6 +42,8 @@ test('storage spike against live databases', { skip: !enabled && 'set STORE_TEST
   const load = list => importGames(pg, [graph], list);
   t.after(async () => { await pg.close(); await graph.close(); });
   await pg.reset(); await graph.reset();
+  const provenance = fixtureProvenance(buildFixture(source));
+  await pg.upsertProvenance(provenance.sources, provenance.evidence);
 
   const first = await load(games);
   assert.deepEqual(first, { inserted: games.length, corrected: 0, unchanged: 0 });

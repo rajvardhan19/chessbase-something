@@ -12,8 +12,8 @@ class ApiTests(unittest.TestCase):
 
     def test_health_and_fixture(self):
         self.assertEqual(self.client.get("/health").json()["mode"], "synthetic_fixture")
-        self.assertEqual(self.client.get("/fixture").json()["version"], 1)
-        self.assertEqual(self.client.get("/games/current").status_code, 200)
+        self.assertEqual(self.client.get("/fixture").json()["version"], 2)
+        self.assertEqual(self.client.get("/games/current?gameId=current&ply=2&asOf=2026-01-15").status_code, 200)
 
     def test_valid_context(self):
         response = self.client.get("/context", params={"gameId": "current", "ply": 2, "asOf": "2026-01-15"})
@@ -36,13 +36,12 @@ class ApiTests(unittest.TestCase):
                 self.assertEqual(self.client.get("/context", params=params).status_code, 422)
 
     def test_unknown_game(self):
-        self.assertEqual(self.client.get("/games/unknown").status_code, 404)
+        self.assertEqual(self.client.get("/games/unknown?gameId=current&ply=2&asOf=2026-01-15").status_code, 404)
         self.assertEqual(self.client.get("/context?gameId=unknown&ply=2&asOf=2026-01-15").status_code, 404)
 
     def test_retrospective_cutoff_is_explicit(self):
         response = self.client.get("/context?gameId=current&ply=2&asOf=2026-02-01&perspective=retrospective")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["sampleSize"], 2)
+        self.assertEqual(response.status_code, 422)
 
 
 if __name__ == "__main__":

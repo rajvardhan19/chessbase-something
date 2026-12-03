@@ -40,13 +40,20 @@ class ContextEngine:
         self.fixture = fixture
         self.min_story_ply = max(1, min_story_ply)
         self.games = {game["id"]: game for game in fixture["games"]}
-        self.evidence = {item["id"]: item for item in fixture["evidence"]}
         self.players = {game[color]["id"]: game[color] for game in fixture["games"] for color in ("white", "black")}
         self.history = history if history is not None else FixtureHistory(fixture)
 
-    def eligible_relations(self, current: dict, window: Window) -> list[dict]:
+    @property
+    def evidence(self) -> dict[str, dict]:
+        """Replay bootstrap evidence comes from the selected history source."""
+        ids = {g["evidenceId"] for g in self.fixture["games"]}
+        ids.update(r["evidenceId"] for r in self.fixture["relationships"])
+        return self.history.evidence_records(ids)
+
+    def eligible_relations(self, current: dict, window: Window, evidence: dict | None = None) -> list[dict]:
         """Relationships valid on the replayed game's date, evidenced, and (as known then) public before the cutoff."""
         played_on = source_date(current["date"])
+        evidence = evidence if evidence is not None else self.history.evidence_records(r["evidenceId"] for r in self.fixture["relationships"])
         eligible = []
         for relation in sorted(self.fixture["relationships"], key=lambda item: item["id"]):
             first, second = relation["playerIds"]
@@ -54,28 +61,28 @@ class ContextEngine:
                 continue
             if relation["validTo"] is not None and source_date(relation["validTo"]) < played_on:
                 continue
-            evidence = self.evidence.get(relation["evidenceId"])
-            if evidence is None:
+            record = evidence.get(relation["evidenceId"])
+            if record is None:
                 continue
-            if window.perspective == "as_known_then" and (source_date(relation["knownFrom"]) >= window.cutoff or source_date(evidence["publishedAt"]) >= window.cutoff):
+            if window.perspective == "as_known_then" and (source_date(relation["knownFrom"]) >= window.cutoff or source_date(record["publishedAt"]) >= window.cutoff):
                 continue
             eligible.append(relation)
         return eligible
 
-    def relationship(self, current: dict, historical: dict, window: Window) -> dict | None:
+    def relationship(self, current: dict, historical: dict, window: Window, relations: list | None = None) -> dict | None:
         current_players = {current["white"]["id"], current["black"]["id"]}
         historical_players = {historical["white"]["id"], historical["black"]["id"]}
-        for relation in self.eligible_relations(current, window):
+        for relation in relations if relations is not None else self.eligible_relations(current, window):
             first, second = relation["playerIds"]
             if (first in current_players and second in historical_players) or (second in current_players and first in historical_players):
                 return relation
         return None
 
-    def personal_players(self, current: dict, window: Window) -> set[str]:
+    def personal_players(self, current: dict, window: Window, relations: list | None = None) -> set[str]:
         """Current participants plus players linked to them by an eligible relationship."""
         current_players = {current["white"]["id"], current["black"]["id"]}
         personal = set(current_players)
-        for relation in self.eligible_relations(current, window):
+        for relation in relations if relations is not None else self.eligible_relations(current, window):
             first, second = relation["playerIds"]
             if first in current_players:
                 personal.add(second)
@@ -84,13 +91,29 @@ class ContextEngine:
         return personal
 
     def query(self, game_id: str, ply: int, as_of: date, perspective: str) -> dict:
+        with self.history.read_session():
+            return self._query(game_id, ply, as_of, perspective)
+
+    def _query(self, game_id: str, ply: int, as_of: date, perspective: str) -> dict:
+        self.history.validate_provenance()
         current = self.games[game_id]
         position = current["positions"][ply]
         window = Window(as_of, perspective, current["id"])
+        relation_evidence = self.history.evidence_records(r["evidenceId"] for r in self.fixture["relationships"])
+        relations = self.eligible_relations(current, window, relation_evidence)
         current_prefix = [item["uci"] for item in current["positions"][1:ply + 1]]
 
         found = self.history.matches(position, window, MATCH_LIMIT)
-        moments = self.story_moments(current, ply, window)
+        participants = {current["white"]["id"], current["black"]["id"]}
+        connected = set()
+        for relation in relations:
+            first, second = relation["playerIds"]
+            if first in participants:
+                connected.add(second)
+            if second in participants:
+                connected.add(first)
+        moments = self.story_moments(current, ply, window, self.personal_players(current, window, relations),
+                                     ranking={"connected": connected, "participants": participants, "limit": CARD_BUDGET})
         historical = self.history.games({game_id for game_id, _ in found} | {moment["gameId"] for moment in moments})
         for game in historical.values():
             for color in ("white", "black"):
@@ -99,7 +122,7 @@ class ContextEngine:
         matches: list[dict] = []
         for match_game_id, index in found:
             past = historical[match_game_id]
-            relation = self.relationship(current, past, window)
+            relation = self.relationship(current, past, window, relations)
             matches.append({
                 "gameId": match_game_id, "matchedPly": index, "currentPly": ply,
                 "type": "exact_position" if current_prefix == [item["uci"] for item in past["positions"][1:index + 1]] else "transposition",
@@ -115,7 +138,7 @@ class ContextEngine:
         cards = []
         for moment in moments:
             past = historical[moment["gameId"]]
-            cards.append(self.story_card(current, {**moment, "game": past, "relation": self.relationship(current, past, window)}))
+            cards.append(self.story_card(current, {**moment, "game": past, "relation": self.relationship(current, past, window, relations)}))
 
         eligible_count, evidence_ids = self.history.eligible_summary(window, EVIDENCE_LIMIT)
         novelty = self.history.novelty(current["positions"][:ply + 1], window) if eligible_count else None
@@ -131,15 +154,20 @@ class ContextEngine:
         # The feed shows the most recent moments first; at the same ply a novelty
         # outranks a connection, which outranks player history, then plain history.
         cards.sort(key=lambda card: (-card["triggerPly"], CATEGORY_RANK[card["category"]], card["id"]))
+        cards = cards[:CARD_BUDGET]
+        referenced = {eid for item in cards + matches for eid in item["evidenceIds"]}
+        evidence = self.history.evidence_records(referenced - relation_evidence.keys())
+        evidence.update({eid: item for eid, item in relation_evidence.items() if eid in referenced})
         return {
             "version": 1, "gameId": game_id, "visiblePly": ply, "asOf": as_of.isoformat(), "perspective": perspective,
-            "position": position, "cards": cards[:CARD_BUDGET], "matches": matches,
+            "position": position, "cards": cards, "matches": matches,
+            "evidence": [evidence[eid] for eid in sorted(evidence)],
             "nextMoves": sorted(self.history.next_moves(position, window), key=lambda item: (-item["games"], item["san"])),
             "sampleSize": self.history.sample_size(position, window), "coverage": self.fixture["coverage"],
             "playerSurprise": {"status": "insufficient_history", "label": "Not enough history to judge this player's surprise."},
         }
 
-    def story_moments(self, current: dict, visible_ply: int, window: Window) -> list[dict]:
+    def story_moments(self, current: dict, visible_ply: int, window: Window, personal: set[str] | None = None, ranking: dict | None = None) -> list[dict]:
         """Latest story moment per historical game, using only plies up to visible_ply.
 
         A transposition moment fires when a historical game reaches the current
@@ -152,7 +180,7 @@ class ContextEngine:
         transposition; for one (ply, trigger) the earliest occurrence index is used.
         """
         prefix = current["positions"][:visible_ply + 1]
-        candidates = self.history.story_candidates(prefix, window, self.personal_players(current, window), self.min_story_ply)
+        candidates = self.history.story_candidates(prefix, window, personal if personal is not None else self.personal_players(current, window), self.min_story_ply, ranking=ranking)
         first_index: dict[tuple[str, int, str], int] = {}
         for candidate in candidates:
             slot = (candidate["gameId"], candidate["ply"], candidate["trigger"])

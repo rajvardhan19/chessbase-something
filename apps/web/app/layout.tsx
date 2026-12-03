@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Continuum · Chess in context",
-  description: "Explore the games, choices, and connections behind every position. Local synthetic replay demonstration.",
+  title: "Continuum · Opening Universe",
+  description: "Explore a 3D map of chess openings, discover historic positions, and play your own continuations.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

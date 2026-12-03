@@ -20,7 +20,8 @@ export async function importGames(canonical, projections, games, { onApply } = {
     if (previous) { remove.push(replay(previous)); replaced.push(game.id); }
   });
   if (add.length) {
-    const payload = { records: addRecords, replaced, change: delta({ add, remove }) };
+    const expected = Object.fromEntries(addRecords.map(record => [record.id, existing.get(record.id)?.hash ?? null]));
+    const payload = { records: addRecords, replaced, expected, change: delta({ add, remove }) };
     for (const store of [canonical, ...projections]) {
       const started = performance.now();
       await store.apply(payload);
