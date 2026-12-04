@@ -19,18 +19,21 @@ export async function openingData(options:{q?:string;family?:string;page?:number
  return {...data,coverage,storage:'storage' in data?data.storage:{backend:'catalog',revision:'local-preview'}};
 }
 
+// Opening name -> ECO codes, from the same server-local catalog index used for search.
+function ecoIndex(catalog:{lines:{kind:string;name:string;eco?:string}[]}){const eco:Record<string,string[]>={};for(const l of catalog.lines)if(l.kind==='opening'&&l.eco)(eco[l.name]??=[]).includes(l.eco)||eco[l.name].push(l.eco);return eco;}
+
 /** Every position of the active catalog at once, laid out for the canvas universe view. Cached per revision. */
 export async function openingUniverse(){
  const catalog=process.env.OPENING_CATALOG_ID===starter.id?starter:complete;
  const backend=process.env.OPENING_GRAPH_BACKEND||'neo4j';
  if(backend==='neo4j'){
   const graphStore=store(),revision=await graphStore.activeRevision(catalog.id);
-  if(state.openingUniverse?.key!==`${revision}:${LAYOUT_VERSION}`){const raw=await graphStore.universe(catalog.id);state.openingUniverse={key:`${raw.revision}:${LAYOUT_VERSION}`,payload:{...buildUniverse(raw),storage:{backend:'neo4j',revision:raw.revision}}};}
+  if(state.openingUniverse?.key!==`${revision}:${LAYOUT_VERSION}`){const raw=await graphStore.universe(catalog.id);state.openingUniverse={key:`${raw.revision}:${LAYOUT_VERSION}`,payload:{...buildUniverse({...raw,eco:ecoIndex(catalog)}),storage:{backend:'neo4j',revision:raw.revision}}};}
   return state.openingUniverse!.payload;
  }
  if(backend==='catalog'){
   const key=`catalog:${catalog.id}:${LAYOUT_VERSION}`;
-  if(state.openingUniverse?.key!==key){const data=compileCatalog(catalog);state.openingUniverse={key,payload:{...buildUniverse({revision:'local-preview',nodes:data.graph.nodes.map((n:{id:string;depth:number})=>({id:n.id,depth:n.depth})),edges:data.graph.edges.map((e:{from:string;to:string;move:string})=>({from:e.from,to:e.to,san:e.move})),annotations:data.annotations as Parameters<typeof buildUniverse>[0]['annotations']}),storage:{backend:'catalog',revision:'local-preview'}}};}
+  if(state.openingUniverse?.key!==key){const data=compileCatalog(catalog);state.openingUniverse={key,payload:{...buildUniverse({revision:'local-preview',nodes:data.graph.nodes.map((n:{id:string;depth:number})=>({id:n.id,depth:n.depth})),edges:data.graph.edges.map((e:{from:string;to:string;move:string})=>({from:e.from,to:e.to,san:e.move})),annotations:data.annotations as Parameters<typeof buildUniverse>[0]['annotations'],eco:ecoIndex(catalog)}),storage:{backend:'catalog',revision:'local-preview'}}};}
   return state.openingUniverse!.payload;
  }
  throw new Error('Invalid opening graph backend');

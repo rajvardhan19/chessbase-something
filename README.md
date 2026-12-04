@@ -1,6 +1,6 @@
 # Continuum opening universe
 
-The home page and `/explore` now open on the **whole opening universe**: all 3,865 named Lichess openings (8,017 positions) on one canvas, labelled by family, with a detailed map one click away. Search accepts names, ECO codes or moves (`e4 c5 Nf3`). Neo4j is the default graph backend, with White/Black repertoire filters, historic gold positions and practice in a separate tab. See [Neo4j setup and schema](services/openings/README.md). The earlier synthetic replay viewer remains at `/demo`.
+The home page and `/explore` are **one 3D opening universe**: all 3,865 named Lichess openings (8,017 positions) on a single canvas. Click an opening to light up its branch, with board, moves and practice in the side panel. Switch to White or Black perspective, or filter by first move. Search accepts names, ECO codes or moves (`e4 c5 Nf3`). Neo4j is the default graph backend, with White/Black repertoire filters, historic gold positions and practice in a separate tab. See [Neo4j setup and schema](services/openings/README.md). The earlier synthetic replay viewer remains at `/demo`.
 
 # Chess Event Intelligence Platform
 

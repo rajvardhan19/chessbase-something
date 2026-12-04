@@ -65,14 +65,25 @@ WHERE m.revision=c.activeRevision
 RETURN a,m,b LIMIT 100;
 ```
 
-The landing view (`/`, `/explore`) is the **whole universe**: every stored position and move drawn on a canvas (`apps/web/app/components/UniverseView.tsx`).
-- Navigation: drag to pan, scroll or +/− to zoom, arrow keys to pan, 0 to fit.
-- Labels: featured openings and historic games are always labelled (nudged apart, kept on screen). Opening families are labelled by size wherever they fit, and individual named positions once zoomed in.
-- Hovering shows the full name and the move path. A searchable family list is the keyboard and screen-reader route.
-- Clicking a family opens the detailed map filtered to it. Clicking a position opens the detailed map with a move search for the lines through it, and that position selected.
-- URL hash: `#view=map`, `#family=…`, `#moves=…&position=…` for the detailed map, or `#position=…` to centre the universe on a position (the practice page links back this way).
+`/` and `/explore` are **one explorer**: every stored position and move on a 3D canvas. The old 20-route "detailed map" was removed on 2026-12-04; its inspector, practice link, historic replay and discovery list moved into the side panel. Code: `apps/web/app/explore/page.tsx` and `apps/web/app/components/universe/` (`model.ts` pure graph helpers, `UniverseCanvas.tsx`, `Inspector.tsx`).
+- **Glow.** Clicking a position lights up its branch: the moves from the start plus every continuation, transpositions included. Clicking a family label or list row lights up the family. Search lights its matches. Hovering a family in the list previews it. Everything else dims; Esc or clicking empty space clears.
+- **Side panel.** One search box takes names, ECO codes or moves (prefix from the start, else anywhere along a line). A selected position shows:
+  - the board, names and ECO, moves;
+  - other move orders reaching it, and the named lines continuing from it;
+  - **Play from here**;
+  - for historic games, the story with **Reveal original game**.
 
-The **detailed map** loads bounded views of at most 20 complete routes, with an initial overview and globally searchable family pages. Featured openings are always labelled there too. All lines remain reachable through pagination. Transposition counts are explicitly scoped to loaded routes. Layout is recomputed for each view. The complete catalog has 8,017 positions and 8,228 move edges. The neighbor endpoint is available for a future node-centered expansion interaction. Stored coordinates are presentation metadata, not chess evidence. The 3D renderer remains frontend code, not Neo4j.
+  With nothing selected, the panel lists the families, historic landmarks and junctions.
+- **Perspective.** ♔ White and ♚ Black flip the board and set the practice side. They also light up that side's opening families, which is approximate: `sideOf` in `universe.mjs` uses name words (Defense, Declined, Countergambit → Black; Attack, System, Opening → White), else the side that made the move reaching the family's first named position.
+- **First-move filter.** All paths, 1.e4, 1.d4, 1.Nf3 or 1.c4 dims everything outside that branch; it combines with the perspective.
+- **3D.** Orthographic projection over a bowl, with deeper plies lower; yaw 0 and pitch 0 is the flat top-down view.
+  - Plain drag pans. Right-drag or Alt-drag rotates, as do the ⟲/⟳ and tilt buttons and Shift+arrow keys.
+  - Scroll or +/− zooms; **Top view** flattens; **Show everything** refits.
+  - The canvas exposes `data-yaw`, `data-pitch`, `data-pan` and `data-lit` for tests.
+- **Labels.** Featured openings, historic games and the selection are always labelled (nudged apart, kept on screen). Families appear by size where they fit, named lines inside a lit branch next, and any named position once zoomed in.
+- **Links.** `#position=<key>`, `#family=<name>` and `#moves=<SAN>` select and fly to the target; old `#view=map&…` links map onto these. The practice page links back with `#position=`.
+
+`/api/explore` (20-route pages) and `/api/explore/neighbors` remain as APIs; the UI no longer pages. The complete catalog has 8,017 positions and 8,228 move edges. The neighbor endpoint is available for a future node-centered expansion interaction. Stored coordinates are presentation metadata, not chess evidence. The canvas renderer and its 3D projection are frontend code, not Neo4j.
 
 ## Validation
 
@@ -104,21 +115,10 @@ Next implementation stages for a public platform:
 
 The two historical landmarks are still a curated pilot. Adding thousands of opening names does not manufacture historical evidence.
 
-Verified 2026-12-04 (whole universe): opening unit tests 18/18, including:
-- universe completeness;
-- each drawn path replayed with chess.js;
-- family inheritance, featured pinning and determinism;
-- move search;
-- a live Neo4j `universe()` round-trip.
-
-Browser journeys passed 10/10 in catalog mode and 11/11 in Neo4j mode, covering:
-- the universe painting every line;
-- family and position clicks;
-- an explicit universe failure;
-- move search through the UI;
-- featured labels;
-- position links;
-- the earlier journeys via `#view=map`.
+Verified 2026-12-04 (one explorer):
+- opening unit tests: universe completeness; every drawn path and every transposition move replayed with chess.js; family, ECO, story and side data; move search; a live Neo4j `universe()` round-trip;
+- web unit tests for `model.ts`: branches through transpositions, move walking, name/ECO/move search, first-move and side masks;
+- browser journeys, 11/11 in catalog mode and 12/12 in Neo4j mode: painting every line; selection glow and inspector with practice; Black perspective; first-move filter; search; historic replay; pan, rotate and Top view; links including old `#view=map`; explicit failure; mobile; catalog and neighbor APIs.
 
 Verified 2026-12-04: full catalog import into local Neo4j (3,873 total routes including supplements), bounded-read and publication integration tests, catalog pagination coverage, production build and six browser journeys in real Neo4j mode. The browser suite covers search, family paging, practice, historical replay, explicit failure, mobile width and neighbor queries.
 

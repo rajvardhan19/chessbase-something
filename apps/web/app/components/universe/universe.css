@@ -1,0 +1,78 @@
+/* Same layout idea as the detailed map: the universe fills the viewport, interface floats above it. */
+.universe{position:absolute;inset:0;background:radial-gradient(ellipse at 42% 52%,#1b2840 0%,#0e1424 55%,#0b101b 100%)}
+.universe-stage{position:absolute;inset:0;overflow:hidden}
+.universe-stage canvas{display:block;cursor:grab;touch-action:none;outline:none}
+.universe-stage canvas:active{cursor:grabbing}
+.universe-stage canvas:focus-visible{box-shadow:inset 0 0 0 2px #f4d691}
+.universe-tip{position:absolute;z-index:3;max-width:290px;pointer-events:none;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid #3a4560;border-radius:10px;background:rgba(12,17,29,.94);box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:12px;color:#dfe5ef}
+.universe-tip strong{font-size:13.5px;color:#f6e3b4;font-weight:600}
+.universe-tip code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#b9c4d6;line-height:1.45;white-space:normal}
+.universe-tip small{color:#8f9bb0}
+.tip-landmark{color:#e8b65f;font-weight:600}
+.tip-aka{color:#9aa9bf}
+.universe-tools{position:absolute;left:20px;bottom:44px;display:flex;flex-wrap:wrap;gap:6px;z-index:3;max-width:calc(100% - 360px)}
+.universe-tools button{min-width:38px;height:36px;padding:0 12px;border:1px solid #3a4560;border-radius:9px;background:rgba(16,22,34,.92);color:#edf1fa;font-size:14px;cursor:pointer}
+.universe-tools button:hover,.universe-tools button:focus-visible{border-color:#f4d691;color:#f6e3b4}
+.universe-legend{position:absolute;left:20px;bottom:14px;z-index:3;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#9aa9bf}
+.universe-legend span{margin-left:10px;color:#6f7d94}
+.universe-legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.universe-legend .dot.gold{background:rgba(244,214,145,.35);border:1px solid #f4d691}
+.universe-legend .dot.lavender{background:#b9a6f0;margin-left:8px}
+.universe-panel{position:absolute;z-index:4;top:96px;right:18px;bottom:18px;width:300px;box-sizing:border-box;display:flex;flex-direction:column;min-height:0;padding:18px 16px;border:1px solid #293244;border-radius:14px;background:rgba(14,19,30,.88);backdrop-filter:blur(10px)}
+.universe-title{margin:0;font-family:Georgia,serif;font-weight:400;font-size:24px;color:#f6e3b4}
+.universe-counts{margin:6px 0 14px;font-size:12.5px;line-height:1.5;color:#9aa9bf}
+.universe-panel input{width:100%;box-sizing:border-box;height:38px;padding:0 12px;border:1px solid #3a4560;border-radius:9px;background:#0b101b;color:#edf1fa;font-size:14px}
+.universe-panel input:focus-visible{outline:none;border-color:#f4d691}
+.universe-error{position:relative;z-index:3;padding:130px 40px 40px;max-width:700px;margin:auto;color:#edf1fa}
+.universe-error button{margin-top:12px;padding:8px 14px;border:1px solid #3a4560;border-radius:9px;background:#101622;color:#edf1fa;cursor:pointer}
+.view-switch{display:flex;gap:4px;padding:3px;border:1px solid #293244;border-radius:11px;background:#0b101b}
+.view-switch button{padding:7px 12px;border:0;border-radius:8px;background:none;color:#9aa9bf;font-size:13px;cursor:pointer;white-space:nowrap}
+.view-switch button[aria-pressed=true]{background:#24304a;color:#f6e3b4}
+.view-switch button:focus-visible{outline:2px solid #f4d691;outline-offset:1px}
+@media (max-width:900px){
+ .universe-panel{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:38dvh;padding:14px 12px}
+ .universe-title{font-size:19px}
+ .universe-controls{width:100%}
+ .universe-tools{left:10px;right:10px;bottom:calc(38dvh + 18px);flex-wrap:nowrap;overflow-x:auto;max-width:none;scrollbar-width:none}
+ .universe-tools button{flex:none;height:32px;min-width:34px;padding:0 10px;font-size:13px}
+ .universe-legend{display:none}
+}
+@media (prefers-reduced-motion:reduce){.universe *{transition:none!important}}
+
+/* Header controls: perspective and first-move filter. */
+.universe-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.universe-segment{display:flex;gap:3px;padding:3px;border:1px solid #293244;border-radius:11px;background:rgba(11,16,27,.88)}
+.universe-segment button{padding:6px 10px;border:0;border-radius:8px;background:none;color:#9aa9bf;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.universe-segment button[aria-pressed=true]{background:#24304a;color:#f6e3b4}
+.universe-segment button:focus-visible{outline:2px solid #f4d691;outline-offset:1px}
+/* Panel: fixed header (title, counts, search), scrolling body. */
+.universe-perspective{margin:0 0 10px;padding:8px 10px;border-left:2px solid #f4d691;background:#1b2232;font-size:12px;line-height:1.5;color:#d8d2c2}
+.universe-body{flex:1;min-height:0;overflow-y:auto;margin:12px -6px 0;padding:0 6px}
+.universe-body h3{margin:14px 0 6px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9aa9bf;font-weight:600}
+.universe-body section:first-child h3:first-child{margin-top:4px}
+.universe-row{display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;border:0;border-radius:7px;background:none;color:#dfe5ef;font-size:13.5px;text-align:left;cursor:pointer}
+.universe-row:hover,.universe-row:focus-visible{background:#1c2638;outline:none}
+.universe-row>i{flex:none;width:10px;height:10px;border-radius:50%}
+.universe-row .gold-dot{background:#e8b65f;box-shadow:0 0 6px #e8b65f}
+.row-main{display:flex;flex-direction:column;min-width:0;gap:2px}
+.row-main strong{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.row-main code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#8f9bb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-meta{margin-left:auto;flex:none;color:#8f9bb0;font-size:12px;font-variant-numeric:tabular-nums}
+.universe-note{margin:6px 0;font-size:12px;line-height:1.5;color:#8f9bb0}
+.universe-source{margin:16px 0 4px;font-size:11.5px;line-height:1.55;color:#7f8ca2}
+.universe-source a{color:#c9b68c}
+.text-link{margin:6px 8px;padding:0;border:0;background:none;color:#f4d691;font-size:12.5px;cursor:pointer}
+/* Inspector for the selected opening or family. */
+.universe-inspector{display:flex;flex-direction:column;gap:8px}
+.universe-inspector .inspector-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.universe-inspector .inspector-eyebrow{font-size:10.5px;letter-spacing:1.4px;color:#c9b68c}
+.universe-inspector .close-preview{position:static;flex:none;border:0;background:none;cursor:pointer}
+.universe-inspector h2{margin:0;font-family:Georgia,serif;font-weight:400;font-size:23px;line-height:1.2;color:#f6e3b4}
+.universe-aka,.universe-eco{margin:0;font-size:12.5px;color:#9aa9bf}
+.universe-moves,.universe-route{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55;color:#c7d0de}
+.universe-route{padding:4px 8px;margin:3px 0;border-radius:6px;background:#141b29}
+.universe-inspector .small-board{margin:6px auto;max-width:250px}
+.universe-inspector .universe-primary{display:block;text-align:center;text-decoration:none;cursor:pointer}
+.universe-inspector .gold-story{margin:8px 0}
+.universe-inspector .gold-story button,.universe-inspector .gold-story a{display:inline-block;margin:6px 10px 0 0;color:#f4d691;background:none;border:1px solid #8c703f;border-radius:7px;padding:6px 10px;cursor:pointer;text-decoration:none;font-size:12.5px}
+.universe-row.other-side{opacity:.45}

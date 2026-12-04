@@ -80,3 +80,13 @@ The explorer showed only 20 routes at a time, so most of the 3,865 openings were
 Families are the opening-name prefix before ':' (Lichess naming), so "Queen's Gambit" (1 line) and "Queen's Gambit Declined" (211) are separate families. Unnamed positions take their nearest named ancestor's family. The layout tree hangs each position from its shallowest predecessor. Other routes into a position are drawn as transposition links, never dropped. Featured openings (the overview's twelve) are always labelled in both views.
 
 A query made only of moves searches move order (prefix, then anywhere); anything else keeps the existing name/ECO search. Clicking in the universe opens the detailed map through that same search, so the universe adds no second query path. Layout coordinates are presentation, not chess evidence.
+
+## Opening universe: one explorer; the detailed map is removed (2026-12-04)
+
+Per the user's direction, the whole-universe canvas is the only explorer view. It supersedes the previous entry's "detailed map one click away". Selection now lights up part of the universe instead of switching to the 20-route SVG map. The map's jobs moved into the side panel: position inspector, Play from here, historic replay, junctions and landmarks. Its 3D rotation, White/Black perspective and first-move filters moved onto the universe.
+
+Two choices were the user's:
+- **Perspective** also lights up that side's opening families. It is labelled approximate in the UI because Lichess names carry no side: name words decide first, then the side that made the move reaching the family's first named position. Known approximations include "Game" families such as Four Knights.
+- **Plain drag pans** as before; rotation uses right-drag, Alt-drag, buttons or Shift+arrows.
+
+The projection is orthographic so the default top view stays exactly the flat universe. The 20-route `/api/explore` stays as an API, with its tests.
