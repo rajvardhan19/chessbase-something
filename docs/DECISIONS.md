@@ -72,3 +72,11 @@ Development databases run from `infra/compose.yaml`. On this machine the runtime
 ## Opening universe: Neo4j as graph backend (2026-12-03)
 
 Per the user’s new direction, the opening explorer stores exact positions, legal moves, ordered line occurrences and sourced annotations in Neo4j. This supersedes the earlier storage default for the opening-exploration feature only. The legacy event history remains separate. See services/openings/README.md for the schema, atomic versioned import, explicit offline mode and integration-test workflow.
+
+## Opening universe: whole-catalog view and move search (2026-12-04)
+
+The explorer showed only 20 routes at a time, so most of the 3,865 openings were never visible together. Its landing view is now the whole catalog on a canvas; the 20-route SVG map remains as the detailed view one click away. SVG cannot redraw ~16,000 shapes per frame while panning, and the full route payload is 15.6 MB, so the universe uses a slim Neo4j read (~960 KB) and a deterministic server-side radial layout, cached per catalog revision and layout version.
+
+Families are the opening-name prefix before ':' (Lichess naming), so "Queen's Gambit" (1 line) and "Queen's Gambit Declined" (211) are separate families. Unnamed positions take their nearest named ancestor's family. The layout tree hangs each position from its shallowest predecessor. Other routes into a position are drawn as transposition links, never dropped. Featured openings (the overview's twelve) are always labelled in both views.
+
+A query made only of moves searches move order (prefix, then anywhere); anything else keeps the existing name/ECO search. Clicking in the universe opens the detailed map through that same search, so the universe adds no second query path. Layout coordinates are presentation, not chess evidence.

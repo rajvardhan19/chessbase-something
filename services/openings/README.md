@@ -45,7 +45,15 @@ All input is legally replayed before writing. Unique constraints protect ids. An
 
 ## API and queries
 
-- `GET /api/explore?q=Najdorf&family=Sicilian%20Defense&page=0`: global name/ECO search, exact family filtering and zero-based pagination. Loads at most 20 complete routes from Neo4j. Returns total/matching coverage and available families. Empty results return an empty graph; invalid input returns 400. No browser credentials.
+- `GET /api/explore?q=Najdorf&family=Sicilian%20Defense&page=0`: global search, exact family filtering and zero-based pagination. Loads at most 20 complete routes from Neo4j. Returns total/matching coverage, available families and the featured openings. Empty results return an empty graph; invalid input returns 400. No browser credentials.
+  - `q` made only of moves (`e4 c5 Nf3`, `1. e4 c5 2. Nf3`, castling as `O-O` or `0-0`) matches lines that **begin** with that move order. If none do, it matches lines that contain the sequence anywhere (`Bb5`). Any other `q` matches names and ECO codes. `coverage.search` reports `moves`, `moves-anywhere`, `name` or `none`.
+- `GET /api/explore/universe`: the **whole catalog at once** for the landing view. It is a slim Neo4j read (positions with depth, moves with SAN, names and stories; no per-line routes), about 960 KB, or 175 KB gzipped, for 8,017 positions. `services/openings/universe.mjs` lays it out as a radial tree:
+  - Radius grows with the square root of ply depth, and each branch's angle is proportional to the positions beneath it.
+  - Each position belongs to its own opening family, or else its nearest named ancestor's.
+  - Transpositions (8,228 moves − 8,016 tree edges = 212) are separate cross-links.
+  - Each featured opening is pinned once, at its shallowest position.
+
+  The result is cached in the server process per catalog revision and `LAYOUT_VERSION`. Failure is an explicit 503, never a silent switch to the bundled catalog.
 - `GET /api/explore/neighbors?fen=<encoded FEN>`: parameterized outgoing legal-move query, limited to 64 results. Invalid FEN returns 400; unavailable database returns 503.
 
 Example in Neo4j Browser:
@@ -57,7 +65,14 @@ WHERE m.revision=c.activeRevision
 RETURN a,m,b LIMIT 100;
 ```
 
-The UI loads bounded views of at most 20 complete routes, with an initial overview and globally searchable family pages. All lines remain reachable through pagination. Transposition counts are explicitly scoped to loaded routes. Layout is recomputed for each view. The complete catalog has 8,017 positions and 8,228 move edges. The neighbor endpoint is available for a future node-centered expansion interaction. Stored coordinates are presentation metadata, not chess evidence. The 3D renderer remains frontend code, not Neo4j.
+The landing view (`/`, `/explore`) is the **whole universe**: every stored position and move drawn on a canvas (`apps/web/app/components/UniverseView.tsx`).
+- Navigation: drag to pan, scroll or +/− to zoom, arrow keys to pan, 0 to fit.
+- Labels: featured openings and historic games are always labelled (nudged apart, kept on screen). Opening families are labelled by size wherever they fit, and individual named positions once zoomed in.
+- Hovering shows the full name and the move path. A searchable family list is the keyboard and screen-reader route.
+- Clicking a family opens the detailed map filtered to it. Clicking a position opens the detailed map with a move search for the lines through it, and that position selected.
+- URL hash: `#view=map`, `#family=…`, `#moves=…&position=…` for the detailed map, or `#position=…` to centre the universe on a position (the practice page links back this way).
+
+The **detailed map** loads bounded views of at most 20 complete routes, with an initial overview and globally searchable family pages. Featured openings are always labelled there too. All lines remain reachable through pagination. Transposition counts are explicitly scoped to loaded routes. Layout is recomputed for each view. The complete catalog has 8,017 positions and 8,228 move edges. The neighbor endpoint is available for a future node-centered expansion interaction. Stored coordinates are presentation metadata, not chess evidence. The 3D renderer remains frontend code, not Neo4j.
 
 ## Validation
 
@@ -88,6 +103,22 @@ Next implementation stages for a public platform:
 4. Saved repertoires and user accounts, engine workers with resource quotas, accessible keyboard routes, mobile usability, rate limiting, cache invalidation, observability, backups/restore tests and load testing before public launch.
 
 The two historical landmarks are still a curated pilot. Adding thousands of opening names does not manufacture historical evidence.
+
+Verified 2026-12-04 (whole universe): opening unit tests 18/18, including:
+- universe completeness;
+- each drawn path replayed with chess.js;
+- family inheritance, featured pinning and determinism;
+- move search;
+- a live Neo4j `universe()` round-trip.
+
+Browser journeys passed 10/10 in catalog mode and 11/11 in Neo4j mode, covering:
+- the universe painting every line;
+- family and position clicks;
+- an explicit universe failure;
+- move search through the UI;
+- featured labels;
+- position links;
+- the earlier journeys via `#view=map`.
 
 Verified 2026-12-04: full catalog import into local Neo4j (3,873 total routes including supplements), bounded-read and publication integration tests, catalog pagination coverage, production build and six browser journeys in real Neo4j mode. The browser suite covers search, family paging, practice, historical replay, explicit failure, mobile width and neighbor queries.
 

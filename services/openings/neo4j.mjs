@@ -64,4 +64,21 @@ export class OpeningStore{
   return this.session(async tx=>{const result=await tx.run(`MATCH (c:OpeningCatalog {id:$id}) MATCH (p:UniversePosition {key:$key})-[m:LEGAL_MOVE]->(next:UniversePosition)
    WHERE m.revision=c.activeRevision RETURN next.key AS position,m.san AS san,m.uci AS uci,m.lines AS lines ORDER BY m.san LIMIT $limit`,{id,key:canonical,limit:neo4j.int(limit)});return result.records.map(r=>r.toObject());});
  }
+ /** The active revision id, so a cached whole-universe layout can be reused without rereading the graph. */
+ async activeRevision(id='continuum-starter'){
+  return this.session(async tx=>{const r=await tx.run('MATCH (c:OpeningCatalog {id:$id}) RETURN c.activeRevision AS revision',{id});const revision=r.records[0]?.get('revision');if(!revision)throw new Error('Opening catalog is not imported');return revision;});
+ }
+ /** Slim whole-catalog read for the universe view: positions with depth, moves with SAN, names and stories. No per-line routes. */
+ async universe(id='continuum-starter'){
+  return this.session(async tx=>{
+   const head=await tx.run('MATCH (c:OpeningCatalog {id:$id}) MATCH (s:OpeningSnapshot {id:c.activeRevision}) RETURN s.id AS revision',{id});
+   if(!head.records.length)throw new Error('Opening catalog is not imported');
+   const revision=head.records[0].get('revision');
+   const ns=await tx.run('MATCH (:OpeningSnapshot {id:$revision})-[v:CONTAINS]->(p:UniversePosition) RETURN p.key AS id,v.depth AS depth',{revision});
+   const es=await tx.run('MATCH (a:UniversePosition)-[m:LEGAL_MOVE {revision:$revision}]->(b:UniversePosition) RETURN a.key AS from,b.key AS to,m.san AS san',{revision});
+   const notes=await tx.run('MATCH (:OpeningSnapshot {id:$revision})-[a:ANNOTATES]->(p:UniversePosition) RETURN p.key AS key,a.names AS names,a.stories AS stories',{revision});
+   const annotations={};for(const r of notes.records)annotations[r.get('key')]={names:r.get('names')??[],stories:JSON.parse(r.get('stories')??'[]')};
+   return {revision,nodes:ns.records.map(r=>r.toObject()),edges:es.records.map(r=>r.toObject()),annotations};
+  });
+ }
 }
