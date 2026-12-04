@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
+if (existsSync('.env')) process.loadEnvFile('.env');
 if (!existsSync('.venv/bin/python') || !existsSync('node_modules/next')) {
   console.error('Dependencies are missing. Run npm run setup first.');
   process.exit(1);

@@ -67,3 +67,8 @@ Accepted by the integrator for development and M2, 2026-11-30. Revisit with the 
 ## D012 Local database environment
 
 Development databases run from `infra/compose.yaml`. On this machine the runtime is Colima (Docker context `colima`) with the standalone `docker-compose` binary, both from Homebrew; no global Docker configuration was changed. Passwords live in the gitignored `.env`. Memory settings fit a 4 GiB VM. Store tests (`npm run test:stores`) wipe local data and are opt-in.
+
+
+## Opening universe: Neo4j as graph backend (2026-12-03)
+
+Per the user’s new direction, the opening explorer stores exact positions, legal moves, ordered line occurrences and sourced annotations in Neo4j. This supersedes the earlier storage default for the opening-exploration feature only. The legacy event history remains separate. See services/openings/README.md for the schema, atomic versioned import, explicit offline mode and integration-test workflow.

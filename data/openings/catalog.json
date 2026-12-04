@@ -1,0 +1,251 @@
+{
+  "id": "continuum-starter",
+  "name": "Openings and historic positions",
+  "lines": [
+    {
+      "id": "opening-0",
+      "name": "Italian Game",
+      "pgn": "e4 e5 Nf3 Nc6 Bc4",
+      "side": "white",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-1",
+      "name": "Ruy Lopez",
+      "pgn": "e4 e5 Nf3 Nc6 Bb5",
+      "side": "white",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-2",
+      "name": "Scotch Game",
+      "pgn": "e4 e5 Nf3 Nc6 d4",
+      "side": "white",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-3",
+      "name": "Four Knights Game",
+      "pgn": "e4 e5 Nf3 Nc6 Nc3 Nf6",
+      "side": "white",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-4",
+      "name": "French Defense: Exchange Variation",
+      "pgn": "e4 e6 d4 d5 exd5",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-5",
+      "name": "French Defense: Advance Variation",
+      "pgn": "e4 e6 d4 d5 e5",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-6",
+      "name": "Caro-Kann Defense",
+      "pgn": "e4 c6",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-7",
+      "name": "Sicilian Defense",
+      "pgn": "e4 c5",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-8",
+      "name": "Sicilian Defense: Najdorf Variation",
+      "pgn": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-9",
+      "name": "Sicilian Defense: Dragon Variation",
+      "pgn": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-10",
+      "name": "Queen's Gambit",
+      "pgn": "d4 d5 c4",
+      "side": "white",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-11",
+      "name": "Queen's Gambit Declined",
+      "pgn": "d4 d5 c4 e6",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-12",
+      "name": "Slav Defense",
+      "pgn": "d4 d5 c4 c6",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-13",
+      "name": "King's Indian Defense",
+      "pgn": "d4 Nf6 c4 g6 Nc3",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-14",
+      "name": "Nimzo-Indian Defense",
+      "pgn": "d4 Nf6 c4 e6 Nc3 Bb4",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-15",
+      "name": "English Opening",
+      "pgn": "c4",
+      "side": "white",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-16",
+      "name": "Réti Opening",
+      "pgn": "Nf3 d5 c4",
+      "side": "white",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-17",
+      "name": "London System",
+      "pgn": "d4 Nf6 Nf3 g6 Bf4",
+      "side": "white",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "opening-18",
+      "name": "Philidor Defense",
+      "pgn": "e4 e5 Nf3 d6",
+      "side": "black",
+      "kind": "opening",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "route-0",
+      "name": "Queen’s Gambit route A",
+      "pgn": "d4 d5 c4 e6 Nf3 Nf6",
+      "kind": "illustrative",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "Original illustrative move order; not an attributed game"
+    },
+    {
+      "id": "route-1",
+      "name": "Queen’s Gambit route B",
+      "pgn": "Nf3 d5 d4 Nf6 c4 e6",
+      "kind": "illustrative",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "Original illustrative move order; not an attributed game"
+    },
+    {
+      "id": "route-2",
+      "name": "Four Knights route A",
+      "pgn": "e4 e5 Nf3 Nc6 Nc3 Nf6",
+      "kind": "illustrative",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "Original illustrative move order; not an attributed game"
+    },
+    {
+      "id": "route-3",
+      "name": "Four Knights route B",
+      "pgn": "e4 e5 Nc3 Nc6 Nf3 Nf6",
+      "kind": "illustrative",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "Original illustrative move order; not an attributed game"
+    },
+    {
+      "id": "route-4",
+      "name": "English move order",
+      "pgn": "c4 e6 Nc3 d5 d4 Nf6",
+      "kind": "illustrative",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "Original illustrative move order; not an attributed game"
+    },
+    {
+      "id": "route-5",
+      "name": "Queen’s-pawn move order",
+      "pgn": "d4 d5 c4 e6 Nc3 Nf6",
+      "kind": "illustrative",
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "Original illustrative move order; not an attributed game"
+    },
+    {
+      "id": "opera-1858",
+      "name": "The Opera Game",
+      "kind": "historic",
+      "white": "Paul Morphy",
+      "black": "Duke of Brunswick & Count Isouard",
+      "year": "1858",
+      "landmarkPly": 18,
+      "description": "A consultation game at a Paris opera house. Try the position before White’s tenth move.",
+      "source": "https://en.wikipedia.org/wiki/Opera_Game",
+      "license": "Game score facts; source prose is not reproduced",
+      "pgn": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#"
+    },
+    {
+      "id": "evergreen-1852",
+      "name": "The Evergreen Game",
+      "kind": "historic",
+      "white": "Adolf Anderssen",
+      "black": "Jean Dufresne",
+      "year": "1852",
+      "landmarkPly": 36,
+      "description": "An Evans Gambit remembered for its combination. Try the position before White’s nineteenth move. Fame does not imply optimal play.",
+      "source": "https://en.wikipedia.org/wiki/Evergreen_Game",
+      "license": "Game score facts; source prose is not reproduced",
+      "pgn": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#"
+    }
+  ]
+}

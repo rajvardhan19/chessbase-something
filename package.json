@@ -13,11 +13,15 @@
     "test:api": ".venv/bin/python -m unittest discover -s services/api/tests -v",
     "test:web": "node --test apps/web/tests/*.test.ts",
     "test:e2e": "playwright test",
-    "test": "npm run test:data && npm run test:api && npm run test:web && npm run typecheck",
+    "test": "npm run test:data && npm run test:api && npm run test:web && npm run typecheck && npm run test:openings",
     "typecheck": "npm run typecheck --workspace apps/web",
     "build": "npm run build --workspace apps/web",
     "benchmark": "node services/ingestion/benchmark.mjs",
-    "setup": "node scripts/setup.mjs"
+    "setup": "node scripts/setup.mjs",
+    "openings:import": "node scripts/import-openings.mjs",
+    "test:openings": "node --test services/openings/*.test.mjs",
+    "test:openings:e2e": "playwright test --config playwright.openings.config.ts",
+    "openings:catalog": "node scripts/build-opening-catalog.mjs"
   },
   "dependencies": {
     "chess.js": "1.4.0",

@@ -1,3 +1,7 @@
+# Continuum opening universe
+
+The home page and `/explore` now show the spatial opening explorer. Neo4j is the default graph backend, with White/Black repertoire filters, historic gold positions and practice in a separate tab. See [Neo4j setup and schema](services/openings/README.md). The earlier synthetic replay viewer remains at `/demo`.
+
 # Chess Event Intelligence Platform
 
 A chess viewing and research platform that connects live or replayed games to historical positions, player tendencies, and sourced professional relationships.

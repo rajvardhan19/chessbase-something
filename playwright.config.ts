@@ -4,6 +4,7 @@ import { defineConfig } from "@playwright/test";
 // Set E2E_BROWSER_CHANNEL=chrome to use an installed Google Chrome instead.
 export default defineConfig({
   testDir: "tests/e2e",
+  testIgnore: "openings.spec.ts", // Dedicated production-server config: npm run test:openings:e2e
   workers: 1,
   reporter: [["list"]],
   use: { baseURL: "http://127.0.0.1:3000", channel: process.env.E2E_BROWSER_CHANNEL || undefined, trace: "retain-on-failure" },

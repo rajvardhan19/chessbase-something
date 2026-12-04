@@ -13,7 +13,7 @@ async function seek(page: Page, ply: number) {
 }
 
 async function openAt(page: Page, ply: number) {
-  await page.goto("/");
+  await page.goto("/demo");
   await expect(page.getByRole("heading", { name: /Alex Rowan/ })).toBeVisible();
   await seek(page, ply);
 }
@@ -61,7 +61,7 @@ test("a late context response never renders for a position the viewer has left",
 test("a cached response for a later move is not shown at an earlier move", async ({ page, request }) => {
   const future = await (await request.get("/api/context?gameId=demo-current&ply=11&asOf=2026-01-15&perspective=as_known_then")).text();
   await page.route(isContext(8), route => route.fulfill({ status: 200, contentType: "application/json", body: future }));
-  await page.goto("/");
+  await page.goto("/demo");
   await expect(plyCount(page)).toHaveText(/^8 \/ 24 plies/);
   await page.waitForTimeout(1000);
   await expect(page.locator(".context-card")).toHaveCount(0);

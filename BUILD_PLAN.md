@@ -1,6 +1,8 @@
 # Chess Event Intelligence Platform Build Plan
 
-Status: In progress. P00–P09 (fixture first demonstration) are built and reviewed; the M0 gate remains open. See `docs/TASKS.md` and `docs/milestones/M1-first-demo-review.md`.
+Current direction: standalone spatial opening exploration powered by Neo4j; see `services/openings/README.md`. The event-platform plan below is retained as earlier scope.
+
+Legacy status: In progress. P00–P09 (fixture first demonstration) are built and reviewed; the M0 gate remains open. See `docs/TASKS.md` and `docs/milestones/M1-first-demo-review.md`.
 
 This platform helps chess fans and creators understand why a position matters by connecting the current game to historical games, player choices, and documented professional relationships. Build the full product in gated increments, using multiple coding agents against shared contracts.
 

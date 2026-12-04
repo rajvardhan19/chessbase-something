@@ -1,0 +1,105 @@
+# Neo4j opening universe
+
+The explorer uses Neo4j by default. `OPENING_GRAPH_BACKEND=catalog` is an explicit offline preview for development/testing; a failed Neo4j read returns 503 and never silently switches sources. The frontend's Discover panel identifies the data source.
+
+## Local setup
+
+The repo already includes `neo4j-driver` and `infra/compose.yaml`. In the ignored root `.env`, retain your existing password and add:
+
+```dotenv
+NEO4J_URI=bolt://127.0.0.1:7687
+NEO4J_USER=neo4j
+NEO4J_PASSWORD=your-local-password
+NEO4J_DATABASE=neo4j
+OPENING_GRAPH_BACKEND=neo4j
+```
+
+Start your Docker engine, then:
+
+```sh
+docker compose --env-file .env -f infra/compose.yaml up -d neo4j
+npm run openings:import
+npm run dev
+```
+
+If using the existing Colima context, use `docker --context colima compose ...` without changing the global Docker context. Start Colima first if it is stopped. On this machine Compose is installed as a standalone command: `DOCKER_CONTEXT=colima docker-compose --env-file .env -f infra/compose.yaml up -d neo4j`. For an existing stopped service, `docker --context colima start chess-intelligence-neo4j-1` is sufficient. Compose also interpolates `POSTGRES_PASSWORD`; the existing root `.env` already contains that setting. For deployment, provide the server environment directly. Next.js launched independently reads `apps/web/.env.local`, whereas `npm run dev` and the importer explicitly load the ignored root `.env`. Do not commit credentials or use NEXT_PUBLIC_ variables.
+
+Open `/explore` or `/`. The previous synthetic replay desk is preserved at `/demo`.
+
+## Stored graph
+
+```text
+(:OpeningCatalog {id, activeRevision})
+(:OpeningSnapshot {id})-[:CONTAINS]->(:UniversePosition {key})
+(:OpeningSnapshot)-[:HAS_LINE]->(:OpeningLine)
+(:OpeningLine)-[:REACHED {ply, fen, san, uci, moves}]->(:UniversePosition)
+(:UniversePosition)-[:LEGAL_MOVE {revision, uci, san, lines}]->(:UniversePosition)
+(:OpeningSnapshot)-[:ANNOTATES {names, stories}]->(:UniversePosition)
+```
+
+`UniversePosition.key` is normalized piece placement, side to move, castling rights and legally available en passant. It ignores clocks. Full occurrence FENs retain clocks for practice. Different knight squares never merge. There is one position per key across revisions; each line retains its ordered occurrences, so converging move orders are not lost.
+
+Line metadata and historical-story text are stored as JSON properties; positions and legal-move edges are actual graph entities, not a serialized graph blob. Historical continuations live in sourced story records, with only the prefix through the landmark entering the map. The complete pinned Lichess CC0 catalog contains 3,865 named opening lines; six additional routes are explicitly illustrative, and two landmarks link their historical sources. White/Black selects viewing and playing perspective, not exclusive ownership of an opening.
+
+All input is legally replayed before writing. Unique constraints protect ids. An import creates an immutable content-addressed snapshot in one managed transaction and publishes its id last. Repeat imports of the same catalog are idempotent. Old snapshots remain available to in-flight readers; corrections publish a new version without deleting unrelated graphs. Garbage collection is intentionally not automatic. This schema uses dedicated labels and does not rewrite the legacy event-storage schema. Do not run legacy benchmark reset commands against a database containing data you need to retain.
+
+## API and queries
+
+- `GET /api/explore?q=Najdorf&family=Sicilian%20Defense&page=0`: global name/ECO search, exact family filtering and zero-based pagination. Loads at most 20 complete routes from Neo4j. Returns total/matching coverage and available families. Empty results return an empty graph; invalid input returns 400. No browser credentials.
+- `GET /api/explore/neighbors?fen=<encoded FEN>`: parameterized outgoing legal-move query, limited to 64 results. Invalid FEN returns 400; unavailable database returns 503.
+
+Example in Neo4j Browser:
+
+```cypher
+MATCH (c:OpeningCatalog {id:'continuum-complete'})
+MATCH (a:UniversePosition)-[m:LEGAL_MOVE]->(b:UniversePosition)
+WHERE m.revision=c.activeRevision
+RETURN a,m,b LIMIT 100;
+```
+
+The UI loads bounded views of at most 20 complete routes, with an initial overview and globally searchable family pages. All lines remain reachable through pagination. Transposition counts are explicitly scoped to loaded routes. Layout is recomputed for each view. The complete catalog has 8,017 positions and 8,228 move edges. The neighbor endpoint is available for a future node-centered expansion interaction. Stored coordinates are presentation metadata, not chess evidence. The 3D renderer remains frontend code, not Neo4j.
+
+## Validation
+
+```sh
+npm run test:openings
+npm run typecheck
+npm run build
+E2E_BROWSER_CHANNEL=chrome npm run test:openings:e2e
+OPENING_E2E_BACKEND=neo4j E2E_BROWSER_CHANNEL=chrome npm run test:openings:e2e
+NEO4J_TESTS=1 node --env-file=.env --test services/openings/neo4j.test.mjs
+```
+
+The last command is a real database integration test. It creates an isolated catalog id and checks round-trip fidelity, duplicate-import behavior, outgoing moves and correction publication. It intentionally retains its small test snapshots instead of deleting shared positions. It requires an available Neo4j server; an ordinary test run explicitly skips it. Offline browser tests run the production build at port 3107 with catalog mode, and do not verify Neo4j connectivity.
+
+Verified locally on 2026-12-03: starter import (103 positions, 105 move edges, 27 lines), eight isolated checks, real Neo4j round-trip integration, five production-browser journeys in Neo4j mode, four offline browser journeys, TypeScript and production build. No external API key is needed for this starter corpus.
+
+## Reproducible catalog and next scale boundaries
+
+`data/openings/lichess/` contains all five upstream TSV files and CC0 license at commit `48a8c0e733facfdc9a3723fe882e51ec28014074`. `npm run openings:catalog` deterministically builds `complete.json`, including SHA-256 file hashes, stable content-derived line ids, ECO codes, pinned source links and the separately sourced landmark records. `npm run openings:import` validates every legal move and publishes this full catalog. The original `catalog.json` remains a small regression fixture; set `OPENING_CATALOG_ID=continuum-starter` explicitly only when testing that old snapshot. The default is `continuum-complete`. No API key is required.
+
+This is broad named-opening coverage, not all possible positions, all transpositions, or a historical-games database. Search currently uses a server-local immutable catalog index and reads the selected routes from Neo4j. Deploy that index and its matching imported snapshot together. The importer uses a single atomic transaction sized for this catalog, with a 120-second write timeout; do not use it as a million-game importer.
+
+Next implementation stages for a public platform:
+
+1. Node-centered expansion with revision-pinned cursors, adjacent routes and back/forward navigation; GPU rendering and level-of-detail only after measuring view limits.
+2. Separately licensed game ingestion with source manifests, duplicate detection, reviewed player identities, resumable staging batches and atomic publication. Never infer player relationships from shared openings alone.
+3. Derived statistics with explicit corpus/sample counts, date/rating/time-control filters and incremental aggregation; opening names alone do not establish popularity or novelty.
+4. Saved repertoires and user accounts, engine workers with resource quotas, accessible keyboard routes, mobile usability, rate limiting, cache invalidation, observability, backups/restore tests and load testing before public launch.
+
+The two historical landmarks are still a curated pilot. Adding thousands of opening names does not manufacture historical evidence.
+
+Verified 2026-12-04: full catalog import into local Neo4j (3,873 total routes including supplements), bounded-read and publication integration tests, catalog pagination coverage, production build and six browser journeys in real Neo4j mode. The browser suite covers search, family paging, practice, historical replay, explicit failure, mobile width and neighbor queries.
+
+## Knightspace internet deployment (Railway + Neo4j Aura)
+
+The web branding is now Knightspace. Database catalog ids stay unchanged to preserve existing imports. The map intentionally loads 20 complete routes per view; the UI now explicitly labels this limit and offers a clickable list of loaded routes. The full source catalog remains searchable and paginated, not simultaneously drawn in SVG.
+
+The root `Dockerfile` builds a standalone Next.js service, runs as the unprivileged Node user, binds `0.0.0.0:$PORT`, and includes an explicit import command. `.dockerignore` excludes local environment files and credentials. Configure the Railway service health check as `/api/explore`, so an empty/unavailable graph fails readiness instead of producing a false successful deployment. New Railway services no longer accept the legacy `railway.json` configuration; service settings must be configured explicitly. This deployment serves `/`, `/explore`, `/play` and opening APIs; the legacy Python championship demo is not part of this container.
+
+1. Sign in to Railway and Neo4j Aura. Create an Aura database and save its supplied credentials securely. Use its `neo4j+s://` URI; a laptop's `bolt://127.0.0.1` cannot serve a cloud deployment.
+2. Supply server-only runtime variables in Railway: `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `NEO4J_DATABASE=neo4j`, `OPENING_GRAPH_BACKEND=neo4j`. Keep `OPENING_CATALOG_ID=continuum-complete` or omit it. Never commit the credentials or use `NEXT_PUBLIC_` names.
+3. Before the first web deployment's readiness check, import the catalog using this image as a one-off job with command `node scripts/import-openings.mjs` and the Aura environment. Alternatively run the importer locally with Aura credentials provided through a secure environment. Imports publish atomically and preserve unrelated data. Do not run the legacy benchmark reset scripts.
+4. Deploy the repository using the root Dockerfile. Generate a Railway public domain targeting the injected `PORT`, then verify `/api/explore`, global search, historic replay, and `/play` from the public URL. Set a custom domain only after ownership and DNS are available.
+
+Account authentication, plan selection and cloud credentials are not included in the repository. This preparation does not itself establish a public deployment or domain availability.
