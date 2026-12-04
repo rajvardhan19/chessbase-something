@@ -113,7 +113,30 @@ Next implementation stages for a public platform:
 3. Derived statistics with explicit corpus/sample counts, date/rating/time-control filters and incremental aggregation; opening names alone do not establish popularity or novelty.
 4. Saved repertoires and user accounts, engine workers with resource quotas, accessible keyboard routes, mobile usability, rate limiting, cache invalidation, observability, backups/restore tests and load testing before public launch.
 
-The two historical landmarks are still a curated pilot. Adding thousands of opening names does not manufacture historical evidence.
+### Iconic positions to try
+
+`data/openings/landmarks.json` adds 7 famous games and 7 opening traps to the original 2 historic games (Opera, Evergreen). Each pauses at `landmarkPly`, just before its famous move (`keyMove`). The panel's "Try these" section lists them, the map marks games in gold ✦ and traps in teal ⚑, and **Play from here** starts you as the side to move.
+
+- **Famous games:**
+  - Immortal Game (1851)
+  - Gold Coins Game (1912)
+  - Peruvian Immortal (1934)
+  - Game of the Century (1956)
+  - Fischer–Spassky game 6 (1972)
+  - Deep Blue–Kasparov game 6 (1997)
+  - Kasparov's Immortal (1999)
+- **Opening traps:** Légal, Elephant, Lasker, Noah's Ark, Fishing Pole, Fool's Mate, Scholar's Mate.
+
+Game scores are facts taken from each linked Wikipedia article's game score, checked 2026-12-04. Descriptions are original and article prose is not reproduced. `npm run openings:catalog` merges the file into `complete.json`; re-run `npm run openings:import` to publish a new Neo4j revision.
+
+`services/openings/landmarks.test.mjs` checks that:
+- every line replays legally;
+- the stored key move is the one played after the pause;
+- the description names the side actually to move;
+- the documented mates are checkmate;
+- each story sits at its exact position in the compiled catalog.
+
+These are curated illustrations, not a games database; adding opening names does not manufacture historical evidence.
 
 Verified 2026-12-04 (one explorer):
 - opening unit tests: universe completeness; every drawn path and every transposition move replayed with chess.js; family, ECO, story and side data; move search; a live Neo4j `universe()` round-trip;
@@ -122,9 +145,9 @@ Verified 2026-12-04 (one explorer):
 
 Verified 2026-12-04: full catalog import into local Neo4j (3,873 total routes including supplements), bounded-read and publication integration tests, catalog pagination coverage, production build and six browser journeys in real Neo4j mode. The browser suite covers search, family paging, practice, historical replay, explicit failure, mobile width and neighbor queries.
 
-## Knightspace internet deployment (Railway + Neo4j Aura)
+## Theoria internet deployment (Railway + Neo4j Aura)
 
-The web branding is now Knightspace. Database catalog ids stay unchanged to preserve existing imports. The map intentionally loads 20 complete routes per view; the UI now explicitly labels this limit and offers a clickable list of loaded routes. The full source catalog remains searchable and paginated, not simultaneously drawn in SVG.
+The web branding is Theoria (renamed from Knightspace on 2026-12-04; the Git branch `codex/knightspace-deploy` keeps its old name). Database catalog ids stay unchanged to preserve existing imports. The explorer draws the whole catalog from `/api/explore/universe`; `/api/explore` still serves 20-route pages for API clients and remains the health check below.
 
 The root `Dockerfile` builds a standalone Next.js service, runs as the unprivileged Node user, binds `0.0.0.0:$PORT`, and includes an explicit import command. `.dockerignore` excludes local environment files and credentials. Configure the Railway service health check as `/api/explore`, so an empty/unavailable graph fails readiness instead of producing a false successful deployment. New Railway services no longer accept the legacy `railway.json` configuration; service settings must be configured explicitly. This deployment serves `/`, `/explore`, `/play` and opening APIs; the legacy Python championship demo is not part of this container.
 

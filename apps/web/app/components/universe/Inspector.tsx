@@ -33,14 +33,18 @@ export function Inspector({data,model,colors,selection,perspective,query,results
  }else if(selection?.kind==='node'){
   const i=selection.node,names=model.names(i),fam=data.nodes.family[i]>=0?data.families[data.nodes.family[i]]:null,story=data.landmarks.find(l=>l.node===i)?.story;
   const below=model.namedBelow(i),routes=model.routesInto(i),eco=data.nodes.name[i]>=0?data.ecos[data.nodes.name[i]]:'';
-  const play=`/play?${new URLSearchParams({fen:fenOf(data.nodes.key[i]),title:story?.title??names[0]??'Explore your continuation',side:perspective==='black'?'b':perspective==='white'?'w':''})}`;
+  // A "try it" moment starts you as the side to move, so you play the key move yourself.
+  const side=story?data.nodes.key[i].split(' ')[1]:perspective==='black'?'b':perspective==='white'?'w':'';
+  const play=`/play?${new URLSearchParams({fen:fenOf(data.nodes.key[i]),title:story?.title??names[0]??'Explore your continuation',side})}`;
   body=<article className="universe-inspector" aria-label="Selected opening">
    <div className="inspector-top"><span className="inspector-eyebrow">{fam?`${fam.name.toUpperCase()} · ${sideLabel(fam.side)} (approximate)`:'THE START'}</span><button className="close-preview" aria-label="Clear selection" onClick={()=>onSelect(null)}>×</button></div>
    <h2>{story?.title??title(i)}</h2>{names.length>1&&<p className="universe-aka">Also: {names.slice(1).join(' · ')}</p>}{eco&&<p className="universe-eco">ECO {eco}</p>}
    <code className="universe-moves">{notation(model.path(i))||'Starting position'}</code>
    <Board fen={fenOf(data.nodes.key[i])} small flipped={perspective==='black'}/>
    <a className="universe-primary" target="_blank" rel="noopener noreferrer" href={play}>Play from here ↗</a><p className="universe-note">Opens a playing tab · your universe stays here</p>
-   {story&&<section className="gold-story" aria-label="Historic story"><span>✦ HISTORIC POSITION · {story.year}</span><h3>{story.title}</h3><p>{story.players}{story.place?<><br/>{story.place}</>:null}</p><p>{story.description}</p><p className="continuation-hidden">The original continuation is hidden. Try your own move first.</p><button onClick={()=>onReplay(story)}>Reveal original game</button><a href={story.source} target="_blank" rel="noreferrer">Historical source</a></section>}
+   {story&&(story.kind==='trap'
+    ?<section className="gold-story trap-story" aria-label="Opening trap"><span>⚑ OPENING TRAP</span><h3>{story.title}</h3><p>{story.description}</p><p className="continuation-hidden">The answer is hidden. Try your move first.</p><button onClick={()=>onReplay(story)}>Reveal the trap</button><a href={story.source} target="_blank" rel="noreferrer">Source</a></section>
+    :<section className="gold-story" aria-label="Historic story"><span>✦ HISTORIC POSITION · {story.year}</span><h3>{story.title}</h3><p>{story.players}{story.place?<><br/>{story.place}</>:null}</p><p>{story.description}</p><p className="continuation-hidden">The original continuation is hidden. Try your own move first.</p><button onClick={()=>onReplay(story)}>Reveal original game</button><a href={story.source} target="_blank" rel="noreferrer">Historical source</a></section>)}
    {routes.length>1&&<section aria-label="Move orders"><h3>Reached by {routes.length} move orders</h3>{routes.map(r=><code key={r.join(' ')} className="universe-route">{notation(r)}</code>)}</section>}
    <section aria-label="Continuations"><h3>{below.length} named {below.length===1?'line continues':'lines continue'} from here</h3>{(showAll?below:below.slice(0,40)).map(n=>nodeButton(n))}{below.length>40&&<button className="text-link" onClick={()=>setShowAll(v=>!v)}>{showAll?'Show fewer':`Show all ${below.length}`}</button>}</section>
    <p className="universe-source">Opening names: <a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noreferrer">Lichess chess-openings · CC0</a>. Same pieces, side to move, castling and legal en passant; move counters ignored.</p>
@@ -56,12 +60,15 @@ export function Inspector({data,model,colors,selection,perspective,query,results
    <section aria-label="Lines in this family"><h3>Lines in this family</h3>{(showAll?members:members.slice(0,60)).map(n=>nodeButton(n))}{members.length>60&&<button className="text-link" onClick={()=>setShowAll(v=>!v)}>{showAll?'Show fewer':`Show all ${members.length}`}</button>}</section>
   </article>;
  }else{
-  const junctions=model.junctions();
+  const junctions=model.junctions(),games=data.landmarks.filter(l=>l.story.kind!=='trap').sort((a,b)=>a.story.year.localeCompare(b.story.year)||a.title.localeCompare(b.title)),traps=data.landmarks.filter(l=>l.story.kind==='trap');
   body=<>
    <section aria-label="Opening families"><h3>Families · {data.families.length}</h3><div className="universe-list">{data.families.map((_,fi)=>familyButton(fi))}</div></section>
-   <section aria-label="Discover"><h3>✦ Historic landmarks</h3>{data.landmarks.map(l=><button key={l.node} className="universe-row" onClick={()=>onSelect({kind:'node',node:l.node},true)}><i className="gold-dot"/><span className="row-main"><strong>{l.title}</strong><code>{l.story.players} · {l.story.year}</code></span></button>)}
+   <section aria-label="Try these"><h3>✦ Famous games · {games.length}</h3>{games.map(l=><button key={l.story.id} className="universe-row" onClick={()=>onSelect({kind:'node',node:l.node},true)}><i className="gold-dot"/><span className="row-main"><strong>{l.title}</strong><code>{l.story.players} · {l.story.year}</code></span></button>)}
+    <h3>⚑ Opening traps · {traps.length}</h3>{traps.map(l=><button key={l.story.id} className="universe-row" onClick={()=>onSelect({kind:'node',node:l.node},true)}><i className="trap-dot"/><span className="row-main"><strong>{l.title}</strong><code>{data.nodes.family[l.node]>=0?data.families[data.nodes.family[l.node]].name:'Opening'} · {data.nodes.key[l.node].split(' ')[1]==='w'?'White':'Black'} to move</code></span></button>)}
+   </section>
+   <section aria-label="Junctions">
     <h3>Junctions · {junctions.length}</h3><p className="universe-note">Positions reached by more than one move order.</p>{junctions.slice(0,12).map(i=>nodeButton(i,`${model.routesInto(i).length} routes`))}</section>
-   <p className="universe-source">Data: {data.storage.backend==='neo4j'?'Neo4j graph':'offline catalog preview'} · names from <a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noreferrer">Lichess chess-openings (CC0)</a> plus two sourced historic games. Opening theory, not a database of every game played.</p>
+   <p className="universe-source">Data: {data.storage.backend==='neo4j'?'Neo4j graph':'offline catalog preview'} · names from <a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noreferrer">Lichess chess-openings (CC0)</a>, plus {games.length} famous games and {traps.length} opening traps, each linked to its source. Opening theory, not a database of every game played.</p>
   </>;
  }
  return <aside className="universe-panel" aria-label="Opening explorer panel">

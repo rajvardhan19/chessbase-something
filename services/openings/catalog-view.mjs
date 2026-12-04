@@ -26,7 +26,7 @@ export function selectCatalogView(catalog,{q='',family='',page=0}={}){
  const overview=!query&&!family&&selectedPage===0;
  const supplements=catalog.lines.filter(l=>l.kind!=='opening');
  const featured=FEATURED_OPENINGS.map(name=>openings.find(l=>l.name===name)).filter(Boolean);
- const overviewLines=[...supplements,...featured,...openings.filter(l=>!l.name.includes(':')).sort((a,b)=>a.pgn.length-b.pgn.length)];
+ const overviewLines=[...featured,...supplements,...openings.filter(l=>!l.name.includes(':')).sort((a,b)=>a.pgn.length-b.pgn.length)];
  const lines=overview?[...new Map(overviewLines.map(l=>[l.id,l])).values()].slice(0,PAGE_SIZE):matches.slice((selectedPage-(hasOverview?1:0))*PAGE_SIZE,(selectedPage-(hasOverview?1:0)+1)*PAGE_SIZE);
  return {lines,coverage:{totalLines:catalog.lines.length,namedLines:openings.length,matchedLines:matches.length,page:selectedPage,pages,pageSize:PAGE_SIZE,overview,families,featured:FEATURED_OPENINGS,search}};
 }

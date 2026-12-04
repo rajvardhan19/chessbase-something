@@ -1,5 +1,5 @@
 'use client';
-// Knightspace: one explorer. Every opening is on the 3D universe canvas; selecting, searching,
+// Theoria: one explorer. Every opening is on the 3D universe canvas; selecting, searching,
 // the White/Black perspective and the first-move filter light up part of it and dim the rest.
 import {useCallback,useEffect,useMemo,useState} from 'react';
 import {HistoricReplay} from '../components/PlayPosition';
@@ -58,7 +58,7 @@ export default function Explore(){
  function search(q:string){setQuery(q);if(q.trim())setSelection(null);const r=model?.search(q);if(r?.kind==='moves')fly(r.node,3);}
 
  return <div className="atlas-shell depth-shell universe-shell">
-  <header className="atlas-header"><a className="atlas-brand" href="/">Knightspace<span>OPENING UNIVERSE</span></a>
+  <header className="atlas-header"><a className="atlas-brand" href="/">Theoria<span>OPENING UNIVERSE</span></a>
    <div className="universe-controls">
     <div className="universe-segment" role="group" aria-label="Opening repertoire">{([['all','All openings'],['white','♔ White perspective'],['black','♚ Black perspective']] as const).map(([v,label])=><button key={v} aria-pressed={perspective===v} onClick={()=>setPerspective(v)}>{label}</button>)}</div>
     <div className="universe-segment" role="group" aria-label="First move filter"><button aria-pressed={firstMove==='all'} onClick={()=>setFirstMove('all')}>All paths</button>{FIRST_MOVES.map(m=><button key={m} aria-pressed={firstMove===m} onClick={()=>setFirstMove(m)}>1.{m}</button>)}</div>

@@ -26,7 +26,8 @@ export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick}:Pro
  const drag=useRef<{x:number;y:number;mode:'pan'|'rotate';start:typeof cam.current;moved:boolean;button:number}|null>(null),hoverRef=useRef(-1),flight=useRef(0);
  const N=model.N,colors=useMemo(()=>familyColors(data),[data]);
  const extent=data.radii[data.maxDepth]??1;
- const featured=useMemo(()=>new Set(data.featuredNodes),[data]),landmarks=useMemo(()=>new Map(data.landmarks.map(l=>[l.node,l.title])),[data]);
+ // Famous games (gold, always labelled) and opening traps (teal, labelled where space allows).
+ const featured=useMemo(()=>new Set(data.featuredNodes),[data]),landmarks=useMemo(()=>new Map(data.landmarks.filter(l=>l.story.kind!=='trap').map(l=>[l.node,l.title])),[data]),traps=useMemo(()=>new Map(data.landmarks.filter(l=>l.story.kind==='trap').map(l=>[l.node,l.title])),[data]);
 
  // 2 = lit (selection, search, preview, or filter when nothing is selected), 1 = in filter, 0 = dimmed.
  const levels=useMemo(()=>{if(!lit&&!filter)return null;const l=new Uint8Array(N);for(let i=0;i<N;i++)l[i]=lit?(lit[i]?2:filter&&filter[i]?1:0):(filter![i]?2:0);return l;},[lit,filter,N]);
@@ -71,7 +72,7 @@ export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick}:Pro
   // Hover route from the start in gold; the selected position gets a ring.
   for(const t of [hoverRef.current,selected]){if(t<0)continue;ctx.beginPath();ctx.moveTo(P.x[t],P.y[t]);for(let n=t;n>0;n=parent[n])ctx.lineTo(P.x[parent[n]],P.y[parent[n]]);ctx.strokeStyle='#f4d691';ctx.lineWidth=t===selected?2.6:2.2;ctx.stroke();ctx.beginPath();ctx.arc(P.x[t],P.y[t],dot*3+3,0,Math.PI*2);ctx.stroke();}
   // Featured openings and historic games carry a halo (dimmed with their branch).
-  for(const i of [...featured,...landmarks.keys()]){const gold=landmarks.has(i);ctx.globalAlpha=level(i)===0?.15:1;ctx.beginPath();ctx.arc(P.x[i],P.y[i],gold?8:5.5,0,Math.PI*2);ctx.fillStyle=gold?'rgba(232,182,95,.35)':'rgba(244,214,145,.22)';ctx.fill();ctx.strokeStyle=gold?'#e8b65f':'#f4d691';ctx.lineWidth=1.2;ctx.stroke();}
+  for(const i of [...featured,...traps.keys(),...landmarks.keys()]){const gold=landmarks.has(i),trap=!gold&&traps.has(i);ctx.globalAlpha=level(i)===0?.15:1;ctx.beginPath();ctx.arc(P.x[i],P.y[i],gold?8:trap?6.5:5.5,0,Math.PI*2);ctx.fillStyle=gold?'rgba(232,182,95,.35)':trap?'rgba(120,214,194,.28)':'rgba(244,214,145,.22)';ctx.fill();ctx.strokeStyle=gold?'#e8b65f':trap?'#78d6c2':'#f4d691';ctx.lineWidth=1.2;ctx.stroke();}
   ctx.globalAlpha=1;
   // Labels in screen space. Always: landmarks, featured openings and the selection (unless dimmed);
   // then families by size; named positions in the lit branch; any named position once zoomed in.
@@ -82,12 +83,13 @@ export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick}:Pro
    const tw=ctx.measureText(text).width;let box:Label={x:P.x[i]-tw/2-4,y:P.y[i]-font-14,w:tw+8,h:font+6,pick,i};
    const outside=box.x+box.w>open.r||box.x<open.l||box.y<open.t||box.y+box.h>open.b;if(!force&&(outside||!free(box)))return;
    if(force){box.x=clamp(box.x,open.l+4,Math.max(open.l+4,open.r-box.w-4));if(!free(box)){const step=font+8,spots:[number,number][]=[];for(let r=-5;r<=5;r++)for(const dx of [0,-60,60,-120,120])spots.push([dx,r*step]);spots.sort((p,q)=>Math.hypot(p[0],p[1]*1.6)-Math.hypot(q[0],q[1]*1.6));for(const [dx,dy] of spots){const m={...box,x:clamp(box.x+dx,open.l+4,Math.max(open.l+4,open.r-box.w-4)),y:box.y+dy};if(m.y>=open.t&&m.y+m.h<=open.b&&free(m)){box=m;break;}}}}
-   placed.push(box);ctx.lineWidth=3.2;ctx.strokeStyle='rgba(9,13,22,.88)';ctx.strokeText(text,box.x+4,box.y+font);ctx.fillStyle=kind==='feature'?'#f6e3b4':kind==='family'?'#e7e1d2':'#b9c0c8';ctx.fillText(text,box.x+4,box.y+font);
+   placed.push(box);ctx.lineWidth=3.2;ctx.strokeStyle='rgba(9,13,22,.88)';ctx.strokeText(text,box.x+4,box.y+font);ctx.fillStyle=text.startsWith('⚑ ')?'#9ee6d6':kind==='feature'?'#f6e3b4':kind==='family'?'#e7e1d2':'#b9c0c8';ctx.fillText(text,box.x+4,box.y+font);
   };
   const short=(i:number)=>data.names[name[i]].split(' / ')[0];
   if(selected>0)put(selected,name[selected]>=0?short(selected):notation(model.path(selected)).split(' ').slice(-2).join(' '),{kind:'node',node:selected},'feature',true);
   for(const [i,title] of landmarks)put(i,`✦ ${title}`,{kind:'node',node:i},'feature',true);
   for(const i of featured)put(i,short(i),{kind:'node',node:i},'feature',true);
+  for(const [i,title] of traps)put(i,`⚑ ${title}`,{kind:'node',node:i},'feature');
   data.families.forEach((f,fi)=>{if(!f.featured)put(f.root,f.name,{kind:'family',family:fi},'family');});
   if(lit){let budget=120;for(let i=1;i<N&&budget>0;i++)if(lit[i]&&name[i]>=0&&!featured.has(i)&&i!==selected){const before=placed.length;put(i,short(i).replace(/^[^:]+:\s*/,''),{kind:'node',node:i},'name');if(placed.length>before)budget--;}}
   if(c.zoom>3){let budget=160;for(let i=0;i<N&&budget>0;i++)if(name[i]>=0&&!featured.has(i)&&depth[i]>1&&inView(i)){const before=placed.length;put(i,short(i).replace(/^[^:]+:\s*/,''),{kind:'node',node:i},'name');if(placed.length>before)budget--;}}
@@ -154,7 +156,7 @@ export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick}:Pro
 
  const tip=hover?(()=>{const i=hover.i,named=model.names(i),moves=model.path(i),fam=data.nodes.family[i]>=0?data.families[data.nodes.family[i]]:null,label=hover.label?.pick;
   if(label?.kind==='family'){const f=data.families[label.family];return <><strong>{f.name}</strong><small>Click to light up this family · {f.lines} lines</small></>;}
-  return <>{landmarks.has(i)&&<span className="tip-landmark">✦ {landmarks.get(i)}</span>}
+  return <>{landmarks.has(i)&&<span className="tip-landmark">✦ {landmarks.get(i)}</span>}{traps.has(i)&&<span className="tip-trap">⚑ {traps.get(i)}</span>}
    <strong>{i===0?'Starting position':named[0]??`${fam?.name??'Opening'} · unnamed position`}</strong>{named.length>1&&<span className="tip-aka">also {named.slice(1,3).join(' · ')}{named.length>3?` +${named.length-3}`:''}</span>}
    {moves.length>0&&<code>{(moves.length>16?'… ':'')+notation(moves).split(' ').slice(moves.length>16?-24:0).join(' ')}</code>}
    <small>{i===0?'Click to select everything':'Click to light up this opening'}</small></>;})():null;

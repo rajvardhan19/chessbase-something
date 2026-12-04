@@ -109,12 +109,12 @@ export default function Home() {
     setCreator(state => ({ ...state, saved: state.saved.map(item => savedKey(item) === key ? { ...item, [field]: text } : item) }));
   }
 
-  if (!fixture || !game || !position) return <main className="loading-shell"><div className="brand"><span className="brand-mark">♞</span> Knightspace</div><h1>{loadError ? "Let’s reconnect the board." : "Setting the board…"}</h1><p>{loadError || "Loading the replay and its historical context."}</p>{loadError && <button className="primary-button" onClick={() => setReload(r => r + 1)}>Try again</button>}<span className="fixture-label">Local synthetic demonstration</span></main>;
+  if (!fixture || !game || !position) return <main className="loading-shell"><div className="brand"><span className="brand-mark">♞</span> Theoria</div><h1>{loadError ? "Let’s reconnect the board." : "Setting the board…"}</h1><p>{loadError || "Loading the replay and its historical context."}</p>{loadError && <button className="primary-button" onClick={() => setReload(r => r + 1)}>Try again</button>}<span className="fixture-label">Local synthetic demonstration</span></main>;
 
   return <div className="app-shell">
-    <aside className="rail" aria-label="Workspace navigation"><a href="/" className="rail-logo" aria-label="Knightspace home">♞</a>{([["context", "Replay desk", "▦"], ["history", "Historical games", "◷"], ["creator", "Creator desk", "✎"]] as const).map(([t, label, icon]) => <button key={t} className={`rail-item ${tab === t ? "active" : ""}`} title={label} aria-label={label} aria-current={tab === t ? "page" : undefined} onClick={() => setTab(t)}>{icon}</button>)}<div className="rail-bottom">C<span>LOCAL</span></div></aside>
+    <aside className="rail" aria-label="Workspace navigation"><a href="/" className="rail-logo" aria-label="Theoria home">♞</a>{([["context", "Replay desk", "▦"], ["history", "Historical games", "◷"], ["creator", "Creator desk", "✎"]] as const).map(([t, label, icon]) => <button key={t} className={`rail-item ${tab === t ? "active" : ""}`} title={label} aria-label={label} aria-current={tab === t ? "page" : undefined} onClick={() => setTab(t)}>{icon}</button>)}<div className="rail-bottom">C<span>LOCAL</span></div></aside>
     <div className="workspace">
-      <header className="topbar"><a href="/" className="brand">Knightspace<span>CHESS IN CONTEXT</span></a><div className="topbar-actions"><span className="fixture-label">Synthetic demo</span><button className="subtle-button" onClick={() => setTab("creator")}>Creator desk <span className="count">{creator.saved.length}</span></button></div></header>
+      <header className="topbar"><a href="/" className="brand">Theoria<span>CHESS IN CONTEXT</span></a><div className="topbar-actions"><span className="fixture-label">Synthetic demo</span><button className="subtle-button" onClick={() => setTab("creator")}>Creator desk <span className="count">{creator.saved.length}</span></button></div></header>
       <main>
         <section className="event-header"><div><div className="breadcrumb">REPLAY COLLECTION <span>/</span> OPENING CONNECTIONS</div><h1>Every position has a story.</h1><p>Follow the game. Discover what came before.</p></div><div className="view-select"><label htmlFor="view-level">Your view</label><select id="view-level" value={level} onChange={e => setLevel(e.target.value as ViewLevel)}><option value="simple">Simple</option><option value="standard">Standard</option><option value="deep">Deep</option></select></div></section>
         <div className="demo-notice"><span>DEMO CORPUS</span> All players, games, and team connections here are fictional. This replay demonstrates the experience, not a real event.</div>
@@ -151,7 +151,7 @@ export default function Home() {
             <div className="coverage-note"><span>ⓘ</span><p>{visibleContext?.coverage || fixture.coverage} <button className="text-button" onClick={() => setLevel("deep")}>Inspect the details</button></p></div>
           </section>
         </div>
-        <footer><span>Knightspace <span className="footer-dot">·</span> Every move, in context.</span><span>Fixture prototype <span className="footer-dot">·</span> No live feed connected</span></footer>
+        <footer><span>Theoria <span className="footer-dot">·</span> Every move, in context.</span><span>Fixture prototype <span className="footer-dot">·</span> No live feed connected</span></footer>
       </main>
     </div>
   </div>;
@@ -162,5 +162,5 @@ function MoveDistribution({ context }: { context: ContextResponse }) {
 }
 
 function OverlayCard({ item }: { item: SavedCard }) {
-  return <div className="overlay-card"><span className="eyebrow">KNIGHTSPACE · CREATOR COMMENTARY</span><h3>{item.title}</h3><p>{item.body}</p><small>Fictional demonstration · {item.card.evidenceIds.length} evidence {item.card.evidenceIds.length === 1 ? "record" : "records"}</small></div>;
+  return <div className="overlay-card"><span className="eyebrow">THEORIA · CREATOR COMMENTARY</span><h3>{item.title}</h3><p>{item.body}</p><small>Fictional demonstration · {item.card.evidenceIds.length} evidence {item.card.evidenceIds.length === 1 ? "record" : "records"}</small></div>;
 }

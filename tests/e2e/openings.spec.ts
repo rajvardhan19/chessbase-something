@@ -87,6 +87,24 @@ test('historic source and original replay are restored',async({page})=>{
  await page.getByRole('button',{name:'Reveal original game'}).click();await page.getByRole('button',{name:'Next original move'}).click();await expect(page.getByRole('dialog')).toContainText('10. Nxb5');
 });
 
+test('famous games and opening traps are listed, and practice starts as the side to move',async({page})=>{
+ await open(page);const body=page.locator('.universe-body');
+ await expect(body.locator('h3',{hasText:'Famous games'})).toContainText('9');await expect(body.locator('h3',{hasText:'Opening traps'})).toContainText('7');
+ await body.locator('.universe-row',{hasText:'Fool’s Mate'}).click();
+ const trap=page.locator('.universe-inspector');await expect(trap).toContainText('OPENING TRAP');await expect(trap).toContainText('Black to move');
+ expect(new URL((await page.getByRole('link',{name:/Play from here/}).getAttribute('href'))!,'http://x').searchParams.get('side')).toBe('b');
+ await page.getByRole('button',{name:'Reveal the trap'}).click();await expect(page.getByRole('dialog')).toContainText('OPENING TRAP');await page.getByRole('dialog').getByRole('button',{name:/^Close/}).click();
+ await page.keyboard.press('Escape');await body.locator('.universe-row',{hasText:'The Immortal Game'}).click();
+ await expect(page.locator('.universe-inspector')).toContainText('HISTORIC POSITION · 1851');
+ expect(new URL((await page.getByRole('link',{name:/Play from here/}).getAttribute('href'))!,'http://x').searchParams.get('side')).toBe('w');
+});
+
+test('the panel board shows all eight ranks',async({page})=>{
+ await open(page,'/explore#'+new URLSearchParams({position:'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -'}));
+ const geometry=await page.locator('.universe-inspector .chessboard').evaluate(b=>{const r=b.getBoundingClientRect(),last=[...b.querySelectorAll('.square')].at(-1)!.getBoundingClientRect();return {bottom:r.bottom,lastBottom:last.bottom,width:r.width,height:r.height};});
+ expect(Math.abs(geometry.width-geometry.height)).toBeLessThan(1.5);expect(geometry.lastBottom).toBeLessThanOrEqual(geometry.bottom+.5);
+});
+
 test('drag pans; right-drag and buttons rotate in 3D; Top view flattens',async({page})=>{
  await open(page);const box=(await canvas(page).boundingBox())!,x=box.x+box.width*.4,y=box.y+box.height*.5;
  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+90,y+40,{steps:5});await page.mouse.up();

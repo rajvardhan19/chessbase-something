@@ -90,3 +90,13 @@ Two choices were the user's:
 - **Plain drag pans** as before; rotation uses right-drag, Alt-drag, buttons or Shift+arrows.
 
 The projection is orthographic so the default top view stays exactly the flat universe. The 20-route `/api/explore` stays as an API, with its tests.
+
+## Opening universe: iconic positions to try (2026-12-04)
+
+At the user's request, 7 famous games and 7 opening traps join the two historic landmarks. Each is a "try it" moment that pauses before its famous move. It is drawn on the universe, gold for games and teal for traps, and listed first in the panel. Traps are a separate `trap` kind, so they are never presented as historic games and carry no invented players.
+
+Sourcing follows the existing landmarks: game scores are facts from the linked Wikipedia article for each game or trap. They were parsed from the article wikitext and verified move by move with chess.js. Every stored key move must equal the move actually played after the pause, and documented checkmates must be mate. Descriptions are written for this project and avoid anecdotes the articles mark as legend (for example, the gold coins). The data lives in `data/openings/landmarks.json`; the starter `catalog.json` regression fixture is unchanged.
+
+## Product name: Theoria (2026-12-04)
+
+The user renamed the product from Knightspace to Theoria, after "opening theory". All user-facing branding changed: page title, explorer header, practice page, overlay preview and the original replay desk. Code identifiers and data identifiers are unchanged, including the Git branch `codex/knightspace-deploy`, catalog ids and Neo4j labels, so existing imports and deployments keep working.

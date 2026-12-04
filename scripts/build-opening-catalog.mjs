@@ -14,6 +14,8 @@ for(const volume of ['a','b','c','d','e']){
  }
 }
 const starter=JSON.parse(readFileSync(new URL('catalog.json',root),'utf8'));
-const catalog={id:'continuum-complete',name:'Lichess named openings and historic landmarks',provenance:{repository:'https://github.com/lichess-org/chess-openings',revision,files},lines:[...lines,...starter.lines.filter(l=>l.kind!=='opening')]};
+// Iconic positions to try (famous games and opening traps), sourced and verified: data/openings/landmarks.json.
+const landmarks=JSON.parse(readFileSync(new URL('landmarks.json',root),'utf8'));
+const catalog={id:'continuum-complete',name:'Lichess named openings, historic landmarks and opening traps',provenance:{repository:'https://github.com/lichess-org/chess-openings',revision,files},lines:[...lines,...starter.lines.filter(l=>l.kind!=='opening'),...landmarks.lines]};
 writeFileSync(new URL('complete.json',root),JSON.stringify(catalog,null,2)+'\n');
 console.log(`${lines.length} named lines; ${catalog.lines.length} total lines`);

@@ -76,3 +76,13 @@
 .universe-inspector .gold-story{margin:8px 0}
 .universe-inspector .gold-story button,.universe-inspector .gold-story a{display:inline-block;margin:6px 10px 0 0;color:#f4d691;background:none;border:1px solid #8c703f;border-radius:7px;padding:6px 10px;cursor:pointer;text-decoration:none;font-size:12.5px}
 .universe-row.other-side{opacity:.45}
+.universe-row .trap-dot{background:#78d6c2;box-shadow:0 0 6px #78d6c2}
+.tip-trap{color:#9ee6d6;font-weight:600}
+.universe-inspector .trap-story{border-color:#3f7d72;background:linear-gradient(130deg,#1d3533,#1d2329)}
+.universe-inspector .trap-story>span{color:#9ee6d6}
+.universe-inspector .trap-story button,.universe-inspector .trap-story a{color:#9ee6d6;border-color:#3f7d72}
+/* Board in the panel: eight equal rows, and glyphs sized from the board width, so the 36px
+   default piece font can no longer stretch rows past the square board and clip rank 1. */
+.universe-inspector .chessboard{flex:none;grid-template-rows:repeat(8,1fr);container-type:inline-size}
+.universe-inspector .chessboard .square{min-width:0;min-height:0;overflow:hidden}
+.universe-inspector .chessboard .piece{font-size:calc(100cqw / 8 * .8)}

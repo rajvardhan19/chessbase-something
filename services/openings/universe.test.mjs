@@ -20,7 +20,9 @@ test('every stored position, move and named line is in the universe',()=>{
  assert.equal(new Set(universe.nodes.key).size,N);
  // Each move is either a tree edge (one per non-root position) or a transposition link.
  assert.equal(N-1+universe.links.length,compiled.graph.edges.length);
- assert.deepEqual(universe.landmarks.map(l=>l.title).sort(),['The Evergreen Game','The Opera Game']);
+ const stories=complete.lines.filter(l=>l.kind==='historic'||l.kind==='trap').map(l=>l.name).sort();
+ assert.deepEqual(universe.landmarks.map(l=>l.title).sort(),stories);
+ assert.ok(stories.includes('The Opera Game')&&stories.includes('The Immortal Game')&&stories.includes('Fool’s Mate'));
 });
 
 test('the drawn path to each position replays to that exact position',()=>{
