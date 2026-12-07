@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theoria launch posts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a press kit someone copies from, calm and exact
+   IDEA Theoria's own night-sky brand: navy band, gold for the action, teal for traps
+   PICTURE the launch thumbnail in the header; below it the posts themselves are the working thing
+   COLOUR navy #0b1020 band, white or navy ground, gold #e8b65f buttons, teal for notes
+   TYPE Source Serif 4 for titles (Theoria's serif), Inter for everything else
+   LAYOUT laptop: header with image, plan in two columns, sticky venue index beside the posts; phone: one column, index as a scrolling row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#141a26,#e8ecf4);--muted:light-dark(#566176,#9aa7bd);--panel:light-dark(#f4f6fa,#111a2e);--line:light-dark(#dde2ea,#24304a);--gold:light-dark(#8f6210,#e8b65f);--teal:light-dark(#16766a,#7fdcc8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:#0b1020;color:#e8ecf4;border-bottom:1px solid #24304a}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,4vw,56px);align-items:center}
+.top h1{font-size:clamp(34px,4.4vw,50px);color:#f6e3b4}
+.top p{color:#c3ccdb;max-width:56ch;margin:14px 0 0}
+.top .ok{display:inline-block;margin-top:18px;padding:6px 12px;border:1px solid #3f7d72;border-radius:16px;color:#9ee6d6;font-size:14px}
+.top img{width:100%;height:auto;border-radius:12px;border:1px solid #24304a;display:block}
+.plan .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.plan h2{font-size:28px;margin-bottom:12px}
+.plan h3{font-size:20px;margin:0 0 8px}
+.plan ol,.plan ul{margin:0;padding-left:1.3em}
+.plan li{margin:6px 0}
+.plan li b{font-weight:600}
+.files{margin:0 0 22px;display:grid;gap:8px}
+.files div{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.files code{font-size:14px;overflow-wrap:anywhere;color:var(--ink)}
+.files span{display:block;color:var(--muted);font-size:14px}
+.main{border-top:1px solid var(--line)}
+.main .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:20px;align-self:start;font-size:15px}
+nav p{margin:16px 0 4px;color:var(--muted);font-size:13px}
+nav p:first-child{margin-top:0}
+nav a{display:block;padding:5px 0;color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--gold)}
+.group{margin-bottom:56px}
+.group>h2{font-size:32px;margin-bottom:6px}
+.group>p{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.post{border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,2.4vw,28px);margin-bottom:22px;background:var(--bg)}
+.post h3{font-size:24px}
+.where{color:var(--muted);margin:6px 0 16px;font-size:15px}
+.field{margin-top:14px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.lab{font-weight:600;font-size:14px}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.count.over{color:#d33f2f;font-weight:600}
+.copy{margin-left:auto;min-height:36px;padding:6px 16px;border:0;border-radius:999px;background:#e8b65f;color:#1a1405;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.copy:hover{background:#f2c875}
+.copy:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.copy.done{background:#7fdcc8}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Inter,system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+pre.long{max-height:460px;overflow:auto}
+.builder{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:6px}
+.builder label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.builder input{font:16px Inter,system-ui,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.note{color:var(--teal);font-size:14px;margin:10px 0 0;min-height:1.4em}
+.sample{color:var(--muted);font-size:13px;margin:4px 0 0}
+@media(max-width:900px){.top .wrap,.plan .wrap{grid-template-columns:minmax(0,1fr)}.main .wrap{grid-template-columns:minmax(0,1fr);gap:20px}nav{position:static;display:flex;gap:6px 14px;overflow-x:auto;white-space:nowrap;padding-bottom:8px;border-bottom:1px solid var(--line)}nav p{display:none}nav a{flex:none}}
+@media(max-width:600px){.builder{grid-template-columns:minmax(0,1fr)}.copy{min-height:44px}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+ <div>
+  <h1>Theoria launch posts</h1>
+  <p>A ready-to-paste post for every place on the list, with what to attach and when to post. Titles, links and bodies each have their own Copy button, so they go straight into the right box.</p>
+  <span class="ok">Checked 4 Dec: the live site shows all 9 famous games and 7 traps</span>
+ </div>
+ <img src="thumb.jpg" alt="The Theoria thumbnail: the map of every chess opening beside the headline “Chess openings aren’t a tree. They’re a graph.”" width="1200" height="627">
+</div></header>
+
+<section class="band plan"><div class="wrap">
+ <div>
+  <h2>Posting order</h2>
+  <ol>
+   <li><b>Today:</b> r/chess, then the Lichess blog. Chess fans are watching the match right now.</li>
+   <li><b>Saturday 5 Dec:</b> r/webdev, which only allows project posts on Showoff Saturday.</li>
+   <li><b>A weekday morning, US Eastern time:</b> Show HN. Stay for the first two hours and answer every comment.</li>
+   <li><b>Over the next week, one a day:</b> r/dataisbeautiful, r/chessbeginners, r/Neo4j with the Neo4j forum, your note to Neo4j, r/visualization, Product Hunt and the dev.to article.</li>
+   <li><b>Each game day of the match:</b> a short game-day post on X and Bluesky, made with the builder at the bottom.</li>
+  </ol>
+ </div>
+ <div>
+  <h3>Images, in docs/social/</h3>
+  <div class="files">
+   <div><code>theoria-linkedin-1080x1080.png</code><span>r/chess, r/chessbeginners, Lichess, X, Bluesky, Discord</span></div>
+   <div><code>theoria-linkedin-1200x627.png</code><span>Product Hunt, the dev.to cover, Indie Hackers</span></div>
+   <div><code>theoria-universe-map.png</code><span>r/dataisbeautiful, r/visualization: the plain map with no text on it</span></div>
+  </div>
+  <h3>Ground rules</h3>
+  <ul>
+   <li>One subreddit a day. The same link in several subreddits at once trips Reddit's spam filter.</li>
+   <li>Change a few words in each draft so it sounds like you. Identical text on every site reads as an ad.</li>
+   <li>Reply to every comment in the first hour.</li>
+  </ul>
+ </div>
+</div></section>
+
+<div class="band main"><div class="wrap">
+<nav aria-label="Posts">
+ <p>Chess</p>
+ <a href="#r-chess">r/chess</a>
+ <a href="#chessbeginners">r/chessbeginners</a>
+ <a href="#lichess-blog">Lichess blog</a>
+ <a href="#chess-forums">Lichess and Chess.com forums</a>
+ <p>Data and graphs</p>
+ <a href="#dataisbeautiful">r/dataisbeautiful</a>
+ <a href="#visualization">r/visualization, r/dataviz</a>
+ <a href="#neo4j">r/Neo4j and Neo4j forum</a>
+ <a href="#neo4j-note">Note to Neo4j</a>
+ <p>Developers and makers</p>
+ <a href="#show-hn">Show HN</a>
+ <a href="#webdev">r/webdev</a>
+ <a href="#sideproject">r/SideProject, Indie Hackers</a>
+ <a href="#product-hunt">Product Hunt</a>
+ <a href="#article">dev.to article</a>
+ <p>Social</p>
+ <a href="#thread">X and Bluesky</a>
+ <a href="#discord">Discord</a>
+ <a href="#game-day">Game-day posts</a>
+</nav>
+
+<div>
+<section class="group">
+ <h2>Chess communities</h2>
+ <p>Lead with what players can do: famous games, traps, and playing positions out. Keep the tech to one line.</p>
+
+ <article class="post" id="r-chess">
+  <h3>r/chess</h3>
+  <p class="where"><a href="https://www.reddit.com/r/chess/submit">reddit.com/r/chess</a>. Make an image post with the square image and paste the body into its text box. If the subreddit doesn't offer a text box with images, make a text post instead.</p>
+  <div class="field" data-label="Title" data-max="300"><pre id="rc-t">I put every named chess opening on one map: 3,865 lines, 8,207 positions, and every place where move orders transpose</pre></div>
+  <div class="field" data-label="Body"><pre id="rc-b" class="long">While watching the World Championship match I kept noticing how a game drifts from one opening into another, and how the same position can come from completely different move orders. I wanted to see all of it at once, so I built a map of it:
+
+https://theoria.up.railway.app
+
+Every named opening from Lichess's open opening list is on it. Each dot is a position, each line is a move, and the colours are opening families.
+
+**What you can do**
+
+- Hover or click a family (Sicilian, Ruy Lopez, King's Indian…) to light it up
+- Click any position to see the board, its name, the routes that lead into it and the named lines that continue from it
+- Switch to the White or Black perspective, or filter by 1.e4, 1.d4, 1.Nf3 or 1.c4
+- Search by name, ECO code or moves, for example `e4 c5 Nf3 d6`
+- Press "Play from here" to play any position against a small practice bot (it's not Stockfish, just enough to try the ideas)
+- 9 famous games and 7 classic traps are marked. Each one stops at the critical moment, so you can look for the move yourself before revealing what was played: the Opera Game, the Immortal Game, the Game of the Century, Fischer–Spassky game 6, Deep Blue–Kasparov game 6, Kasparov's Immortal, and the Légal, Elephant, Lasker, Noah's Ark and Fishing Pole traps, among others.
+
+**Things I didn't expect**
+
+- 3,865 named lines collapse into 8,207 distinct positions, and almost half of those positions (3,941) can be reached by more than one move order.
+- Using only moves from named openings, there are 30 different ways to reach the Semi-Slav, and 100 ways to reach the main line of the Queen's Gambit Declined Orthodox Defense.
+- The Caro-Kann main line is the same position whether White plays 3.Nc3 or 3.Nd2, because the knight ends up on e4 either way.
+
+It's free and there's no sign-up. It works best on a laptop but runs on a phone too. If a name looks wrong, or there's a famous game or trap you'd like added, let me know.</pre></div>
+ </article>
+
+ <article class="post" id="chessbeginners">
+  <h3>r/chessbeginners</h3>
+  <p class="where"><a href="https://www.reddit.com/r/chessbeginners/submit">reddit.com/r/chessbeginners</a>. An image post with the square image, or a text post. Post it on a different day from r/chess.</p>
+  <div class="field" data-label="Title" data-max="300"><pre id="cb-t">I made a free opening map where you can practise 7 classic traps, from Scholar's Mate to Noah's Ark</pre></div>
+  <div class="field" data-label="Body"><pre id="cb-b" class="long">Traps are a fun way to learn openings, because each one shows you a move you should never play. I built an opening explorer called Theoria and marked 7 classic traps on it:
+
+- **Fool's Mate**: 1.f3 e6 2.g4?? Qh4#, the fastest checkmate there is
+- **Scholar's Mate**: White's queen and bishop team up on f7 in the first few moves
+- **Légal Trap**: in a quiet Italian Game, White gives up the queen and mates with the minor pieces
+- **Elephant Trap**: in the Queen's Gambit Declined, grabbing a pawn on d5 that looks free loses a piece
+- **Lasker Trap**: in the Albin Countergambit, Black wins with a rare promotion to a knight
+- **Noah's Ark Trap**: in the Ruy Lopez, White's bishop gets trapped by a chain of black pawns
+- **Fishing Pole**: in the Ruy Lopez, taking Black's "bait" knight on g4 opens the h-file onto White's king
+
+Each trap is marked on the map at the moment it springs. Click it, try to find the winning move yourself, then press "Reveal the trap" to step through it. You can also play the position against a small practice bot to see whether you'd fall for it.
+
+All 3,865 named openings are on the same map, so you can see where each trap lives next to the openings you already play. You can search by name or by moves, for example `e4 e5 Nf3 Nc6 Bb5`.
+
+https://theoria.up.railway.app
+
+It's free, with no sign-up. Which trap should I add next?</pre></div>
+ </article>
+
+ <article class="post" id="lichess-blog">
+  <h3>Lichess blog</h3>
+  <p class="where">Write it as a community blog post from your Lichess account (<a href="https://lichess.org/blog/community">lichess.org/blog/community</a>). Upload the square image as the post image. The body is Markdown.</p>
+  <div class="field" data-label="Title"><pre id="lb-t">Every named opening on one map</pre></div>
+  <div class="field" data-label="Intro"><pre id="lb-i">I merged all 3,865 openings from Lichess's open opening list into one graph of positions, so you can see every place where move orders meet.</pre></div>
+  <div class="field" data-label="Body"><pre id="lb-b" class="long">During the World Championship match I kept seeing games reach familiar positions by unusual move orders. Commentators would say "and now we've transposed into…", and I wanted to see all those connections at once. So I built **Theoria**, a map of every named opening: https://theoria.up.railway.app
+
+## From names to one map
+
+Lichess publishes the names of chess openings as open data (the lichess-org/chess-openings repository, CC0). It has 3,865 named lines, each a name, an ECO code and a sequence of moves.
+
+Usually those lines are drawn as a tree. But a position doesn't remember how it was reached, so I merged the lines by position instead. The result is 8,207 distinct positions joined by 8,423 moves, and the tree becomes a web:
+
+- almost half of all positions (3,941) can be reached by more than one move order
+- there are 30 ways to reach the Semi-Slav using only moves from named openings
+- the main line of the Queen's Gambit Declined Orthodox Defense has 100
+
+## What you can do on it
+
+- Light up an opening family by hovering over it or clicking it
+- Click a position to see the board, its names, the routes that lead into it and the named lines that continue
+- Switch to White's or Black's perspective, or filter by first move
+- Search by name, ECO code or moves
+- Play any position against a small practice bot
+
+## Famous games and traps
+
+Nine famous games are pinned at their critical moment: the Immortal Game (1851), the Evergreen Game (1852), the Opera Game (1858), the Gold Coins Game (1912), the Peruvian Immortal (1934), the Game of the Century (1956), Fischer–Spassky game 6 (1972), Deep Blue–Kasparov game 6 (1997) and Kasparov's Immortal (1999). Try to find the move, then step through the original game.
+
+Seven classic traps are marked too: Fool's Mate, Scholar's Mate and the Légal, Elephant, Lasker, Noah's Ark and Fishing Pole traps.
+
+## Thanks
+
+Thank you to Lichess for publishing the opening names as open data; this map wouldn't exist without them. If something looks wrong, or there's a famous game or trap you'd like added, leave a comment.</pre></div>
+ </article>
+
+ <article class="post" id="chess-forums">
+  <h3>Lichess and Chess.com forums</h3>
+  <p class="where"><a href="https://lichess.org/forum/general-chess-discussion">Lichess forum, General Chess Discussion</a>, and the openings category of the <a href="https://www.chess.com/forum">Chess.com forums</a>. Chess.com removes outside links more often, so post there last.</p>
+  <div class="field" data-label="Title"><pre id="cf-t">A map of every named opening, showing where move orders transpose</pre></div>
+  <div class="field" data-label="Body"><pre id="cf-b">I built a free map of all 3,865 named openings, merged by position, so you can see where different move orders meet. Almost half of all positions can be reached more than one way; the Semi-Slav alone has 30 routes through named openings.
+
+You can click any position to see its board, names and the routes into it, search by name, ECO code or moves, and play it out against a small practice bot. Nine famous games and seven classic traps are marked, each stopping at the critical moment.
+
+https://theoria.up.railway.app
+
+Feedback is very welcome, especially wrong names, or games you'd like to see added.</pre></div>
+ </article>
+</section>
+
+<section class="group">
+ <h2>Data and graph communities</h2>
+ <p>Lead with the picture and the model. These readers want the source, the method and the odd things the data shows.</p>
+
+ <article class="post" id="dataisbeautiful">
+  <h3>r/dataisbeautiful</h3>
+  <p class="where"><a href="https://www.reddit.com/r/dataisbeautiful/submit">reddit.com/r/dataisbeautiful</a>. An image post with theoria-universe-map.png, the version with no text on it. Post the comment straight away: posts marked [OC] need a comment naming the data source and the tools.</p>
+  <div class="field" data-label="Title" data-max="300"><pre id="db-t">[OC] Every named chess opening (3,865 lines) as one graph: 8,207 positions coloured by opening family</pre></div>
+  <div class="field" data-label="Your first comment"><pre id="db-c" class="long">Source: Lichess's chess-openings dataset (CC0), https://github.com/lichess-org/chess-openings. The famous games come from their Wikipedia articles, and every move was replayed to check it's legal.
+
+Tools: Node.js and chess.js to build the position graph, Neo4j to store it, and an HTML canvas to draw it.
+
+How to read it:
+
+- The centre is the starting position. Each ring outward is one more half-move, and the rings get closer together further out because the radius grows with the square root of depth.
+- Each dot is a distinct position and each line is a move. A position reached by several move orders is drawn once, and the extra routes are the thin cross-links.
+- Colours are the 149 opening families. Each branch gets an angle in proportion to the number of lines that end beneath it.
+- The long thin tails are famous games (gold) and classic traps (teal), followed past the named openings to their critical moment.
+
+The interactive version lets you rotate it, filter by side or first move, and click any position to see the board: https://theoria.up.railway.app</pre></div>
+ </article>
+
+ <article class="post" id="visualization">
+  <h3>r/visualization and r/dataviz</h3>
+  <p class="where"><a href="https://www.reddit.com/r/visualization/submit">r/visualization</a> and <a href="https://www.reddit.com/r/dataviz/submit">r/dataviz</a>, on different days. An image post with theoria-universe-map.png.</p>
+  <div class="field" data-label="Title" data-max="300"><pre id="vz-t">A radial map of every named chess opening: 8,207 positions, rotatable in 3D, drawn on a 2D canvas</pre></div>
+  <div class="field" data-label="Body"><pre id="vz-b">Each dot is a chess position and each line a move, built from Lichess's open list of 3,865 named openings. Positions reached by several move orders are merged, so the "tree" of openings becomes a graph; the thin cross-links are those transpositions.
+
+Layout choices I'd love feedback on:
+
+- The radius grows with the square root of depth, so the early moves, where most of the branching happens, get more room and the deep lines stay on screen.
+- Each subtree's angle is proportional to the number of lines ending beneath it.
+- Colour is the opening family (149 of them). Positions without a name of their own take the family of their nearest named ancestor.
+- You can rotate and tilt it; depth becomes a shallow bowl.
+- Labels are placed greedily and nudged apart when they collide; famous games are always labelled.
+
+The hardest part is the 217 transposing moves that cut across the radial layout. Any ideas for showing them without clutter?
+
+Interactive version: https://theoria.up.railway.app</pre></div>
+ </article>
+
+ <article class="post" id="neo4j">
+  <h3>r/Neo4j and the Neo4j Community Forum</h3>
+  <p class="where"><a href="https://www.reddit.com/r/Neo4j/submit">reddit.com/r/Neo4j</a> and <a href="https://community.neo4j.com">community.neo4j.com</a>, in its category for sharing projects. Both take Markdown. The two queries were run against the real data and return 204 and 30.</p>
+  <div class="field" data-label="Title"><pre id="nj-t">Modelling chess openings as a graph: 3,865 openings, 8,207 positions and the transpositions a tree can't show</pre></div>
+  <div class="field" data-label="Body"><pre id="nj-b" class="long">I was an AI intern at Neo4j, and during the current World Chess Championship match I got curious about how openings connect to each other. A graph turned out to be exactly the right model, so I built Theoria on Neo4j Aura: https://theoria.up.railway.app
+
+**Why a graph and not a tree**
+
+Opening books are trees, but the same position can come from different move orders: 1.e4 e6 2.d4 and 1.d4 e6 2.e4 reach the same French Defense position. If you key each node by its position (the FEN without the move counters), those branches merge and the tree becomes a directed acyclic graph. The 3,865 named lines in Lichess's open dataset become 8,207 positions and 8,423 moves.
+
+**The model**
+
+```
+(:UniversePosition {key})                    // FEN without the move counters
+(:UniversePosition)-[:LEGAL_MOVE {san, uci, revision}]->(:UniversePosition)
+(:OpeningLine {id})-[:REACHED {ply, san}]->(:UniversePosition)
+(:OpeningSnapshot)-[:CONTAINS {depth}]->(:UniversePosition)
+(:OpeningSnapshot)-[:ANNOTATES {names, stories}]->(:UniversePosition)
+(:OpeningCatalog {activeRevision})
+```
+
+Each import writes a whole new snapshot and switches `activeRevision` in the same transaction, so the site never reads a half-imported catalogue. One lesson: code and data deploy separately. My first deploy shipped the new interface while Aura still held the old snapshot, until I ran the import against it.
+
+**Two queries I like**
+
+Positions where move orders meet (204 of them):
+
+```
+MATCH (:UniversePosition)-[m:LEGAL_MOVE {revision: $rev}]->(p:UniversePosition)
+WITH p, count(m) AS routesIn
+WHERE routesIn > 1
+RETURN p.key, routesIn
+ORDER BY routesIn DESC
+```
+
+Every move order into the Semi-Slav (it returns 30):
+
+```
+MATCH (:OpeningSnapshot {id: $rev})-[a:ANNOTATES]->(target:UniversePosition)
+WHERE 'Semi-Slav Defense' IN a.names
+MATCH (:OpeningSnapshot {id: $rev})-[:CONTAINS {depth: 0}]->(start:UniversePosition)
+MATCH path = (start)-[:LEGAL_MOVE*..8]->(target)
+WHERE all(m IN relationships(path) WHERE m.revision = $rev)
+RETURN [m IN relationships(path) | m.san] AS moves
+```
+
+The layout (a radial spanning tree, with the transpositions drawn as cross-links) is computed in Node from the active snapshot and cached per revision, so the full graph is read once per catalogue version.
+
+Two things I'd love opinions on: would you keep opening names on the ANNOTATES relationship, or give each name its own node? And has anyone run GDS on an opening graph? Betweenness centrality should pick out the positions that tie openings together.</pre></div>
+ </article>
+
+ <article class="post" id="neo4j-note">
+  <h3>Note to someone at Neo4j</h3>
+  <p class="where">A LinkedIn message or email to someone you worked with, or to Neo4j's developer relations team. A warm note does better than a cold submission.</p>
+  <div class="field" data-label="Message"><pre id="nn-m">Hi! I hope things are going well at Neo4j.
+
+During the World Chess Championship match I built a side project on Neo4j Aura: Theoria, a map of all 3,865 named chess openings stored as a graph of positions. Keying nodes by position turns the usual opening tree into a graph, and almost half of the 8,207 positions turn out to be reachable by more than one move order.
+
+https://theoria.up.railway.app
+
+Would it be a fit for This Week in Neo4j or the developer blog? I'm happy to write up the data model and a few Cypher queries.</pre></div>
+ </article>
+</section>
+
+<section class="group">
+ <h2>Developer and maker sites</h2>
+ <p>Lead with how it works. Hacker News readers in particular reward specifics and an honest list of rough edges.</p>
+
+ <article class="post" id="show-hn">
+  <h3>Show HN</h3>
+  <p class="where"><a href="https://news.ycombinator.com/submit">news.ycombinator.com/submit</a>. Title and URL only, leave the text box empty, then post the first comment yourself straight away. HN shows no images.</p>
+  <div class="field" data-label="Title" data-max="80"><pre id="hn-t">Show HN: Theoria – every named chess opening, drawn as one connected graph</pre></div>
+  <div class="field" data-label="URL"><pre id="hn-u">https://theoria.up.railway.app</pre></div>
+  <div class="field" data-label="Your first comment"><pre id="hn-c" class="long">I built this while watching the World Chess Championship match, after noticing how often games reach well-known positions by unusual move orders.
+
+Opening books and most explorers show openings as a tree. But a chess position doesn't remember how it was reached: in the Caro-Kann, 3.Nc3 dxe4 4.Nxe4 and 3.Nd2 dxe4 4.Nxe4 give the same position. So I took the 3,865 named openings in Lichess's open (CC0) list and merged them by position. That gives 8,207 positions and 8,423 moves. 204 positions have more than one move leading into them, and because those merges compound, almost half of all positions can be reached by more than one move order. The Queen's Gambit Declined Orthodox main line has 100 distinct move orders through named openings.
+
+How it works:
+
+- Positions are keyed by FEN without the move counters, so transpositions collapse into one node. The graph lives in Neo4j: positions are nodes, legal moves are edges, and each named line points at the positions it passes through. Imports are versioned snapshots, switched atomically.
+
+- The layout is a radial spanning tree. Each position hangs off its shallowest parent, the radius grows with the square root of depth so the early, bushy plies get room, and each subtree's angle is proportional to the number of lines ending beneath it. Transpositions are drawn as cross-links.
+
+- Rendering is a plain 2D canvas with an orthographic projection, so you can rotate and tilt it. Edges and dots are batched into Path2D objects by colour and highlight level, which keeps 8k nodes smooth. Hit-testing is brute force over the projected points.
+
+- Search takes a name, an ECO code or a move sequence. A sequence is matched from the start first, then anywhere along a line.
+
+For players: click any position to see the board, the routes into it and the named lines that continue from it, then play it out against a small bot. I also pinned 9 famous games (the Opera Game, the Immortal, Fischer–Spassky game 6, Deep Blue–Kasparov game 6…) and 7 classic traps at their critical moment. Their scores came from Wikipedia and were replayed with chess.js to make sure every move is legal.
+
+A known rough edge: the White/Black perspective filter guesses whose opening a family is from its name ("Defense" means Black) and its move order, so a few openings named "Game" are arbitrary.
+
+I'd love ideas for showing the 217 transposing moves without the cross-links turning into a hairball.</pre></div>
+ </article>
+
+ <article class="post" id="webdev">
+  <h3>r/webdev, Showoff Saturday</h3>
+  <p class="where"><a href="https://www.reddit.com/r/webdev/submit">reddit.com/r/webdev</a>, on a Saturday only, with the Showoff Saturday flair. Attach the landscape image if image posts are allowed that day.</p>
+  <div class="field" data-label="Title" data-max="300"><pre id="wd-t">[Showoff Saturday] A rotatable map of 8,207 chess positions, drawn on a plain 2D canvas</pre></div>
+  <div class="field" data-label="Body"><pre id="wd-b" class="long">I built Theoria, a map of every named chess opening: https://theoria.up.railway.app
+
+Each dot is a position and each line a move, so a frame has about 8,200 nodes and 8,400 edges, plus labels. Some details that might interest people here:
+
+- **Stack**: Next.js App Router, Neo4j for the position graph, deployed on Railway.
+- **One payload**: a single API route returns the whole graph as parallel arrays (key, depth, x, y, parent, move, family, name). The layout is computed on the server and cached per data revision.
+- **Batching**: edges and dots are grouped into Path2D objects by colour and highlight level, so the whole graph is drawn with a small number of stroke and fill calls instead of one per node.
+- **3D without WebGL**: an orthographic projection with yaw and pitch, where depth becomes a shallow bowl. Plain drag pans; right-drag, Alt-drag or Shift+arrow keys rotate.
+- **Picking**: brute-force hit-testing over the projected points. At 8k points it's cheap enough on every mouse move.
+- **A bug worth sharing**: React Strict Mode's double mount in development cancelled my requestAnimationFrame but didn't reset the stored frame id, so the canvas stayed blank in dev only. Resetting the id in the effect cleanup fixed it.
+
+Feedback on performance is welcome, especially from low-end laptops and phones.</pre></div>
+ </article>
+
+ <article class="post" id="sideproject">
+  <h3>r/SideProject and Indie Hackers</h3>
+  <p class="where"><a href="https://www.reddit.com/r/SideProject/submit">reddit.com/r/SideProject</a> and a post in the <a href="https://www.indiehackers.com">Indie Hackers</a> community feed. Attach the landscape image.</p>
+  <div class="field" data-label="Title"><pre id="sp-t">I built a map of every chess opening during the World Championship</pre></div>
+  <div class="field" data-label="Body"><pre id="sp-b">Theoria draws all 3,865 named chess openings as one connected map of 8,207 positions: https://theoria.up.railway.app
+
+It started during the current World Championship match, when I kept noticing how games reach familiar positions through unusual move orders. Opening books draw a tree, but positions don't care how you got there, so I merged every named line by position. Almost half the positions turn out to be reachable more than one way.
+
+It's built for two kinds of people:
+
+- casual fans who want to see how chess openings connect, with 9 famous games and 7 classic traps marked on the map
+- players who want to explore a line, see the routes into it and play it out against a practice bot
+
+Built with Next.js and Neo4j, drawn on a canvas, hosted on Railway. Free, with no sign-up and no ads.
+
+What would make you come back to something like this?</pre></div>
+ </article>
+
+ <article class="post" id="product-hunt">
+  <h3>Product Hunt</h3>
+  <p class="where"><a href="https://www.producthunt.com">producthunt.com</a>, then submit a new product. Gallery: the landscape image first, then the square one. Launch on a weekday, and post the first comment as soon as it goes live.</p>
+  <div class="field" data-label="Name"><pre id="ph-n">Theoria</pre></div>
+  <div class="field" data-label="Tagline" data-max="60"><pre id="ph-t">Every chess opening, drawn as one connected map</pre></div>
+  <div class="field" data-label="Description" data-max="260"><pre id="ph-d">Theoria draws all 3,865 named chess openings as one graph of 8,207 positions. Light up any family, see where move orders meet, play any position against a practice bot, and step through 9 famous games and 7 classic traps.</pre></div>
+  <div class="field" data-label="First comment"><pre id="ph-c">Hi Product Hunt! I built Theoria during the World Chess Championship match. I kept seeing games reach familiar positions by strange move orders, and I wanted to see every connection between openings at once.
+
+Opening books draw a tree, but a chess position doesn't remember how it was reached. Merging the 3,865 named openings by position turns the tree into a graph, and almost half of its 8,207 positions can be reached by more than one move order.
+
+Casual fans can explore the map and the famous games; players can search a line, see the routes into it and play it against a practice bot. It's free, with no sign-up. I'd love to hear what you'd add.</pre></div>
+ </article>
+
+ <article class="post" id="article">
+  <h3>dev.to article (or Medium, Hashnode)</h3>
+  <p class="where"><a href="https://dev.to/new">dev.to/new</a>, with the tags chess, neo4j, dataviz and javascript, and the landscape image as the cover. Publish it before Show HN if you can, so you have a "how it works" link ready for the comments.</p>
+  <div class="field" data-label="Title"><pre id="ar-t">Chess openings aren't a tree: drawing 3,865 openings as one graph</pre></div>
+  <div class="field" data-label="Article (Markdown)"><pre id="ar-b" class="long">During the World Chess Championship match I kept noticing games reach well-known positions through unusual move orders. Commentators would say "and now we've transposed into…", and I wanted to see every one of those connections at once. So I built [Theoria](https://theoria.up.railway.app), a map of every named chess opening. This post is about how it works.
+
+## The tree everyone draws
+
+Opening books, databases and most explorers show openings as a tree: a first move, then branches, then more branches. But a chess position doesn't remember how it was reached. In the Caro-Kann, 3.Nc3 dxe4 4.Nxe4 and 3.Nd2 dxe4 4.Nxe4 both put a knight on e4, and the positions are identical. A tree has to draw them as two unrelated branches.
+
+## The data
+
+Lichess publishes the names of chess openings as open data ([lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), CC0): 3,865 named lines, each with an ECO code and a move sequence. I replayed every line with chess.js and recorded each position along the way.
+
+## One node per position
+
+The trick is the key. A FEN string describes a position completely, but its last two fields (the halfmove clock and the move number) depend on how you got there. Drop them and transpositions collapse into the same node:
+
+```js
+const positionKey = fen => fen.split(' ').slice(0, 4).join(' ');
+```
+
+The 3,865 lines become 8,207 positions and 8,423 moves. 204 positions have more than one move leading into them, and because those merges compound, 3,941 positions (almost half) can be reached by more than one move order. Using only moves from named openings, the Semi-Slav has 30 different move orders and the Queen's Gambit Declined Orthodox main line has 100.
+
+## Storing it in Neo4j
+
+I was an AI intern at Neo4j, so a graph database was the natural home. The model is small:
+
+```
+(:UniversePosition {key})-[:LEGAL_MOVE {san, uci, revision}]->(:UniversePosition)
+(:OpeningLine {id})-[:REACHED {ply}]->(:UniversePosition)
+(:OpeningSnapshot)-[:CONTAINS {depth}]->(:UniversePosition)
+(:OpeningSnapshot)-[:ANNOTATES {names, stories}]->(:UniversePosition)
+(:OpeningCatalog {activeRevision})
+```
+
+Each import writes a complete snapshot and switches `activeRevision` in the same transaction, so readers never see half a catalogue. Questions about transpositions become short queries. Here is every move order into the Semi-Slav:
+
+```
+MATCH (:OpeningSnapshot {id: $rev})-[a:ANNOTATES]->(target:UniversePosition)
+WHERE 'Semi-Slav Defense' IN a.names
+MATCH (:OpeningSnapshot {id: $rev})-[:CONTAINS {depth: 0}]->(start:UniversePosition)
+MATCH path = (start)-[:LEGAL_MOVE*..8]->(target)
+WHERE all(m IN relationships(path) WHERE m.revision = $rev)
+RETURN [m IN relationships(path) | m.san] AS moves
+```
+
+## Laying out 8,207 positions
+
+A graph full of cross-links is hard to draw legibly, so the layout draws a spanning tree and puts the rest on top:
+
+1. Each position keeps its shallowest parent as its tree parent. Every other incoming move becomes a cross-link (217 of them).
+2. Positions sit on rings by depth, with `radius = 350 * sqrt(depth)`. The square root gives the early plies, where most of the branching happens, more room.
+3. Each subtree gets an angle in proportion to the number of lines ending beneath it, so big openings like the Sicilian get wide wedges.
+4. Families come from the part of the name before the colon: "Sicilian Defense: Najdorf Variation" belongs to the Sicilian Defense. Unnamed positions take the family of their nearest named ancestor. That gives 149 families, each with its own colour.
+
+The layout runs once per catalogue version on the server and is cached. The browser receives one compact payload of parallel arrays.
+
+## Drawing it
+
+The renderer is a plain 2D canvas. An orthographic projection with yaw and pitch lets you rotate and tilt the map, with depth pushed into a shallow bowl. Edges and dots are batched into Path2D objects by colour and highlight level, so the whole graph is drawn with a small number of calls rather than one per node. Hit-testing is brute force over the projected points, which is fast enough at this size.
+
+Highlighting is just masks. Selecting a position lights its path from the start and every continuation, transpositions included. The White/Black and first-move filters dim everything outside them.
+
+## Famous games and traps
+
+To give casual visitors somewhere to start, I pinned 9 famous games (from the Immortal Game of 1851 to Kasparov's Immortal of 1999) and 7 classic traps at their critical moment. Each game score was taken from its Wikipedia article and replayed with chess.js, so every move is checked to be legal. From any position you can play on against a small practice bot.
+
+## What I learned
+
+- Choose the node key carefully: it decides what the graph means.
+- A spanning tree with the extra edges layered on top keeps 8,000 nodes readable.
+- Code and data deploy separately. My first deploy shipped the new interface while the database still held the old snapshot.
+
+Try it at [theoria.up.railway.app](https://theoria.up.railway.app). I'd love to hear what you'd build on top of an opening graph.</pre></div>
+ </article>
+</section>
+
+<section class="group">
+ <h2>Social and chat</h2>
+ <p>Short, with the picture. One idea per post.</p>
+
+ <article class="post" id="thread">
+  <h3>X and Bluesky thread</h3>
+  <p class="where"><a href="https://x.com">x.com</a> (280 characters a post) and <a href="https://bsky.app">bsky.app</a> (300). Attach the square image to the first post. The counts below use X's limit.</p>
+  <div class="field" data-label="Post 1" data-max="280"><pre id="x-1">Chess openings aren't a tree. They're a graph.
+
+I drew all 3,865 named openings as one map: 8,207 positions, and almost half of them can be reached by more than one move order.
+
+Rotate it, click any position, play it out:
+https://theoria.up.railway.app
+
+#chess</pre></div>
+  <div class="field" data-label="Post 2" data-max="280"><pre id="x-2">The main line of the Queen's Gambit Declined Orthodox Defense can be reached by 100 different move orders, using only named openings. The Semi-Slav by 30.
+
+A tree draws those as unrelated branches. On the map, they meet.</pre></div>
+  <div class="field" data-label="Post 3" data-max="280"><pre id="x-3">9 famous games are pinned where they happened: the Opera Game, the Immortal, the Game of the Century, Fischer–Spassky G6, Deep Blue–Kasparov G6, Kasparov's Immortal and more.
+
+Stop at the critical moment, find the move, then reveal the game.</pre></div>
+  <div class="field" data-label="Post 4" data-max="280"><pre id="x-4">Plus 7 classic traps: Fool's Mate, Scholar's Mate, Légal, Elephant, Lasker, Noah's Ark and the Fishing Pole. Play any of them out against a practice bot.</pre></div>
+  <div class="field" data-label="Post 5" data-max="280"><pre id="x-5">Built on a Neo4j graph (positions are nodes, moves are edges) and drawn on a plain canvas. Openings from Lichess's open dataset.
+
+Made during the World Championship match. Feedback welcome!</pre></div>
+ </article>
+
+ <article class="post" id="discord">
+  <h3>Discord</h3>
+  <p class="where">The Lichess and r/chess Discord servers, and the Neo4j Discord. Post only in a channel meant for sharing projects, and read its rules first.</p>
+  <div class="field" data-label="Chess servers"><pre id="dc-c">I made a free map of every named chess opening (3,865 of them), merged by position so you can see where move orders meet. Click any position to see the board and play it out against a bot; 9 famous games and 7 classic traps are marked too. No sign-up: https://theoria.up.railway.app
+
+Feedback welcome!</pre></div>
+  <div class="field" data-label="Neo4j server"><pre id="dc-n">Built a chess openings explorer on Neo4j Aura: 3,865 named openings merged by position into a graph of 8,207 positions, so transpositions become nodes with several incoming moves (204 of them). Map: https://theoria.up.railway.app
+
+Happy to share the model and the Cypher if anyone's curious.</pre></div>
+ </article>
+</section>
+
+<section class="group" id="game-day">
+ <h2>Game-day posts</h2>
+ <p>After each game of the match, post the opening that was played with a link that opens the map right on it. A family link lights up the whole opening; a moves link opens the deepest named position those moves reach.</p>
+ <article class="post">
+  <div class="builder">
+   <label for="gd-game">Game number<input id="gd-game" type="number" min="1" inputmode="numeric" value="1"></label>
+   <label for="gd-open">Opening family<input id="gd-open" list="gd-fams" autocomplete="off" value="Ruy Lopez"></label>
+   <label for="gd-moves">Moves (optional)<input id="gd-moves" autocomplete="off" value="1.e4 e5 2.Nf3 Nc6 3.Bb5 a6"></label>
+  </div>
+  <datalist id="gd-fams"></datalist>
+  <p class="sample">Example filled in; replace it with the day's game.</p>
+  <p class="note" id="gd-note" aria-live="polite"></p>
+  <div class="field" data-label="Link"><pre id="gd-link"></pre></div>
+  <div class="field" data-label="Post for X and Bluesky" data-max="280"><pre id="gd-text"></pre></div>
+ </article>
+</section>
+</div>
+</div></div>
+
+<script>
+{
+const FAMILIES = ["Sicilian Defense","Ruy Lopez","French Defense","Italian Game","English Opening","King's Indian Defense","Caro-Kann Defense","Nimzo-Indian Defense","Réti Opening","London System","Queen's Gambit","Queen's Gambit Declined","King's Gambit Accepted","Queen's Pawn Game","Semi-Slav Defense","Dutch Defense","Benoni Defense","Queen's Gambit Accepted","Grünfeld Defense","Queen's Indian Defense","Alekhine Defense","Indian Defense","King's Gambit Declined","Scotch Game","Slav Defense","Petrov's Defense","Four Knights Game","Zukertort Opening","Scandinavian Defense","Philidor Defense","Nimzowitsch Defense","Bishop's Opening","Vienna Game","Modern Defense","King's Pawn Game","Pterodactyl Defense","Van Geet Opening","Catalan Opening","Bird Opening","Pirc Defense","Tarrasch Defense","Neo-Grünfeld Defense","Polish Opening","Blackmar-Diemer Gambit Accepted","Bogo-Indian Defense","Grob Opening","Hungarian Opening","King's Indian Attack","Blackmar-Diemer Gambit","Center Game","Nimzo-Larsen Attack","Latvian Gambit","Ponziani Opening","Vienna Gambit, with Max Lange Defense","Old Indian Defense","Queen's Indian Defense, with e3","Rat Defense","Benko Gambit Accepted","Trompowsky Attack","Blackmar-Diemer Gambit Declined","Englund Gambit","Kádas Opening","Latvian Gambit Accepted","Benko Gambit","Owen Defense","Richter-Veresov Attack","English Defense","Englund Gambit Declined","Ware Opening","Barnes Opening","Benko Gambit Declined","Danish Gambit Accepted","Lion Defense","Rubinstein Opening","Three Knights Opening","Torre Attack","Borg Defense","King's Indian Attack, with Bf5","Van't Kruijs Opening","Elephant Gambit","Mieses Opening","Mikenas Defense","Sodium Attack","St. George Defense","Amar Opening","Blumenfeld Countergambit","Colle System","King's Knight Opening","King's Pawn Opening","London System, with Be2","Portuguese Opening","Rapport-Jobava System","Amazon Attack","Anderssen's Opening","Carr Defense","Clemenz Opening","English Orangutan","Formation","Goldsmith Defense","Hippopotamus Defense","Horwitz Defense","Kangaroo Defense","King's Indian Attack, with e6","Marienbad System","Mexican Defense","Polish Defense","Polish Opening, with d5","Pseudo Queen's Indian Defense","Slav Indian","Ware Defense","Zukertort Defense","Amsterdam Attack","Australian Defense","Barnes Defense","Basque Opening","Blumenfeld Countergambit Accepted","Bongcloud Attack","Canard Opening","Center Game Accepted","Creepy Crawly Formation","Czech Defense","Danish Gambit","Danish Gambit Declined","Dresden Opening","Duras Gambit","Döry Defense","East Indian Defense","Fried Fox Defense","Global Opening","Gunderam Defense","Irish Gambit","King's Gambit","Lasker Simul Special","Lemming Defense","London System, with Bd3","Montevideo Defense","Paleface Attack","Queen's Indian Accelerated","Queen's Indian Defense, with e3, Bb4+ Line","Queen's Pawn, Mengarini Attack","Rapport-Jobava System, with e6","Robatsch Defense","Saragossa Opening","Semi-Slav Defense Accepted","Valencia Opening","Vulture Defense","Wade Defense","Yusupov-Rubinstein System","Zaire Defense"];
+const SITE = 'https://theoria.up.railway.app/';
+
+const setCount = f => {
+  if (!f.countEl) return;
+  const n = [...f.querySelector('pre').textContent].length, max = +f.dataset.max;
+  f.countEl.textContent = n.toLocaleString() + ' / ' + max;
+  f.countEl.classList.toggle('over', n > max);
+};
+
+for (const f of document.querySelectorAll('.field')) {
+  const pre = f.querySelector('pre');
+  const bar = document.createElement('div');
+  bar.className = 'bar';
+  const lab = document.createElement('span');
+  lab.className = 'lab';
+  lab.textContent = f.dataset.label;
+  bar.append(lab);
+  if (f.dataset.max) {
+    f.countEl = document.createElement('span');
+    f.countEl.className = 'count';
+    bar.append(f.countEl);
+  }
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy';
+  btn.textContent = 'Copy';
+  btn.dataset.copy = pre.id;
+  btn.setAttribute('aria-label', 'Copy ' + f.dataset.label.toLowerCase());
+  bar.append(btn);
+  f.prepend(bar);
+  setCount(f);
+}
+
+const flash = (b, text) => {
+  b.textContent = text;
+  b.classList.add('done');
+  clearTimeout(b.timer);
+  b.timer = setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
+};
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button.copy');
+  if (!b) return;
+  const pre = document.getElementById(b.dataset.copy);
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    flash(b, 'Copied');
+  } catch {
+    const r = document.createRange();
+    r.selectNodeContents(pre);
+    const s = getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    flash(b, 'Selected: press Ctrl+C or ⌘C');
+  }
+});
+
+const list = document.getElementById('gd-fams');
+for (const name of FAMILIES) { const o = document.createElement('option'); o.value = name; list.append(o); }
+
+const game = document.getElementById('gd-game'), open = document.getElementById('gd-open'), moves = document.getElementById('gd-moves');
+const linkPre = document.getElementById('gd-link'), textPre = document.getElementById('gd-text'), note = document.getElementById('gd-note');
+
+const build = () => {
+  const g = game.value.trim(), o = open.value.trim(), m = moves.value.trim();
+  const hash = m ? new URLSearchParams({ moves: m }).toString() : o ? new URLSearchParams({ family: o }).toString() : '';
+  const link = SITE + (hash ? '#' + hash : '');
+  const lead = g ? 'Game ' + g + ' of the World Championship' : "Today's World Championship game";
+  const what = o ? 'opened with the ' + o : m ? 'began ' + m : 'opened with a familiar line';
+  linkPre.textContent = link;
+  textPre.textContent = lead + ' ' + what + '. Here it is on the map of every named chess opening, with the lines that branch from it:\n' + link + '\n\n#chess';
+  if (!m && o && !FAMILIES.includes(o)) note.textContent = '“' + o + '” isn’t one of the 149 family names, so the link would open the whole map. Pick a name from the list, or add the moves.';
+  else if (m) note.textContent = 'This link opens the deepest named position those moves reach.';
+  else note.textContent = '';
+  for (const f of document.querySelectorAll('#game-day .field')) setCount(f);
+};
+for (const el of [game, open, moves]) el.addEventListener('input', build);
+build();
+}
+</script>
+</body>
+</html>
