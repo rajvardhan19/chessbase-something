@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "continuum-complete",
+  "revision": "continuum-complete:c56142e650fa8a74159e1e94f28ee0fdb8a2e8498b4e0b7bf52bb7a9eab3f51f",
+  "counts": {
+    "positions": 8207,
+    "moves": 8423,
+    "lines": 3887,
+    "occurrences": 41990
+  },
+  "fingerprints": {
+    "positions": "22e866ea7934961354f1c33e3d13913132fc922fcdfb9d4f6e2f18269d25aece",
+    "moves": "67cf085b67ce8227b766b7220d7f9eb35b5dac1e2da0bbe8fefea5863d448935",
+    "lines": "b4391b0a06a29dabbbd73d902b410f0fa9d20ce8a10f4df0758ea28c6f406b2a",
+    "occurrences": "2e2e4462d604976df3c188a5fafe9a6b6cfd3e92b57fff50c4951c5995811ac2"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "format_version": 9,
+  "next_node_id": 54085,
+  "next_rel_id": 96290,
+  "checkpoint_lsn": 5,
+  "commit_ts": 5,
+  "node_parts": [
+    {
+      "path": "nodes/0-262144-be4500c66409a36d9720d1b4f0141897.parquet",
+      "id_lo": 0,
+      "id_hi": 262144,
+      "rows": 54085,
+      "bytes": 1631902
+    }
+  ],
+  "rel_parts": [
+    {
+      "path": "relationships/0-262144-c2a39a26f5612a6730eece0a1b5fd0aa.parquet",
+      "id_lo": 0,
+      "id_hi": 262144,
+      "rows": 96290,
+      "bytes": 1682112
+    }
+  ],
+  "bytes_per_node": 30.17291300730332,
+  "bytes_per_rel": 17.469228372624364,
+  "codec": "parquet",
+  "indexes": [
+    {
+      "name": "catalog_key",
+      "label": "Catalog",
+      "property": "id#RANGE#catalog_key"
+    },
+    {
+      "name": "openingline_key",
+      "label": "OpeningLine",
+      "property": "id#RANGE#openingline_key"
+    },
+    {
+      "name": "position_key",
+      "label": "Position",
+      "property": "key#RANGE#position_key"
+    },
+    {
+      "name": "positionoccurrence_key",
+      "label": "PositionOccurrence",
+      "property": "id#RANGE#positionoccurrence_key"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "catalog_key",
+      "relationship": false,
+      "label": "Catalog",
+      "properties": [
+        "id"
+      ],
+      "kind": "unique",
+      "property_type": null
+    },
+    {
+      "name": "openingline_key",
+      "relationship": false,
+      "label": "OpeningLine",
+      "properties": [
+        "id"
+      ],
+      "kind": "unique",
+      "property_type": null
+    },
+    {
+      "name": "position_key",
+      "relationship": false,
+      "label": "Position",
+      "properties": [
+        "key"
+      ],
+      "kind": "unique",
+      "property_type": null
+    },
+    {
+      "name": "positionoccurrence_key",
+      "relationship": false,
+      "label": "PositionOccurrence",
+      "properties": [
+        "id"
+      ],
+      "kind": "unique",
+      "property_type": null
+    }
+  ],
+  "theater": {
+    "databases": {
+      "neo4j": [
+        25,
+        false
+      ],
+      "system": [
+        25,
+        false
+      ],
+      "system_ontologies": [
+        25,
+        false
+      ]
+    },
+    "index_details": {
+      "catalog_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Catalog"
+        ],
+        "properties": [
+          "id"
+        ],
+        "with_properties": []
+      },
+      "openingline_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "OpeningLine"
+        ],
+        "properties": [
+          "id"
+        ],
+        "with_properties": []
+      },
+      "position_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "Position"
+        ],
+        "properties": [
+          "key"
+        ],
+        "with_properties": []
+      },
+      "positionoccurrence_key": {
+        "kind": "Range",
+        "relationship": false,
+        "labels": [
+          "PositionOccurrence"
+        ],
+        "properties": [
+          "id"
+        ],
+        "with_properties": []
+      }
+    },
+    "index_options": {
+      "catalog_key": {},
+      "openingline_key": {},
+      "position_key": {},
+      "positionoccurrence_key": {}
+    },
+    "graph_types": {},
+    "current_graph_type": {
+      "node_types": [],
+      "edge_types": [],
+      "constraints": [],
+      "drop_constraint_names": []
+    },
+    "derived_constraints": {}
+  },
+  "query_engine": "in-memory",
+  "write_engine": "local"
+}

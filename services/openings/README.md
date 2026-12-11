@@ -1,6 +1,6 @@
-# Neo4j opening universe
+# Opening universe: Relate and optional Neo4j
 
-The explorer uses Neo4j by default. `OPENING_GRAPH_BACKEND=catalog` is an explicit offline preview for development/testing; a failed Neo4j read returns 503 and never silently switches sources. The frontend's Discover panel identifies the data source.
+The live hackathon demo and Docker image use Relate. See the root README for the credential-free setup. The code defaults to Neo4j only when no backend is configured. `OPENING_GRAPH_BACKEND=catalog` is an explicit offline preview for development/testing; a failed Neo4j read returns 503 and never silently switches sources. The frontend's Discover panel identifies the data source.
 
 ## Local setup
 
@@ -221,7 +221,7 @@ JS
 ```
 
 The importer is independent of the web server. See below to enable Relate for
-application queries; the existing live deployment continues to use Aura.
+application queries; the live hackathon deployment uses Relate.
 
 ## Run the explorer with Relate
 
@@ -255,8 +255,7 @@ path and restart the web process to switch revisions. Do not replace a directory
 while the application has it open. Missing stores, unsupported schemas and query
 failures return HTTP 503 rather than falling back to catalog mode.
 
-The default backend remains Neo4j for the existing deployment. This integration
-has not changed the live Railway service or its database configuration.
+The live Railway deployment was verified on December 11, 2026 with `storage.backend: relate`. Set the backend and persistent path explicitly when deploying.
 
 ## Exact route comparison (Relate)
 

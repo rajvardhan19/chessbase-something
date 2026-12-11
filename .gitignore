@@ -9,3 +9,7 @@ __pycache__/
 *.tsbuildinfo
 test-results/
 playwright-report/
+
+# Ephemeral Relate process locks; persistent graph files remain tracked.
+data/relate/**/.relate.lock
+data/relate/**/.relate.writer

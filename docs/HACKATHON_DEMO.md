@@ -74,8 +74,8 @@ local and limited, not Stockfish. Catalog line counts are not game frequencies;
 no win-rate or engine-strength claims are displayed. Source metadata and licenses
 are preserved with opening lines; source-line names can describe later moves.
 
-A working hosted demo is not the whole Devpost submission. Still prepare a public
-source repository with topic `relate`, review its contents before publication,
-include or demonstrate the persistent store, record a 1–2 minute video, and
-complete the entry/eligibility requirements. This deployment does not publish the
-private source repository or submit the entry automatically.
+The live demo is https://theoria.up.railway.app. The inspectable persistent store is
+committed at `data/relate/openings/`; the root README explains how to query it.
+The Devpost entry also needs the public repository with topic `relate`, a description,
+AI/reuse disclosures, and participant eligibility details. Submission is a separate
+step from deployment; do not infer submission from a working demo.

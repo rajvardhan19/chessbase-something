@@ -1,68 +1,91 @@
-> **Relate hackathon demo:** [Docker setup, persistent store and demo walkthrough](docs/HACKATHON_DEMO.md).
+# Theoria — connected chess openings with Relate
 
-# Theoria opening universe
+Explore 3,865 named openings as one graph. Compare different move orders that reach the same position, replay their paths, and choose legal continuations directly on the board.
 
-The home page and `/explore` are **one 3D opening universe**: all 3,865 named Lichess openings plus famous games and opening traps (about 8,200 positions) on a single canvas. Click an opening to light up its branch, with board, moves and practice in the side panel. Switch to White or Black perspective, or filter by first move. Search accepts names, ECO codes or moves (`e4 c5 Nf3`). Neo4j is the default graph backend, with White/Black repertoire filters, historic gold positions and practice in a separate tab. See [Neo4j setup and schema](services/openings/README.md). The earlier synthetic replay viewer remains at `/demo`.
+**[Try the live demo](https://theoria.up.railway.app)** · [Judge walkthrough](docs/HACKATHON_DEMO.md) · [Graph schema and queries](services/openings/README.md)
 
-# Chess Event Intelligence Platform
+## Use case
 
-A chess viewing and research platform that connects live or replayed games to historical positions, player tendencies, and sourced professional relationships.
+Chess openings are usually taught as separate sequences. Transpositions connect those sequences: different move orders can arrive at exactly the same position. Theoria lets players see those connections, compare how they got there, and practice what comes next. The current map contains 8,207 positions, 8,423 moves and 149 opening families, plus sourced historic games and traps.
 
-**Status:** the first demonstration runs locally on a synthetic fixture corpus. It covers replay with evidence-backed context cards, a historical comparison mini-board with first divergence, and a creator card queue with a local overlay preview. The M0 gate (database benchmark, production contract freeze, data-source decisions) is still open. See the [task ledger](docs/TASKS.md) and the [P09 review](docs/milestones/M1-first-demo-review.md).
+## How it uses Relate
 
-All players, games, relationships, and timings in the demo are fictional and labeled as such in the UI.
+- **Mode: persistent directory store**, opened read-only by the web server. This makes the graph inspectable, portable and reproducible without a database service or API key.
+- Positions connect through `LEGAL_MOVE` relationships. Opening lines connect to ordered occurrences, which connect to positions. Occurrences preserve the different paths into a shared position.
+- Embedded `@relate/relate` 1.6.0 runs graph queries inside the Next.js server. The universe, outgoing moves and route comparison read the stored graph. A bundled search index selects catalog lines; its revision must match the database.
+- Import validates legal chess moves, commits a staged graph, closes and reopens it, and checks counts and content fingerprints. The runtime never silently substitutes mock data if the database fails.
+- Position identity includes pieces, turn, castling rights and legal en passant. Move counters are excluded from opening identity; full occurrence FENs remain available for replay.
 
-## Run it
+## Setup and run
 
-Requires Node 22+ (type stripping for web unit tests needs Node 22.18+), Python 3.12, and [`uv`](https://docs.astral.sh/uv/).
-
-```sh
-npm run setup   # npm ci, Python venv + locked API deps, generate fixtures
-npm run dev     # API on 127.0.0.1:8000, viewer on http://127.0.0.1:3000
-```
-
-The overlay preview is at `/overlay`. Keep the replay desk open in the same browser.
-
-## Check it
+### Docker
 
 ```sh
-npm test              # ingestion, API, web unit tests, typecheck
-npm run test:e2e      # browser journeys (starts or reuses both servers)
-npm run build         # production build of the web app
+docker build -t theoria-relate .
+docker run --rm -p 3000:3000 theoria-relate
 ```
 
-For e2e, run `npx playwright install chromium` once, or use an installed Chrome with `E2E_BROWSER_CHANNEL=chrome npm run test:e2e`.
+Open http://localhost:3000. No Neo4j Aura, PostgreSQL, paid service or LLM key is required. The image regenerates and verifies its persistent store during the build.
 
-After editing `data/fixtures/source.json`, run `npm run fixtures` and restart the API.
+### Node.js
 
-## Storage spike (optional, M0)
-
-The demo does not need databases. To run Neo4j and PostgreSQL locally (Docker or Colima, plus Compose):
+Requires Node.js 22.18+ and npm.
 
 ```sh
-cp .env.example .env   # then set your own local passwords
-docker compose --env-file .env -f infra/compose.yaml up -d --wait   # or: docker-compose ...
-npm run test:stores    # correctness against both databases — WIPES their local data
-node services/ingestion/spike.mjs --games 20000 --reset   # synthetic import + latency benchmark
+npm ci
+npm run openings:import:relate -- data/openings/complete.json data/relate/openings
+OPENING_GRAPH_BACKEND=relate RELATE_DATABASE_PATH="$PWD/data/relate/openings" npm run dev --workspace apps/web
 ```
 
-With Colima, use its context: `DOCKER_CONTEXT=colima`. Results are in [docs/milestones/storage-spike.md](docs/milestones/storage-spike.md).
+Open http://localhost:3000. The import command verifies and reuses a matching existing store. For a different catalog revision, use a new destination directory.
 
-## Layout
+## Where the data lives
 
-| Path | What it is |
-| --- | --- |
-| `apps/web/` | Next.js viewer, comparison, creator desk, overlay preview |
-| `services/api/` | FastAPI fixture API and deterministic context engine ([README](services/api/README.md)) |
-| `services/ingestion/` | chess.js fixture validation, position identity, projection spike |
-| `packages/contracts/` | Shared TypeScript contract for API payloads ([README](packages/contracts/README.md)) |
-| `data/fixtures/` | Authored synthetic corpus and generated outputs ([README](data/fixtures/README.md)) |
-| `tests/e2e/` | Playwright journeys for the first demonstration |
-| `infra/` | Optional Neo4j/PostgreSQL Compose config (not used by the demo yet) |
-| `docs/` | Decisions, licenses, source review, task ledger, milestone reports |
+The committed persistent graph is **[`data/relate/openings/`](data/relate/openings/)**. Copy the entire closed directory, including its manifest, nodes, relationships and WAL files. It is not a single `.rl` file. `theoria-manifest.json` records the catalog revision, counts and SHA-256 fingerprints. The reproducible input is `data/openings/complete.json`.
 
-## Planning documents
+Inspect it after `npm ci`:
 
-- [Build plan](BUILD_PLAN.md): product scope, architecture, contracts, milestones, acceptance gates.
-- [Decisions](docs/DECISIONS.md) and [license register](docs/LICENSES.md).
-- [Agent task template](docs/AGENT_TASK_TEMPLATE.md) for bounded multi-agent assignments.
+```sh
+node --input-type=module <<'JS'
+import {Database} from '@relate/relate';
+const db = Database.open('data/relate/openings', {readOnly: true});
+const conn = db.connect();
+try {
+  console.log(conn.query('MATCH (p:Position) RETURN count(p) AS positions').rows);
+  console.log(conn.query('MATCH (a:Position)-[m:LEGAL_MOVE]->(b:Position) RETURN m.san AS move LIMIT 10').rows);
+} finally { conn.close(); db.close(); }
+JS
+```
+
+Docker stores the same graph revision at `/app/data/relate/openings`. The live backend can be checked at [`/api/explore/universe`](https://theoria.up.railway.app/api/explore/universe): `storage.backend` must be `relate`.
+
+## Try the connected-context workflow
+
+1. Search `d4 d5 Nf3 Nf6` and select the matching position.
+2. Click **Other ways to reach here**.
+3. Replay routes A and B, then use **Go to target**. Both reach the same exact position, while the map highlights their distinct paths.
+4. Close the comparison. Focus or hover a continuation arrow to highlight its branch; select it to move there.
+5. Use **Play from here** to practice against the local bot.
+
+Route comparison returns up to eight distinct catalog routes from at most 256 stored occurrences. It does not enumerate every possible chess history. Line counts are catalog coverage, not game frequencies or win rates. The bot is a small local practice engine, not Stockfish.
+
+## Validation
+
+```sh
+npm run test:openings
+npm run test:web
+npm run typecheck
+npm run build
+```
+
+The full `npm test` also checks the earlier Python fixture API and requires the environment installed by `npm run setup`. Browser regression instructions are in the [opening service guide](services/openings/README.md).
+
+## Sources, reuse and AI disclosure
+
+Opening names and move sequences come from the pinned [Lichess chess-openings](https://github.com/lichess-org/chess-openings) CC0 catalog; its license is retained in `data/openings/lichess/COPYING.txt`. Historic games and traps carry individual source metadata. The separate legacy championship datasets retain CC BY-SA attribution and are not used by this opening demo. See [source review](docs/SOURCE_REVIEW.md) and [license register](docs/LICENSES.md).
+
+The 3D explorer, catalog and earlier Neo4j integration were built before the Relate-specific work and are disclosed as reused project code. The Relate contribution adds persistent import and verification, read-only embedded queries, exact stored-route comparison with synchronized replay, and linked continuation arrows. Repository history starts November 30, 2026; the Relate integration was committed December 10, 2026.
+
+OpenAI Codex assisted with coding, debugging, tests, documentation and submission preparation. The application itself is deterministic and makes no LLM calls. It uses Relate, chess.js, Next.js, React and TypeScript; the optional older backend uses neo4j-driver. Railway hosts the live demo.
+
+The earlier event-platform prototype and broader roadmap are retained as [legacy documentation](docs/LEGACY_DEMO.md) and [BUILD_PLAN.md](BUILD_PLAN.md); they are not claims about the hackathon demo's feature set.
