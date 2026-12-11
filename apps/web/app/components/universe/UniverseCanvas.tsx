@@ -3,11 +3,12 @@
 // frame, so edges and dots are batched by colour. Orthographic projection: at yaw 0 and
 // pitch 0 this is the flat top-down universe; tilting shows deeper plies lower in a bowl.
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
+import type {RouteHighlight} from './RouteComparison';
 import {notation,type UniverseData,type UniverseModel} from './model';
 
 export type Pick={kind:'node';node:number}|{kind:'family';family:number}|{kind:'clear'};
 type Label={x:number;y:number;w:number;h:number;pick:Pick;i:number};
-type Props={data:UniverseData;model:UniverseModel;lit:Uint8Array|null;filter:Uint8Array|null;selected:number;focus:{node:number;zoom:number;seq:number}|null;onPick:(pick:Pick)=>void};
+type Props={routeHighlight?:RouteHighlight|null;data:UniverseData;model:UniverseModel;lit:Uint8Array|null;filter:Uint8Array|null;selected:number;focus:{node:number;zoom:number;seq:number}|null;onPick:(pick:Pick)=>void};
 
 const FEATURED=['#e8b65f','#7fb2d9','#e08f7c','#9fd08d','#c59be0','#e3d27c','#78d3c2','#e69cc4','#a9b9f2','#f0a868','#b8d870','#d7b8f0'];
 const hue=(s:string)=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h%360;};
@@ -16,7 +17,7 @@ const DEPTH_Z=45; // world units per ply below the start: the bowl seen when til
 const STEP_YAW=Math.PI/12,STEP_PITCH=.2;
 export function familyColors(data:UniverseData){let k=0;return data.families.map(f=>f.featured?FEATURED[k++%FEATURED.length]:`hsl(${hue(f.name)} 32% 62%)`);}
 
-export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick}:Props){
+export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick,routeHighlight}:Props){
  const canvas=useRef<HTMLCanvasElement>(null),wrap=useRef<HTMLDivElement>(null);
  const [hover,setHover]=useState<{i:number;x:number;y:number;label?:Label}|null>(null);
  // Camera: rotation (yaw about the vertical axis, pitch tilting toward the viewer), zoom relative to fit, pan in screen px.
@@ -70,7 +71,14 @@ export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick}:Pro
   for(const d of [...dots.values()].sort((p,q)=>p.lv-q.lv)){ctx.globalAlpha=dotAlpha[d.lv]*bandAlpha[d.b];ctx.fillStyle=d.col;ctx.fill(d.path);}
   ctx.globalAlpha=1;
   // Hover route from the start in gold; the selected position gets a ring.
-  for(const t of [hoverRef.current,selected]){if(t<0)continue;ctx.beginPath();ctx.moveTo(P.x[t],P.y[t]);for(let n=t;n>0;n=parent[n])ctx.lineTo(P.x[parent[n]],P.y[parent[n]]);ctx.strokeStyle='#f4d691';ctx.lineWidth=t===selected?2.6:2.2;ctx.stroke();ctx.beginPath();ctx.arc(P.x[t],P.y[t],dot*3+3,0,Math.PI*2);ctx.stroke();}
+  for(const t of routeHighlight?[]:[hoverRef.current,selected]){if(t<0)continue;ctx.beginPath();ctx.moveTo(P.x[t],P.y[t]);for(let n=t;n>0;n=parent[n])ctx.lineTo(P.x[parent[n]],P.y[parent[n]]);ctx.strokeStyle='#f4d691';ctx.lineWidth=t===selected?2.6:2.2;ctx.stroke();ctx.beginPath();ctx.arc(P.x[t],P.y[t],dot*3+3,0,Math.PI*2);ctx.stroke();}
+  if(routeHighlight){
+   const ids=routeHighlight.keys.map(key=>model.index.get(key));
+   ctx.strokeStyle=routeHighlight.color;ctx.lineWidth=3;
+   for(let j=1;j<ids.length;j++){const a=ids[j-1],b=ids[j];if(a===undefined||b===undefined)continue;ctx.globalAlpha=j<=routeHighlight.ply?1:.25;ctx.beginPath();ctx.moveTo(P.x[a],P.y[a]);ctx.lineTo(P.x[b],P.y[b]);ctx.stroke();}
+   const current=ids[routeHighlight.ply];if(current!==undefined){ctx.globalAlpha=1;ctx.beginPath();ctx.arc(P.x[current],P.y[current],9,0,Math.PI*2);ctx.stroke();}
+   ctx.globalAlpha=1;
+  }
   // Featured openings and historic games carry a halo (dimmed with their branch).
   for(const i of [...featured,...traps.keys(),...landmarks.keys()]){const gold=landmarks.has(i),trap=!gold&&traps.has(i);ctx.globalAlpha=level(i)===0?.15:1;ctx.beginPath();ctx.arc(P.x[i],P.y[i],gold?8:trap?6.5:5.5,0,Math.PI*2);ctx.fillStyle=gold?'rgba(232,182,95,.35)':trap?'rgba(120,214,194,.28)':'rgba(244,214,145,.22)';ctx.fill();ctx.strokeStyle=gold?'#e8b65f':trap?'#78d6c2':'#f4d691';ctx.lineWidth=1.2;ctx.stroke();}
   ctx.globalAlpha=1;
@@ -95,7 +103,7 @@ export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick}:Pro
   if(c.zoom>3){let budget=160;for(let i=0;i<N&&budget>0;i++)if(name[i]>=0&&!featured.has(i)&&depth[i]>1&&inView(i)){const before=placed.length;put(i,short(i).replace(/^[^:]+:\s*/,''),{kind:'node',node:i},'name');if(placed.length>before)budget--;}}
   labels.current=placed;
   el.dataset.yaw=c.yaw.toFixed(3);el.dataset.pitch=c.pitch.toFixed(3);el.dataset.pan=`${Math.round(c.panX)},${Math.round(c.panY)}`;el.dataset.lit=String(litCount);el.dataset.zoom=c.zoom.toFixed(2);
- },[data,model,N,colors,featured,landmarks,levels,litCount,lit,selected,project]);
+ },[data,model,N,colors,featured,landmarks,levels,litCount,lit,selected,project,routeHighlight]);
 
  const schedule=useCallback(()=>{if(!frame.current)frame.current=requestAnimationFrame(draw);},[draw]);
  useEffect(()=>{schedule();},[schedule]);
@@ -161,7 +169,7 @@ export function UniverseCanvas({data,model,lit,filter,selected,focus,onPick}:Pro
    {moves.length>0&&<code>{(moves.length>16?'… ':'')+notation(moves).split(' ').slice(moves.length>16?-24:0).join(' ')}</code>}
    <small>{i===0?'Click to select everything':'Click to light up this opening'}</small></>;})():null;
  return <div className="universe-stage" ref={wrap}>
-  <canvas ref={canvas} tabIndex={0} role="img" aria-label={`3D map of all ${data.totals.positions.toLocaleString()} opening positions and ${data.totals.moves.toLocaleString()} moves in ${data.totals.families} families. Drag to pan; right-drag or Alt-drag to rotate. Use the panel to search and select.`}
+  <canvas data-route-ply={routeHighlight?.ply} data-route-color={routeHighlight?.color} ref={canvas} tabIndex={0} role="img" aria-label={`3D map of all ${data.totals.positions.toLocaleString()} opening positions and ${data.totals.moves.toLocaleString()} moves in ${data.totals.families} families. Drag to pan; right-drag or Alt-drag to rotate. Use the panel to search and select.`}
    onPointerDown={down} onPointerMove={move} onPointerUp={up} onContextMenu={e=>e.preventDefault()} onPointerLeave={()=>{hoverRef.current=-1;setHover(null);schedule();}} onKeyDown={keys}/>
   {tip&&<div className="universe-tip" role="tooltip" style={{left:Math.min(hover!.x+16,size.current.w-300),top:Math.min(hover!.y+16,size.current.h-140)}}>{tip}</div>}
   <div className="universe-tools" role="group" aria-label="View controls">

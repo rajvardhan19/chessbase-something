@@ -6,6 +6,8 @@ import {HistoricReplay} from '../components/PlayPosition';
 import type {HistoricStory} from '../lib/opening-types';
 import {buildModel,type UniverseData} from '../components/universe/model';
 import {UniverseCanvas,familyColors,type Pick} from '../components/universe/UniverseCanvas';
+import type {ContinuationPreview} from '../components/universe/ContinuationBoard';
+import type {RouteHighlight} from '../components/universe/RouteComparison';
 import {Inspector,type Perspective,type Selection} from '../components/universe/Inspector';
 import './explore.css';
 import '../components/universe/universe.css';
@@ -13,6 +15,8 @@ import '../components/universe/universe.css';
 const FIRST_MOVES=['e4','d4','Nf3','c4'];
 
 export default function Explore(){
+ const [continuation,setContinuation]=useState<ContinuationPreview>(null);
+ const [routeHighlight,setRouteHighlight]=useState<RouteHighlight|null>(null);
  const [data,setData]=useState<UniverseData|null>(null),[error,setError]=useState(''),[retry,setRetry]=useState(0);
  const [selection,setSelection]=useState<Selection>(null),[perspective,setPerspective]=useState<Perspective>('all'),[firstMove,setFirstMove]=useState('all');
  const [query,setQuery]=useState(''),[preview,setPreview]=useState(-1),[focus,setFocus]=useState<{node:number;zoom:number;seq:number}|null>(null),[replay,setReplay]=useState<HistoricStory|null>(null);
@@ -22,7 +26,7 @@ export default function Explore(){
 
  const fly=useCallback((node:number,zoom:number)=>setFocus(f=>({node,zoom,seq:(f?.seq??0)+1})),[]);
  const select=useCallback((next:Selection,flyTo=false)=>{
-  setSelection(next);setPreview(-1);
+  setSelection(next);setPreview(-1);setContinuation(null);setRouteHighlight(null);
   if(flyTo&&next&&data)fly(next.kind==='node'?next.node:data.families[next.family].root,next.kind==='node'?3:1.6);
   const hash=next&&data?new URLSearchParams(next.kind==='node'?{position:data.nodes.key[next.node]}:{family:data.families[next.family].name}).toString():'';
   history.replaceState(null,'',hash?'#'+hash:location.pathname);
@@ -46,16 +50,18 @@ export default function Explore(){
   if(a&&b){const m=new Uint8Array(model.N);for(let i=0;i<model.N;i++)m[i]=a[i]&b[i];return m;}return a??b;},[model,firstMove,perspective]);
  // What glows: a hovered family (preview), else the selection, else the search results.
  const lit=useMemo(()=>{if(!model||!data)return null;
+  if(continuation){const mask=model.descendants(continuation.to);mask[continuation.from]=1;return mask;}
+  if(routeHighlight){const mask=new Uint8Array(model.N);for(const key of routeHighlight.keys){const i=model.index.get(key);if(i!==undefined)mask[i]=1;}return mask;}
   if(preview>=0)return model.familyMask(preview);
   if(selection)return selection.kind==='node'?model.branch(selection.node):model.familyMask(selection.family);
   if(results.kind==='moves')return model.branch(results.node);
   if(results.kind==='moves-anywhere')return results.nodes.length?model.withPaths(results.nodes):null;
   if(results.kind==='name'&&(results.nodes.length||results.families.length)){const m=model.withPaths(results.nodes);for(const f of results.families){const fm=model.familyMask(f);for(let i=0;i<model.N;i++)m[i]|=fm[i];}return m;}
-  return null;},[model,data,preview,selection,results]);
+  return null;},[model,data,preview,selection,results,routeHighlight,continuation]);
  const selectedNode=selection?.kind==='node'?selection.node:results.kind==='moves'?results.node:-1;
 
  function pick(p:Pick){if(p.kind==='clear')select(null);else if(p.kind==='family')select({kind:'family',family:p.family});else select(p.node===0?null:{kind:'node',node:p.node});}
- function search(q:string){setQuery(q);if(q.trim())setSelection(null);const r=model?.search(q);if(r?.kind==='moves')fly(r.node,3);}
+ function search(q:string){setRouteHighlight(null);setQuery(q);if(q.trim())setSelection(null);const r=model?.search(q);if(r?.kind==='moves')fly(r.node,3);}
 
  return <div className="atlas-shell depth-shell universe-shell">
   <header className="atlas-header"><a className="atlas-brand" href="/">Theoria<span>OPENING UNIVERSE</span></a>
@@ -67,9 +73,9 @@ export default function Explore(){
   {error?<div className="universe-error" role="alert"><h1>The universe needs its opening graph.</h1><p>{error}</p><button onClick={()=>setRetry(n=>n+1)}>Try again</button></div>
    :!data||!model?<div className="universe-error" role="status">Charting every opening…</div>
    :<div className="universe">
-    <UniverseCanvas data={data} model={model} lit={lit} filter={filter} selected={selectedNode} focus={focus} onPick={pick}/>
+    <UniverseCanvas routeHighlight={continuation?{keys:[data.nodes.key[continuation.from],data.nodes.key[continuation.to]],color:'#79cfff',ply:1}:routeHighlight} data={data} model={model} lit={lit} filter={filter} selected={selectedNode} focus={focus} onPick={pick}/>
     <Inspector key={selection?`${selection.kind}:${selection.kind==='node'?selection.node:selection.family}`:'none'} data={data} model={model} colors={colors} selection={selection} perspective={perspective} query={query} results={results}
-     onQuery={search} onSelect={(s,f)=>{setQuery('');select(s,f);}} onPreview={setPreview} onReplay={setReplay}/>
+     onContinuationPreview={setContinuation} onRouteHighlight={setRouteHighlight} onQuery={search} onSelect={(s,f)=>{setQuery('');select(s,f);}} onPreview={setPreview} onReplay={setReplay}/>
    </div>}
   {replay&&<HistoricReplay key={replay.id} story={replay} onClose={()=>setReplay(null)}/>}
  </div>;

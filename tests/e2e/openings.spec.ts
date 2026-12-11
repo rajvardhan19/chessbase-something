@@ -134,7 +134,7 @@ test('mobile viewport and invalid FEN links are handled',async({page})=>{
  await page.goto('/play?fen=invalid');await expect(page.locator('.practice-error')).toContainText('Position unavailable');
 });
 
-test('Neo4j neighbor endpoint returns legal stored transitions',async({request})=>{test.skip(backend!=='neo4j','Real database mode only');const data=await (await request.get('/api/explore')).json();const root=data.graph.nodes.find((n:{depth:number})=>n.depth===0);const response=await request.get('/api/explore/neighbors?'+new URLSearchParams({fen:root.fen}));expect(response.ok()).toBeTruthy();expect((await response.json()).moves.map((m:{san:string})=>m.san).sort()).toEqual(expect.arrayContaining(['Nf3','c4','d4','e4']));expect((await request.get('/api/explore/neighbors?fen=invalid')).status()).toBe(400);});
+test('Database neighbor endpoint returns legal stored transitions',async({request})=>{test.skip(!['neo4j','relate'].includes(backend),'Real database mode only');const data=await (await request.get('/api/explore')).json();const root=data.graph.nodes.find((n:{depth:number})=>n.depth===0);const response=await request.get('/api/explore/neighbors?'+new URLSearchParams({fen:root.fen}));expect(response.ok()).toBeTruthy();expect((await response.json()).moves.map((m:{san:string})=>m.san).sort()).toEqual(expect.arrayContaining(['Nf3','c4','d4','e4']));expect((await request.get('/api/explore/neighbors?fen=invalid')).status()).toBe(400);});
 
 test('catalog search API: names, families, moves, paging and validation',async({request})=>{
  const najdorf=await (await request.get('/api/explore?q=Najdorf')).json();expect(najdorf.graph.games.length).toBeGreaterThan(0);expect(najdorf.graph.games.length).toBeLessThanOrEqual(20);expect(najdorf.graph.games.every((g:{name:string})=>g.name.includes('Najdorf'))).toBeTruthy();
@@ -143,4 +143,42 @@ test('catalog search API: names, families, moves, paging and validation',async({
  const moves=await (await request.get('/api/explore?'+new URLSearchParams({q:'1. e4 c5 2. Nf3'}))).json();
  expect(moves.coverage.search).toBe('moves');expect(moves.coverage.matchedLines).toBeGreaterThan(20);
  expect(moves.graph.games.every((g:{positions:{san:string|null}[]})=>g.positions.slice(1,4).map(p=>p.san).join(' ')==='e4 c5 Nf3')).toBeTruthy();
+});
+
+test('Relate routes converge exactly and replay highlights the selected path',async({page,request})=>{
+ test.skip(backend!=='relate','Requires persistent Relate routes');
+ const key='rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq -';
+ const response=await request.get('/api/explore/routes?'+new URLSearchParams({fen:key+' 0 1'}));
+ expect(response.ok()).toBeTruthy();const result=await response.json();expect(result.backend).toBe('relate');expect(result.routes.length).toBeGreaterThan(1);
+ expect(new Set(result.routes.map((r:{positions:{uci:string}[]})=>r.positions.map(p=>p.uci).join(' '))).size).toBe(result.routes.length);
+ for(const route of result.routes)expect(route.positions.at(-1).key).toBe(key);
+ expect((await request.get('/api/explore/routes?fen=invalid')).status()).toBe(400);
+ await open(page,'/explore#'+new URLSearchParams({position:key}));
+ await page.getByRole('button',{name:'Other ways to reach here'}).click();
+ const comparison=page.getByRole('region',{name:'Route comparison'});
+ await expect(comparison.getByRole('heading',{name:'Different paths, same position'})).toBeVisible();
+ await expect(canvas(page)).toHaveAttribute('data-route-ply','0');
+ await comparison.getByRole('button',{name:'Next move',exact:true}).click();await expect(canvas(page)).toHaveAttribute('data-route-ply','1');
+ await comparison.getByRole('button',{name:'Go to target'}).click();await expect(comparison.getByRole('status')).toContainText('Exact target reached');
+ const fenA=(await comparison.getByRole('img').getAttribute('aria-label'))!.split('FEN: ')[1].split(' ').slice(0,4).join(' ');expect(fenA).toBe(key);
+ await comparison.getByRole('button',{name:'Replay route B'}).click();await expect(canvas(page)).toHaveAttribute('data-route-color','#f3b96c');
+ await comparison.getByRole('button',{name:'Go to target'}).click();expect((await comparison.getByRole('img').getAttribute('aria-label'))).toContain(key);
+ await page.getByRole('button',{name:'Close route comparison'}).click();await expect(comparison).toHaveCount(0);await expect(canvas(page)).not.toHaveAttribute('data-route-ply');
+});
+
+test('board continuation arrows link to branches and support flipped keyboard selection',async({page})=>{
+ const key='rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -';
+ await open(page,'/explore#'+new URLSearchParams({position:key}));
+ const board=page.getByRole('region',{name:'Board continuations'}),arrow=board.getByRole('button',{name:'Play c5 (c7c5)',exact:true});
+ await expect(arrow).toBeVisible();
+ const before=await lit(page);await arrow.focus();await expect(canvas(page)).toHaveAttribute('data-route-ply','1');await expect.poll(()=>lit(page)).toBeLessThan(before);
+ const normal=await arrow.locator('.arrow-visible').getAttribute('d');
+ await page.getByRole('button',{name:'♚ Black perspective',exact:true}).click();
+ await expect(arrow.locator('.arrow-visible')).not.toHaveAttribute('d',normal!);
+ await arrow.focus();await arrow.press('Enter');
+ await expect(page.locator('.universe-inspector h2')).toHaveText('Sicilian Defense');
+ await expect(page.locator('.continuation-board .chessboard')).toHaveAttribute('aria-label',/rnbqkbnr\/pp1ppppp\/8\/2p5\/4P3/);
+ await page.getByRole('button',{name:'Hide arrows',exact:true}).click();await expect(page.locator('.continuation-arrows')).toHaveCount(0);
+ const move=page.getByRole('button',{name:/^Continue Nf3 /});await expect(move).toBeVisible();await move.focus();await expect(canvas(page)).toHaveAttribute('data-route-ply','1');
+ await page.getByRole('button',{name:'Clear selection'}).click();await expect(canvas(page)).not.toHaveAttribute('data-route-ply');
 });

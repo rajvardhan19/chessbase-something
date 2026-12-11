@@ -157,3 +157,140 @@ The root `Dockerfile` builds a standalone Next.js service, runs as the unprivile
 4. Deploy the repository using the root Dockerfile. Generate a Railway public domain targeting the injected `PORT`, then verify `/api/explore`, global search, historic replay, and `/play` from the public URL. Set a custom domain only after ownership and DNS are available.
 
 Account authentication, plan selection and cloud credentials are not included in the repository. This preparation does not itself establish a public deployment or domain availability.
+
+## Persistent Relate importer
+
+Install the locked dependencies with `npm ci`, then run:
+
+```sh
+npm run openings:import:relate
+# Optional explicit source and destination directory:
+npm run openings:import:relate -- data/openings/complete.json .runtime/relate/openings-v2
+node --test services/openings/relate.test.mjs
+```
+
+The importer uses embedded `@relate/relate` 1.6.0; no Neo4j server, credentials,
+PostgreSQL, or model API key is required. `RELATE_DATABASE_PATH` can set the default
+output directory. Paths passed on the command line take precedence. This is a
+**directory store**, not a single `.rl` file; copy the entire closed directory.
+
+The default persistent store is `.runtime/relate/openings` (ignored by Git).
+`theoria-manifest.json` inside it records catalog revision, schema version, counts,
+and SHA-256 fingerprints of graph content. The reproducible catalog source remains
+`data/openings/complete.json`; line metadata retains its source and license.
+A submission artifact must separately include the closed store or demonstrate it.
+
+The importer validates every catalog line through the existing chess.js compiler,
+then builds a fresh sibling staging directory in a transaction. It checkpoints,
+closes, reopens read-only, and compares every position, move, line and occurrence
+against the compiled source before renaming the directory to its destination.
+Repeating the same import verifies and reuses the store without adding records.
+A different catalog revision, schema, or corrupted graph is rejected; use a new
+versioned directory to import an updated catalog. Existing stores are never erased.
+An adjacent `.import-lock` directory prevents concurrent importer runs. After a
+hard crash, confirm no importer is running before manually removing its stale lock;
+normal failures clean their staging directory and lock automatically.
+
+Schema:
+
+```text
+(Catalog)-[:HAS_LINE]->(OpeningLine)-[:HAS_OCCURRENCE]->(PositionOccurrence)
+(PositionOccurrence)-[:AT_POSITION]->(Position)
+(Position)-[:LEGAL_MOVE {uci, san, lines}]->(Position)
+```
+
+Position keys are normalized FEN strings including side to move, castling rights,
+and legal en passant. Move counters are omitted only from identity; each occurrence
+retains its original full FEN, ply, SAN and UCI. Order occurrences by `ply` to replay
+an opening. `LEGAL_MOVE.lines` means catalog membership, never game popularity.
+Historic/trap lines preserve their full original metadata and PGN, while their graph
+occurrences stop at the compiler's selected landmark, matching the existing app.
+
+Example inspection from the repository root:
+
+```sh
+node --input-type=module <<'JS'
+import {Database} from '@relate/relate';
+const db = Database.open('.runtime/relate/openings', {readOnly:true});
+const conn = db.connect();
+try {
+  console.log(conn.query('MATCH (p:Position) RETURN count(p) AS positions').rows);
+  console.log(conn.query('MATCH (l:OpeningLine) RETURN l.id AS id LIMIT 5').rows);
+} finally { conn.close(); db.close(); }
+JS
+```
+
+The importer is independent of the web server. See below to enable Relate for
+application queries; the existing live deployment continues to use Aura.
+
+## Run the explorer with Relate
+
+After importing, run from the repository root:
+
+```sh
+OPENING_GRAPH_BACKEND=relate \
+RELATE_DATABASE_PATH="$PWD/.runtime/relate/openings" \
+npm run dev --workspace apps/web
+```
+
+For the production browser regression suite:
+
+```sh
+npm run build
+OPENING_E2E_BACKEND=relate \
+RELATE_DATABASE_PATH="$PWD/.runtime/relate/openings" \
+npm run test:openings:e2e
+```
+
+`RELATE_DATABASE_PATH` is required for web mode; use an absolute directory path.
+No Aura credentials are needed. The web adapter opens the store read-only and
+queries actual Position, LEGAL_MOVE and occurrence relationships. Source metadata
+is used to reconstruct labels and legally replay historic stories. It does not
+substitute compiled catalog topology for a database query.
+
+Universe, filtered opening routes and continuation endpoints support Relate.
+Search uses the bundled catalog index, so the reader checks its revision against
+the database and returns an error on mismatch. Import an updated catalog to a new
+path and restart the web process to switch revisions. Do not replace a directory
+while the application has it open. Missing stores, unsupported schemas and query
+failures return HTTP 503 rather than falling back to catalog mode.
+
+The default backend remains Neo4j for the existing deployment. This integration
+has not changed the live Railway service or its database configuration.
+
+## Exact route comparison (Relate)
+
+Select a position and click **Other ways to reach here**. Choose two distinct
+catalog prefixes, replay either with the step controls, and follow its blue (A)
+or amber (B) path and current-position ring on the universe map. Source-line names
+may describe a continuation beyond the selected position; they are not a claim
+that the current board already has that opening classification.
+
+`GET /api/explore/routes?fen=...` is Relate-only. It examines up to 256 stored
+occurrences and returns at most eight distinct UCI prefixes. Every returned prefix
+is legally replayed from the initial position; all stored FENs, SANs, position keys
+and ply indices must agree. The ending must match the requested normalized FEN.
+This is a bounded catalog search, not enumeration of all legal chess histories.
+Move counters may differ; repetition/draw-claim histories are not equated.
+Invalid FEN returns 400; unavailable databases or invalid stored routes return 503.
+
+A reproducible comparison position is:
+`rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 0 1`.
+The current catalog supplies prefixes including `d4 d5 Nf3 Nf6`,
+`Nf3 d5 d4 Nf6`, and `d4 Nf6 Nf3 d5`.
+
+## Linked continuation arrows
+
+The selected-position board draws the outgoing moves already loaded from the graph.
+Each SAN is legally replayed with chess.js and its resulting normalized FEN must
+match the edge's destination before an arrow is shown. Hover or keyboard-focus an
+arrow or move-list button to highlight that edge and its descendants on the map;
+click, Enter or Space selects its destination. The move list remains usable when
+arrows are hidden. Arrow coordinates rotate with Black perspective. Promotion
+choices have distinct curved paths and explicit SAN/UCI labels; castling arrows
+show the king's move and en-passant arrows show the capturing pawn's move.
+
+All arrows have equal width. They encode catalog continuations, not game frequency,
+win probability or engine strength. A position with no catalog edges may still have
+legal chess moves. Comparison replay and move preview keep separate state: leaving
+a continuation restores the active route-comparison highlight.

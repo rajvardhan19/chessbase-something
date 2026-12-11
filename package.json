@@ -21,9 +21,11 @@
     "openings:import": "node scripts/import-openings.mjs",
     "test:openings": "node --test services/openings/*.test.mjs",
     "test:openings:e2e": "playwright test --config playwright.openings.config.ts",
-    "openings:catalog": "node scripts/build-opening-catalog.mjs"
+    "openings:catalog": "node scripts/build-opening-catalog.mjs",
+    "openings:import:relate": "node scripts/import-openings-relate.mjs"
   },
   "dependencies": {
+    "@relate/relate": "1.6.0",
     "chess.js": "1.4.0",
     "neo4j-driver": "6.3.2",
     "pg": "8.23.1"

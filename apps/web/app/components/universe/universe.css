@@ -86,3 +86,31 @@
 .universe-inspector .chessboard{flex:none;grid-template-rows:repeat(8,1fr);container-type:inline-size}
 .universe-inspector .chessboard .square{min-width:0;min-height:0;overflow:hidden}
 .universe-inspector .chessboard .piece{font-size:calc(100cqw / 8 * .8)}
+
+.route-comparison {margin:18px 0;padding:14px;border:1px solid #536374;border-radius:12px;background:#111a27;color:#dce6ee}
+.route-comparison p {font-size:12px;line-height:1.6}
+.route-pair {display:grid;gap:12px}
+.route-choice {padding:10px;border-left:3px solid #79cfff;background:#182434}
+.route-choice.route-b {border-color:#f3b96c}
+.route-choice label,.route-choice code {display:block;font-size:12px;margin-bottom:8px}
+.route-choice select {display:block;width:100%;margin-top:6px;padding:7px;background:#101825;color:#e5edf5;border:1px solid #536374;border-radius:5px}
+.route-choice code,.route-comparison details code {overflow-wrap:anywhere;white-space:normal}
+.route-choice a {font-size:12px;margin-left:10px;color:#b6d8ed}
+.route-comparison button {padding:7px 9px;border:1px solid #536374;border-radius:6px;background:#233246;color:#edf3fa;cursor:pointer}
+.route-comparison button[aria-pressed=true] {border-color:#e4c28e}
+.route-comparison button:disabled {opacity:.4;cursor:default}
+.route-controls {display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.route-comparison summary {cursor:pointer;font-size:13px;margin:12px 0}
+.continuation-board-wrap{position:relative;width:100%}
+.continuation-board-wrap .chessboard{width:100%;max-width:none;margin:0}
+.continuation-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.continuation-arrows g{color:#426c92;cursor:pointer;pointer-events:stroke;outline:none}
+.continuation-arrows .arrow-hit{stroke:transparent;stroke-width:.4;fill:none;pointer-events:stroke}
+.continuation-arrows .arrow-visible{stroke:currentColor;stroke-width:.09;fill:none;opacity:.75;pointer-events:none}
+.continuation-arrows g.active,.continuation-arrows g:focus{color:#0e467a}
+.continuation-arrows g.active .arrow-visible,.continuation-arrows g:focus .arrow-visible{opacity:1;filter:drop-shadow(0 0 .04px white)}
+.continuation-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.continuation-heading h3{margin:0}
+.continuation-heading button,.continuation-moves button{border:1px solid #536374;border-radius:5px;padding:6px 9px;background:#192739;color:#dce6ef;font-size:12px;cursor:pointer}
+.continuation-moves{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.continuation-moves button:hover,.continuation-moves button:focus-visible{background:#284d6b;outline:2px solid #79cfff}
