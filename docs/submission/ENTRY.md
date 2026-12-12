@@ -40,7 +40,8 @@ Comparison returns up to eight routes from 256 stored occurrences; it is not an 
 - Demo: https://theoria.up.railway.app
 - Repository: https://github.com/rajvardhan19/chessbase-something
 - Walkthrough: docs/HACKATHON_DEMO.md
-- Captioned demo video: docs/submission/theoria-demo.mp4 (84 seconds)
+- Captioned demo video: https://youtu.be/Sh8HKvdDro4 (84 seconds, unlisted)
+- Devpost project: https://devpost.com/software/theoria-connected-chess-openings
 
 ## Submission state
-Prepared materials only. Devpost login, participant details and final submission remain unconfirmed. Do not treat this document as a submission receipt.
+Devpost draft created, with project details and video saved. Participant eligibility and solo entry confirmed. Current country of residence and final submission remain pending; this is not a submission receipt.

@@ -2,7 +2,7 @@
 
 Explore 3,865 named openings as one graph. Compare different move orders that reach the same position, replay their paths, and choose legal continuations directly on the board.
 
-**[Try the live demo](https://theoria.up.railway.app)** · [Judge walkthrough](docs/HACKATHON_DEMO.md) · [Graph schema and queries](services/openings/README.md) · [84-second captioned demo](docs/submission/theoria-demo.mp4)
+**[Try the live demo](https://theoria.up.railway.app)** · [Judge walkthrough](docs/HACKATHON_DEMO.md) · [Graph schema and queries](services/openings/README.md) · [84-second captioned demo](https://youtu.be/Sh8HKvdDro4)
 
 ## Use case
 
