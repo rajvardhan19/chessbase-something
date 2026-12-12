@@ -44,4 +44,7 @@ Comparison returns up to eight routes from 256 stored occurrences; it is not an 
 - Devpost project: https://devpost.com/software/theoria-connected-chess-openings
 
 ## Submission state
-Devpost draft created, with project details and video saved. Participant eligibility and solo entry confirmed. Current country of residence and final submission remain pending; this is not a submission receipt.
+Submitted successfully on December 11, 2026. Devpost displayed “Project submitted!” and “Submitted to Relate by Neo4j Hackathon”.
+
+Project: https://devpost.com/software/theoria-connected-chess-openings
+Submission ID: 1345881. Solo entry. Video: https://youtu.be/Sh8HKvdDro4 (unlisted).

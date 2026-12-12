@@ -29,6 +29,14 @@ URL: https://theoria.up.railway.app
 - Video: `docs/submission/theoria-demo.mp4`, approximately 84 seconds, captioned presentation using screenshots from the live demo. No third-party music or narration.
 - Description: `docs/submission/ENTRY.md`.
 
-## Remaining external step
+## Submission confirmed
 
-Devpost submission is not yet confirmed. Sign-in and participant eligibility/team details are still required. Any final agreement acceptance must be reviewed at the submission step. A working deployment and public repository are not a Devpost submission receipt.
+On December 11, 2026, Devpost displayed “Project submitted!” and the project page listed “Submitted to Relate by Neo4j Hackathon”.
+
+- Project: https://devpost.com/software/theoria-connected-chess-openings
+- Submission ID: 1345881
+- Entrant: Rajvardhan Patil (solo)
+- Video: https://youtu.be/Sh8HKvdDro4 (unlisted, 1:24)
+- Public repository and persistent directory store included.
+
+The submission was confirmed before the December 11, 2026, 9 p.m. Eastern deadline.
